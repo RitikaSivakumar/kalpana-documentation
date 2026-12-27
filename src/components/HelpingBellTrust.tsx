@@ -323,154 +323,168 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             <div className="mt-2.5 h-[2px] w-16 rounded-full bg-[#F4C542]" aria-hidden="true" />
           </div>
 
-          {/* Booklet Stage: Side Peek Pages (Desktop) + Center Animated Sliding Photo Window */}
-          <div className="relative mt-7 flex items-center justify-center gap-4 lg:gap-6">
-            {/* Subtle Left Peek Page (Desktop only) */}
+          {/* Overlapping Layered Photo Booklet Stage (Zero background panel, true 40–50% overlap) */}
+          <div
+            className="relative mx-auto mt-7 flex h-[340px] w-full max-w-[620px] items-center justify-center sm:h-[420px] md:h-[470px]"
+            style={{ perspective: '1400px' }}
+          >
+            {/* Left Peek Photograph — positioned behind left edge of main photo */}
             <motion.button
               type="button"
               onClick={() => goPrev(true)}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
+              whileHover={prefersReducedMotion ? undefined : { opacity: 0.85, x: -6 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               aria-label="Previous booklet page"
-              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-transparent opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
+              style={prefersReducedMotion ? undefined : { rotate: -4 }}
+              className="absolute bottom-0 left-1/2 top-0 z-10 my-auto -ml-[156px] h-[220px] w-[116px] overflow-hidden rounded-xl bg-transparent opacity-55 shadow-[0_12px_28px_rgba(40,35,35,0.16)] transition-opacity duration-300 sm:-ml-[210px] sm:h-[300px] sm:w-[170px] md:-ml-[262px] md:h-[355px] md:w-[215px]"
             >
-              <img
-                src={prevPhoto.src}
-                alt={prevPhoto.alt}
-                width={prevPhoto.width}
-                height={prevPhoto.height}
-                draggable={false}
-                style={{ imageOrientation: 'from-image' }}
-                className="h-full w-full object-cover object-top"
-              />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={`prev-${prevPhoto.src}`}
+                  src={prevPhoto.src}
+                  alt={prevPhoto.alt}
+                  width={prevPhoto.width}
+                  height={prevPhoto.height}
+                  draggable={false}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.38 }}
+                  style={{ imageOrientation: 'from-image' }}
+                  className="h-full w-full object-cover object-top"
+                />
+              </AnimatePresence>
             </motion.button>
 
-            {/* Main Horizontal Digital Booklet Window */}
-            <div
-              className="relative w-full max-w-[660px] flex-1"
-              style={{ perspective: '1400px' }}
+            {/* Right Peek Photograph — positioned behind right edge of main photo */}
+            <motion.button
+              type="button"
+              onClick={() => goNext(true)}
+              whileHover={prefersReducedMotion ? undefined : { opacity: 0.85, x: 6 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              aria-label="Next booklet page"
+              style={prefersReducedMotion ? undefined : { rotate: 4 }}
+              className="absolute bottom-0 right-1/2 top-0 z-10 my-auto -mr-[156px] h-[220px] w-[116px] overflow-hidden rounded-xl bg-transparent opacity-55 shadow-[0_12px_28px_rgba(40,35,35,0.16)] transition-opacity duration-300 sm:-mr-[210px] sm:h-[300px] sm:w-[170px] md:-mr-[262px] md:h-[355px] md:w-[215px]"
             >
-              {/* Soft Left/Right Navigation Arrows */}
-              <motion.button
-                type="button"
-                onClick={() => goPrev(true)}
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                aria-label="Previous photograph"
-                className="absolute left-2.5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/90 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:left-3.5 sm:h-11 sm:w-11"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </motion.button>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.img
+                  key={`next-${nextPhoto.src}`}
+                  src={nextPhoto.src}
+                  alt={nextPhoto.alt}
+                  width={nextPhoto.width}
+                  height={nextPhoto.height}
+                  draggable={false}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.38 }}
+                  style={{ imageOrientation: 'from-image' }}
+                  className="h-full w-full object-cover object-top"
+                />
+              </AnimatePresence>
+            </motion.button>
 
-              <motion.button
-                type="button"
-                onClick={() => goNext(true)}
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                aria-label="Next photograph"
-                className="absolute right-2.5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/90 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:right-3.5 sm:h-11 sm:w-11"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </motion.button>
+            {/* Left & Right Navigation Arrows positioned neatly between center & side photos */}
+            <motion.button
+              type="button"
+              onClick={() => goPrev(true)}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+              aria-label="Previous photograph"
+              className="absolute left-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/92 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:left-2 sm:h-11 sm:w-11 md:left-3"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </motion.button>
 
-              {/* Main Booklet Photo Window — Fully transparent background showing the page naturally */}
-              <div className="relative h-[390px] w-full overflow-hidden rounded-2xl bg-transparent sm:h-[440px] md:h-[480px]">
-                {/* Golden light reflection gliding subtly across the active photo */}
-                {!prefersReducedMotion && (
-                  <div
-                    className="portrait-light-sweep pointer-events-none absolute -inset-y-4 left-0 z-20 w-[30%]"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.28) 48%, rgba(244,197,66,0.12) 56%, transparent 100%)',
-                    }}
-                    aria-hidden="true"
-                  />
-                )}
+            <motion.button
+              type="button"
+              onClick={() => goNext(true)}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+              aria-label="Next photograph"
+              className="absolute right-0 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/92 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:right-2 sm:h-11 sm:w-11 md:right-3"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </motion.button>
 
-                {/* Animated Sliding + 3D Page-Turn Main Photograph (100% Uncropped Original Ratio) */}
-                <AnimatePresence mode="wait" custom={direction} initial={false}>
-                  <motion.div
-                    key={activePhoto.src}
-                    custom={direction}
-                    variants={prefersReducedMotion ? undefined : pageVariants}
-                    initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
-                    animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
-                    exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
-                    transition={{
-                      duration: 0.56,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    drag={prefersReducedMotion ? false : 'x'}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={0.18}
-                    onDragEnd={handleDragEnd}
-                    onClick={() => {
-                      setIsPaused(true);
-                      onPlaySound?.('gallery');
-                      setLightboxOpen(true);
-                    }}
-                    style={{ transformStyle: 'preserve-3d' }}
-                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-center p-2.5 sm:p-4"
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setIsPaused(true);
-                        onPlaySound?.('gallery');
-                        setLightboxOpen(true);
-                      }
-                    }}
-                    aria-label={`View larger: ${activePhoto.alt}`}
-                  >
-                    <motion.img
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      width={activePhoto.width}
-                      height={activePhoto.height}
-                      draggable={false}
-                      initial={prefersReducedMotion ? undefined : { scale: 1.03 }}
-                      animate={prefersReducedMotion ? undefined : { scale: 1 }}
-                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                      style={{ imageOrientation: 'from-image' }}
-                      className="h-full max-h-full w-auto max-w-full select-none rounded-xl object-contain shadow-[0_10px_28px_rgba(40,35,35,0.18)]"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Subtle Expand-to-Fullscreen button */}
-                <button
-                  type="button"
+            {/* Foreground Center Main Photograph (z-20, fully visible, uncropped, transparent stage) */}
+            <div className="relative z-20 flex h-full items-center justify-center">
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                <motion.div
+                  key={activePhoto.src}
+                  custom={direction}
+                  variants={prefersReducedMotion ? undefined : pageVariants}
+                  initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
+                  animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
+                  exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
+                  transition={{
+                    duration: 0.56,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  drag={prefersReducedMotion ? false : 'x'}
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.18}
+                  onDragEnd={handleDragEnd}
                   onClick={() => {
                     setIsPaused(true);
                     onPlaySound?.('gallery');
                     setLightboxOpen(true);
                   }}
-                  aria-label="Open photograph in larger view"
-                  className="absolute bottom-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-[#790D26]/85 text-[#F4C542] shadow-md backdrop-blur-sm transition-transform hover:scale-105 hover:bg-[#B5123A]"
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="relative flex h-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl"
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setIsPaused(true);
+                      onPlaySound?.('gallery');
+                      setLightboxOpen(true);
+                    }
+                  }}
+                  aria-label={`View larger: ${activePhoto.alt}`}
                 >
-                  <Maximize2 className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
+                  {/* Golden light reflection gliding subtly across the main photo */}
+                  {!prefersReducedMotion && (
+                    <div
+                      className="portrait-light-sweep pointer-events-none absolute -inset-y-4 left-0 z-20 w-[30%]"
+                      style={{
+                        background:
+                          'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.3) 48%, rgba(244,197,66,0.14) 56%, transparent 100%)',
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
 
-            {/* Subtle Right Peek Page (Desktop only) */}
-            <motion.button
-              type="button"
-              onClick={() => goNext(true)}
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
-              aria-label="Next booklet page"
-              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-transparent opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
-            >
-              <img
-                src={nextPhoto.src}
-                alt={nextPhoto.alt}
-                width={nextPhoto.width}
-                height={nextPhoto.height}
-                draggable={false}
-                style={{ imageOrientation: 'from-image' }}
-                className="h-full w-full object-cover object-top"
-              />
-            </motion.button>
+                  <motion.img
+                    src={activePhoto.src}
+                    alt={activePhoto.alt}
+                    width={activePhoto.width}
+                    height={activePhoto.height}
+                    draggable={false}
+                    initial={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                    animate={prefersReducedMotion ? undefined : { scale: 1 }}
+                    transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ imageOrientation: 'from-image' }}
+                    className="h-full max-h-full w-auto max-w-[82vw] select-none rounded-2xl object-contain shadow-[0_20px_48px_rgba(40,35,35,0.24)] sm:max-w-[380px] md:max-w-[420px]"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsPaused(true);
+                      onPlaySound?.('gallery');
+                      setLightboxOpen(true);
+                    }}
+                    aria-label="Open photograph in larger view"
+                    className="absolute bottom-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-[#790D26]/88 text-[#F4C542] shadow-md backdrop-blur-sm transition-transform hover:scale-105 hover:bg-[#B5123A]"
+                  >
+                    <Maximize2 className="h-4 w-4" />
+                  </button>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
           {/* Animated Page Indicators, Counter & Subtle Pause/Play Slideshow Control */}
