@@ -101,14 +101,9 @@ export interface Translations {
     heading: string;
     intro: string;
     initiatives: {
-      id: 'elderly' | 'medical' | 'education' | 'community';
+      id: 'elderly' | 'medical' | 'education' | 'community' | 'seer-sevaigal' | 'eema-sadangu';
       title: string;
-      desc: string;
-    }[];
-    additionalServicesHeading: string;
-    additionalServices: {
-      id: 'seer-sevaigal' | 'eema-sadangu';
-      name: string;
+      desc?: string;
     }[];
     galleryHeading: string;
     galleryPlaceholderTitle: string;
@@ -333,16 +328,13 @@ export const translations: Record<Language, Translations> = {
           title: 'Community Welfare Initiatives',
           desc: 'Supporting underprivileged individuals and families through charitable and social development activities.',
         },
-      ],
-      additionalServicesHeading: 'Additional Services',
-      additionalServices: [
         {
           id: 'seer-sevaigal',
-          name: 'Wedding Seer (Seer Varisai) Services',
+          title: 'Wedding Seer (Seer Varisai) Services',
         },
         {
           id: 'eema-sadangu',
-          name: 'Funeral Rites Services',
+          title: 'Funeral Rites Services',
         },
       ],
       galleryHeading: 'Initiative Photographs',
@@ -597,16 +589,13 @@ export const translations: Record<Language, Translations> = {
           title: 'சமுதாய நலத் திட்டங்கள்',
           desc: 'நலிவடைந்த தனிநபர்கள் மற்றும் குடும்பங்களுக்கு அறப்பணி மற்றும் சமூக மேம்பாட்டு நடவடிக்கைகளின் மூலம் ஆதரவளித்தல்.',
         },
-      ],
-      additionalServicesHeading: 'கூடுதல் சேவைகள்',
-      additionalServices: [
         {
           id: 'seer-sevaigal',
-          name: 'சீர் சேவைகள்',
+          title: 'சீர் சேவைகள்',
         },
         {
           id: 'eema-sadangu',
-          name: 'ஈம சடங்கு',
+          title: 'ஈம சடங்கு',
         },
       ],
       galleryHeading: 'நலத்திட்டப் புகைப்படத் தொகுப்பு',
