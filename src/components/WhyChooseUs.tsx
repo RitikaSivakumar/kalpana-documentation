@@ -31,7 +31,7 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
     <motion.section
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFF9ED] py-12 sm:py-14 lg:py-16"
+      className="relative overflow-hidden border-b border-[#F4C542]/40 soft-cream-drift py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="3.5s" />
       <div

@@ -126,11 +126,20 @@ export default function Navbar({
       {/* Slim Animated Golden-Burgundy Top Strip */}
       <div className="golden-bar-shimmer h-1 w-full" aria-hidden="true" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 lg:px-8">
-        {/* LEFT SIDE: Transparent BNI Logo */}
-        <a
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 transition-all duration-300 sm:gap-3 sm:px-6 lg:px-8 ${
+          scrolled ? 'py-2' : 'py-2.5'
+        }`}
+      >
+        {/* LEFT SIDE: Static Transparent BNI Logo */}
+        <motion.a
           href="#home"
           onClick={() => onPlaySound('nav')}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.96 }}
           className="flex shrink-0 items-center focus:outline-none"
           aria-label="BNI Member"
         >
@@ -142,20 +151,25 @@ export default function Navbar({
             draggable={false}
             className="h-5 w-auto select-none bg-transparent object-contain sm:h-6 md:h-7"
           />
-        </a>
+        </motion.a>
 
-        {/* CENTER: Desktop Navigation */}
+        {/* CENTER: Staggered Desktop Navigation */}
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
-          {navLinks.map((link) => {
+          {navLinks.map((link, idx) => {
             const isActive =
               activeSection === link.sectionMatch ||
               (link.id === 'contact' && activeSection === 'locations');
 
             return (
-              <a
+              <motion.a
                 key={link.id}
                 href={link.href}
                 onClick={handleLinkClick}
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.05 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.95 }}
                 className={`font-ui group relative whitespace-nowrap rounded-md px-2 py-2 text-[12.5px] font-medium tracking-wide transition-colors duration-200 ${
                   isActive
                     ? 'text-[#B5123A]'
@@ -168,7 +182,7 @@ export default function Navbar({
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
-              </a>
+              </motion.a>
             );
           })}
         </nav>

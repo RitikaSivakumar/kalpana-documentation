@@ -124,7 +124,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
       id="contact"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="relative overflow-hidden bg-[#FFF9ED] py-12 sm:py-14 lg:py-16"
+      className="relative overflow-hidden soft-cream-drift py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="2.5s" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -430,7 +430,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
                   type="submit"
                   className="font-ui inline-flex items-center gap-2 rounded-lg bg-[#B5123A] px-7 py-3.5 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#790D26]"
                 >
-                  <MessageCircle className="icon-float h-4 w-4 text-[#F4C542]" />
+                  <MessageCircle className="icon-heartbeat h-4 w-4 text-[#F4C542]" />
                   <span>{t.submitBtn}</span>
                 </MagneticButton>
               </div>

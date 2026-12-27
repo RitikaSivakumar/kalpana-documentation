@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
+import FloatingParticles from './FloatingParticles';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -36,6 +37,14 @@ const INITIATIVE_ICONS = {
   community: HandHeart,
 };
 
+// Meaningful bespoke motion matching each charitable mission
+const INITIATIVE_ICON_CLASS = {
+  elderly: 'icon-heartbeat',
+  medical: 'icon-lifeline',
+  education: 'icon-uplift',
+  community: 'icon-sway',
+};
+
 /**
  * Full-width editorial section for Helping Bell Trust — Social Welfare & Community Development.
  * Intentionally uses open typography and delicate golden hairlines (no cards or boxed containers)
@@ -55,8 +64,9 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
           'linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 48%, #FFFFFF 100%)',
       }}
     >
-      {/* Subtle warm golden ambient beam */}
+      {/* Subtle warm golden ambient beam & delicate floating particles */}
       <SectionBeam subtle delay="1.2s" />
+      <FloatingParticles />
 
       {/* Top dignified thin burgundy-gold accent rule */}
       <div
@@ -89,6 +99,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
         <div className="mt-9 border-t border-[#F4C542]/55">
           {t.initiatives.map((initiative, idx) => {
             const Icon = INITIATIVE_ICONS[initiative.id];
+            const iconMotion = INITIATIVE_ICON_CLASS[initiative.id];
             return (
               <motion.div
                 key={initiative.id}
@@ -103,12 +114,12 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 onMouseEnter={() => onPlaySound?.('hover')}
-                className="group grid grid-cols-1 items-start gap-3 border-b border-[#F4C542]/45 py-5 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-6"
+                className="group relative grid grid-cols-1 items-start gap-3 py-5 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-6"
               >
-                {/* Minimal Icon + Initiative Heading (No card/box) */}
+                {/* Minimal Icon with meaningful motion + Initiative Heading (No card/box) */}
                 <div className="flex items-start gap-4 md:col-span-5">
                   <div className="mt-0.5 shrink-0 text-[#B5123A] transition-transform duration-300 group-hover:scale-110">
-                    <Icon className="icon-float h-7 w-7 stroke-[1.6]" />
+                    <Icon className={`${iconMotion} h-7 w-7 stroke-[1.6]`} />
                   </div>
                   <h3 className="font-heading text-xl font-bold leading-snug text-[#790D26] transition-colors duration-300 group-hover:text-[#B5123A] sm:text-[1.45rem]">
                     {initiative.title}
@@ -121,6 +132,20 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                     {initiative.desc}
                   </p>
                 </div>
+
+                {/* Animated drawing golden hairline divider */}
+                <motion.span
+                  initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.1 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#F4C542]/55"
+                  aria-hidden="true"
+                />
               </motion.div>
             );
           })}

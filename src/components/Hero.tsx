@@ -12,11 +12,9 @@ import {
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
-import type { Language } from '../hooks/useLanguage';
 import type { SoundEffect } from '../hooks/useSound';
 
 interface HeroProps {
-  language: Language;
   t: Translations['hero'];
   onPlaySound?: (effect: SoundEffect) => void;
 }
@@ -59,12 +57,11 @@ function AnimatedCount({ target }: { target: number }) {
   );
 }
 
-export default function Hero({ language, t, onPlaySound }: HeroProps) {
+export default function Hero({ t, onPlaySound }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
 
   const headingWords = t.heading.split(' ');
-  let runningCharIdx = 0;
 
   return (
     <section
@@ -89,59 +86,31 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
               <span>{t.eyebrow}</span>
             </motion.div>
 
-            {/* Letter-by-letter reveal in English; word-safe reveal in Tamil */}
+            {/* Word-by-word animated main heading (smooth rise & fade, zero clipping) */}
             <h1 key={t.heading} className="font-heading hero-heading mt-6 text-[#B5123A]">
-              {language === 'en'
-                ? headingWords.map((word, wIdx) => {
-                    const chars = Array.from(word);
-                    const wordStart = runningCharIdx;
-                    runningCharIdx += chars.length + 1;
-                    return (
-                      <span
-                        key={`${word}-${wIdx}`}
-                        className="mr-[0.26em] inline-block whitespace-nowrap py-[0.04em] align-baseline last:mr-0"
-                      >
-                        {chars.map((char, cIdx) => (
-                          <motion.span
-                            key={`${wIdx}-${cIdx}`}
-                            className="inline-block"
-                            initial={
-                              prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
-                            }
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                              duration: 0.36,
-                              delay: Math.min(0.08 + (wordStart + cIdx) * 0.018, 0.95),
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                          >
-                            {char}
-                          </motion.span>
-                        ))}
-                      </span>
-                    );
-                  })
-                : headingWords.map((word, index) => (
-                    <span
-                      key={`${word}-${index}`}
-                      className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
-                    >
-                      <motion.span
-                        className="inline-block"
-                        initial={
-                          prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.48,
-                          delay: 0.08 + index * 0.08,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    </span>
-                  ))}
+              {headingWords.map((word, index) => (
+                <span
+                  key={`${word}-${index}`}
+                  className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
+                >
+                  <motion.span
+                    className="inline-block"
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 22, filter: 'blur(4px)' }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{
+                      duration: 0.48,
+                      delay: 0.08 + index * 0.085,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
 
             <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
@@ -191,11 +160,11 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
             className="flex flex-col items-center lg:col-span-6 lg:items-end"
           >
             <div className="portrait-float w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[520px]">
-              {/* Direct gold-bordered portrait image — zero white outer container */}
+              {/* Direct gold-bordered portrait image with soft breathing golden glow — zero white outer box, zero lines */}
               <motion.div
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.014 }}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] shadow-[0_22px_54px_rgba(121,13,38,0.18),0_4px_18px_rgba(244,197,66,0.24)] transition-shadow duration-300 hover:shadow-[0_28px_68px_rgba(121,13,38,0.24),0_0_26px_rgba(244,197,66,0.38)]"
+                className="golden-glow-ring overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] transition-shadow duration-300"
               >
                 {!imgError ? (
                   <img
@@ -264,6 +233,7 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                 onMouseEnter={() => onPlaySound?.('hover')}
                 className={`group flex items-center gap-3.5 rounded-2xl border-2 px-4 py-4 transition-shadow duration-300 sm:px-5 ${
                   isCenter

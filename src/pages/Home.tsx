@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import ScrollProgress from '../components/ScrollProgress';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
@@ -27,6 +28,8 @@ export default function Home({
   onPlaySound,
   t,
 }: HomeProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#282323]">
       <ScrollProgress />
@@ -39,15 +42,19 @@ export default function Home({
         brandName={t.intro.brandName}
       />
 
-      <main>
-        <Hero language={language} t={t.hero} onPlaySound={onPlaySound} />
+      <motion.main
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Hero t={t.hero} onPlaySound={onPlaySound} />
         <About t={t.about} onPlaySound={onPlaySound} />
         <Services language={language} t={t.services} onPlaySound={onPlaySound} />
         <WhyChooseUs t={t.whyUs} onPlaySound={onPlaySound} />
         <HelpingBellTrust t={t.trust} onPlaySound={onPlaySound} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
         <Contact language={language} t={t.contact} onPlaySound={onPlaySound} />
-      </main>
+      </motion.main>
 
       <Footer
         language={language}

@@ -20,7 +20,7 @@ export default function About({ t, onPlaySound }: AboutProps) {
       id="about"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.25 }}
-      className="relative overflow-hidden border-y border-[#F4C542]/40 bg-[#FFF9ED] py-12 sm:py-14 lg:py-16"
+      className="relative overflow-hidden border-y border-[#F4C542]/40 soft-cream-drift py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="1s" />
 

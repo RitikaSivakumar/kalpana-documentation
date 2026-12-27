@@ -436,6 +436,79 @@ body.lang-ta .section-heading {
   will-change: transform, opacity;
 }
 
+/* Bespoke meaningful icon animations for Helping Bell Trust */
+@keyframes iconHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.13);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes iconLifelinePulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, -2px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes iconUplift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes softGradientDrift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.icon-heartbeat {
+  animation: iconHeartbeat 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.icon-lifeline {
+  animation: iconLifelinePulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.icon-uplift {
+  animation: iconUplift 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.soft-cream-drift {
+  background: linear-gradient(120deg, #fff9ed 0%, #ffffff 42%, #fff6e2 78%, #fff9ed 100%);
+  background-size: 220% 220%;
+  animation: softGradientDrift 16s ease-in-out infinite;
+}
+
 /* Header & Footer golden bar subtle shimmer */
 @keyframes barShimmer {
   0% {
@@ -509,6 +582,10 @@ body.lang-ta .section-heading {
   .icon-float,
   .icon-sway,
   .icon-pin-pulse,
+  .icon-heartbeat,
+  .icon-lifeline,
+  .icon-uplift,
+  .soft-cream-drift,
   .golden-bar-shimmer {
     animation: none !important;
   }
