@@ -171,4 +171,40 @@ export const BNI_GALLERY_PHOTOS: BniGalleryPhoto[] = [
     height: 1600,
     alt: 'Prof. Kalpana C holding a BNI One to One Planner during an outdoor member meeting',
   },
+  {
+    src: '/images/bni/bni-27.jpg',
+    width: 900,
+    height: 1600,
+    alt: 'BNI member speaking during a chapter meeting session',
+  },
+  {
+    src: '/images/bni/bni-28.jpg',
+    width: 715,
+    height: 1600,
+    alt: 'Prof. Kalpana C holding a BNI One to One Business Strategy Planner with a fellow member',
+  },
+  {
+    src: '/images/bni/bni-29.jpg',
+    width: 715,
+    height: 1600,
+    alt: 'Prof. Kalpana C sharing a BNI One to One Planner at a jewellery showroom',
+  },
+  {
+    src: '/images/bni/bni-30.jpg',
+    width: 1600,
+    height: 1200,
+    alt: 'Prof. Kalpana C visiting a BNI member showroom',
+  },
+  {
+    src: '/images/bni/bni-31.jpg',
+    width: 1280,
+    height: 960,
+    alt: 'Prof. Kalpana C presenting a BNI She Leads flyer with women business leaders',
+  },
+  {
+    src: '/images/bni/bni-32.jpg',
+    width: 1125,
+    height: 2000,
+    alt: 'Prof. Kalpana C in a BNI One to One Planner meeting beside BNI recognition trophies',
+  },
 ];
