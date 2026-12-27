@@ -9,7 +9,6 @@ import {
   Users,
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
-import SectionBeam from './SectionBeam';
 import AnimatedHeading from './AnimatedHeading';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
@@ -42,67 +41,68 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
       ref={sectionRef}
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="relative overflow-hidden border-b border-[#F4C542]/40 soft-cream-drift py-12 sm:py-14 lg:py-16"
+      className="section-cream relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
     >
-      <SectionBeam subtle delay="3.5s" />
       <motion.div
         style={prefersReducedMotion ? undefined : { y: ringY }}
-        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-[#F4C542]/30"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-[#F4C542]/22"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
-          className="mx-auto max-w-3xl text-center"
+          className="mx-auto max-w-2xl text-center"
         >
-          <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
+          <p className="font-ui text-[11px] font-bold uppercase tracking-[0.2em] text-[#790D26]">
             {t.eyebrow}
           </p>
           <AnimatedHeading
             text={t.heading}
-            className="font-heading section-heading mt-2.5 text-[#B5123A]"
+            className="font-heading section-heading mt-2.5 text-[#790D26]"
           />
-          <GoldenDivider align="center" className="mt-5" />
+          <GoldenDivider align="center" className="mt-4" />
           <motion.p
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base"
+            className="mt-4 text-[15px] leading-[1.75] text-[#282323]/80 sm:text-base"
           >
             {t.subtitle}
           </motion.p>
         </motion.div>
 
-        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Open Architectural Grid — clean top gold hairlines, zero boxy card clutter */}
+        <div className="mt-11 grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-10">
           {t.features.map((feature, index) => {
             const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
-            const fromLeft = index % 2 === 0;
             return (
               <motion.div
                 key={feature.title}
-                initial={{ opacity: 0, x: fromLeft ? -18 : 18, scale: 0.96 }}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.52, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.48, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={prefersReducedMotion ? undefined : { y: -3 }}
                 onMouseEnter={() => onPlaySound?.('hover')}
-                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-                className="glass-sheen group flex flex-col rounded-2xl border border-[#F4C542]/65 bg-[#FFFFFF] p-6 transition-[box-shadow,border-color] duration-300 hover:border-[#F4C542] hover:shadow-goldGlow"
+                className="group border-t border-[#F4C542]/55 pt-6 transition-colors duration-300 hover:border-[#B5123A]/55"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#F4C542] bg-[#FFF9ED] text-[#B5123A] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-6">
-                  <Icon
-                    className={`${
-                      index % 2 === 0 ? 'icon-float' : 'icon-sway'
-                    } h-6 w-6 stroke-[1.75]`}
-                  />
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFFFFF] text-[#B5123A] ring-1 ring-[#F4C542]/65 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
+                    <Icon
+                      className={`${
+                        index % 2 === 0 ? 'icon-float' : 'icon-sway'
+                      } h-5 w-5 stroke-[1.75]`}
+                    />
+                  </div>
+                  <h3 className="font-ui text-[15.5px] font-bold leading-snug text-[#790D26] transition-colors group-hover:text-[#B5123A]">
+                    {feature.title}
+                  </h3>
                 </div>
-                <h3 className="font-ui mt-5 text-base font-bold text-[#790D26] transition-colors group-hover:text-[#B5123A]">
-                  {feature.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#282323]/80">
+                <p className="mt-3.5 text-sm leading-[1.75] text-[#282323]/82">
                   {feature.desc}
                 </p>
               </motion.div>

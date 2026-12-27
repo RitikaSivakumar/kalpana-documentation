@@ -43,11 +43,11 @@ export default function Footer({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.55 }}
-      className="bg-[#790D26] text-[#FFFFFF]"
+      className="bg-gradient-to-b from-[#790D26] to-[#5B081B] text-[#FFFFFF]"
     >
-      <div className="golden-bar-shimmer h-1.5 w-full" aria-hidden="true" />
+      <div className="golden-bar-shimmer h-[3px] w-full" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <motion.div

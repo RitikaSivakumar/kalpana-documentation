@@ -528,9 +528,7 @@ body.lang-ta .section-heading {
 }
 
 .golden-bar-shimmer {
-  background: linear-gradient(90deg, #b5123a 0%, #f4c542 30%, #f9df8b 50%, #f4c542 70%, #b5123a 100%);
-  background-size: 200% 100%;
-  animation: barShimmer 14s ease-in-out infinite;
+  background: linear-gradient(90deg, #790d26 0%, #b5123a 22%, #c99214 50%, #f4c542 78%, #790d26 100%);
 }
 
 /* Glass sheen sweep on cards & portraits */
@@ -582,31 +580,7 @@ body.lang-ta .section-heading {
 }
 
 .border-travel-gold::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(
-    from var(--gold-angle),
-    transparent 0deg,
-    transparent 240deg,
-    rgba(244, 197, 66, 0.25) 280deg,
-    #f4c542 325deg,
-    #fff4c2 342deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: goldBorderTravel 6s linear infinite;
-  pointer-events: none;
-  z-index: 3;
+  content: none;
 }
 
 /* Tactile golden ripple ring on button clicks */
@@ -643,7 +617,14 @@ body.lang-ta .section-heading {
   color: transparent;
 }
 
-/* Soft periodic golden light sweep across the founder portrait */
+/* Consistent calm architectural section surfaces & hairline transitions */
+.section-cream {
+  background: linear-gradient(180deg, #fffaf0 0%, #fff6e5 55%, #fffaf0 100%);
+}
+
+.section-white {
+  background: #ffffff;
+}
 @keyframes portraitSweep {
   0%,
   60% {

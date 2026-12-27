@@ -403,7 +403,7 @@ export const translations: Record<Language, Translations> = {
     footer: {
       tagline: 'Est. 2010 • Pollachi & Anamalai',
       description:
-        'Reliable real estate documentation, stamp paper preparation, and legal works serving the Pollachi region.',
+        'Reliable real estate documentation, stamp paper preparation, and 100+ legal works—offering services all over Tamil Nadu since 2010.',
       quickLinksTitle: 'Quick Links',
       servicesTitle: 'Service Sections',
       contactTitle: 'Quick Contact',
@@ -645,7 +645,7 @@ export const translations: Record<Language, Translations> = {
     footer: {
       tagline: '2010 முதல் • பொள்ளாச்சி & ஆனைமலை',
       description:
-        'பொள்ளாச்சி வட்டாரத்திற்கான நம்பகமான ரியல் எஸ்டேட் ஆவணங்கள், முத்திரைத்தாள் தயாரிப்பு மற்றும் சட்டப் பணிகள் மையம்.',
+        'தமிழ்நாடு முழுவதும் நம்பகமான ரியல் எஸ்டேட் ஆவணங்கள், முத்திரைத்தாள் தயாரிப்பு மற்றும் 100+ சட்டப் பணிகள் மையம்.',
       quickLinksTitle: 'விரைவு இணைப்புகள்',
       servicesTitle: 'சேவைப் பிரிவுகள்',
       contactTitle: 'சுருக்கத் தொடர்பு',

@@ -203,7 +203,7 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
               onMouseLeave={handlePortraitLeave}
               className="portrait-float w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[520px]"
             >
-              {/* Direct gold-bordered portrait image with soft breathing glow, 3D parallax & light sweep — zero white box, zero lines */}
+              {/* Direct gold-bordered non-clickable upright portrait frame — zero white box, zero lines, zero glitter */}
               <motion.div
                 style={
                   prefersReducedMotion
@@ -214,21 +214,10 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                         transformStyle: 'preserve-3d',
                       }
                 }
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.012 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="golden-glow-ring relative overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] transition-shadow duration-300"
+                className="pointer-events-auto relative overflow-hidden rounded-2xl border-2 border-[#F4C542] bg-[#FFF9ED] shadow-[0_18px_46px_rgba(121,13,38,0.12),0_0_0_1px_rgba(244,197,66,0.28)]"
               >
-                {/* Delicate periodic golden light sweep across the framed portrait */}
-                {!prefersReducedMotion && (
-                  <div
-                    className="portrait-light-sweep pointer-events-none absolute -inset-y-10 left-0 z-10 w-[34%]"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.42) 48%, rgba(244,197,66,0.2) 56%, transparent 100%)',
-                    }}
-                    aria-hidden="true"
-                  />
-                )}
                 {!imgError ? (
                   <img
                     src={BUSINESS_CONTACT.images.profile}
@@ -288,8 +277,8 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Achievement Highlights — Compact strip directly below profile content */}
-        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-3 lg:gap-5">
+        {/* Achievement Highlights — Open architectural hairline stat strip (no bulky widget boxes) */}
+        <div className="mt-10 grid grid-cols-1 divide-y divide-[#F4C542]/45 border-y border-[#F4C542]/45 sm:mt-12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {t.achievements.map((item, idx) => {
             const isCenter = item.id === 'rank';
             const Icon =
@@ -302,41 +291,39 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
             return (
               <motion.div
                 key={item.id}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.52,
-                  delay: idx * 0.1,
+                  duration: 0.5,
+                  delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                 onMouseEnter={() => onPlaySound?.('hover')}
-                className={`group flex items-center gap-3.5 rounded-2xl border-2 px-4 py-4 transition-shadow duration-300 sm:px-5 ${
+                className={`group flex items-center gap-4 px-2 py-5 transition-colors duration-300 sm:justify-center sm:px-6 sm:py-6 ${
                   isCenter
-                    ? 'border-travel-gold border-[#F4C542] bg-gradient-to-br from-[#790D26] to-[#B5123A] text-[#FFFFFF] shadow-elevated hover:shadow-[0_18px_40px_rgba(121,13,38,0.28)]'
-                    : 'border-[#F4C542]/85 bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'
+                    ? 'bg-[#FFF9ED]/85 hover:bg-[#FFF6E0]'
+                    : 'hover:bg-[#FFF9ED]/50'
                 }`}
               >
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 ${
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 ${
                     isCenter
-                      ? 'border-[#F4C542] bg-[#FFFFFF]/12 text-[#F4C542]'
-                      : 'border-[#F4C542] bg-[#FFFFFF] text-[#B5123A]'
+                      ? 'bg-[#790D26] text-[#F4C542]'
+                      : 'bg-[#FFF9ED] text-[#B5123A] ring-1 ring-[#F4C542]/70'
                   }`}
                 >
                   <Icon
                     className={`${
                       item.id === 'coverage' ? 'icon-pin-pulse' : 'icon-float'
-                    } h-6 w-6 stroke-[1.9]`}
+                    } h-5 w-5 stroke-[1.85]`}
                   />
                 </div>
 
                 <div className="min-w-0">
                   <p
-                    className={`font-heading text-2xl font-bold leading-tight sm:text-[1.7rem] ${
-                      isCenter ? 'text-[#F4C542]' : 'text-[#B5123A]'
+                    className={`font-heading text-2xl font-bold leading-tight sm:text-[1.75rem] ${
+                      isCenter ? 'text-[#790D26]' : 'text-[#B5123A]'
                     }`}
                   >
                     {item.numeric ? <AnimatedCount target={item.numeric} /> : item.title}
@@ -345,10 +332,8 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.42, delay: 0.14 + idx * 0.1 }}
-                    className={`font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] sm:text-[12.5px] ${
-                      isCenter ? 'text-[#FFF9ED]' : 'text-[#790D26]'
-                    }`}
+                    transition={{ duration: 0.42, delay: 0.12 + idx * 0.08 }}
+                    className="font-ui mt-0.5 text-[11.5px] font-semibold uppercase tracking-[0.09em] text-[#790D26]/85 sm:text-xs"
                   >
                     {item.subtitle}
                   </motion.p>

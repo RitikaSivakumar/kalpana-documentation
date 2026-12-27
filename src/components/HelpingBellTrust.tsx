@@ -16,8 +16,6 @@ import {
   X,
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
-import SectionBeam from './SectionBeam';
-import FloatingParticles from './FloatingParticles';
 import AnimatedHeading from './AnimatedHeading';
 import AmbientGlow from './AmbientGlow';
 import type { Translations } from '../data/translations';
@@ -179,13 +177,11 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
       id="helping-bell-trust"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.15 }}
-      className="relative overflow-hidden border-y border-[#F4C542]/55 bg-[#FFFFFF] py-12 sm:py-14 lg:py-16"
+      className="section-white relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
       style={{
-        background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 48%, #FFFFFF 100%)',
+        background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 50%, #FFFFFF 100%)',
       }}
     >
-      <SectionBeam subtle delay="1.2s" />
-      <FloatingParticles />
       <motion.div
         style={prefersReducedMotion ? undefined : { y: bgParallaxY }}
         className="pointer-events-none absolute inset-0"
