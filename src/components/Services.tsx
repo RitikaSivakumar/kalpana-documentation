@@ -403,7 +403,7 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
                 })}
               </div>
 
-              {/* Additional Services — exact Tamil terms preserved separately (சீர் சேவைகள் & ஈம சடங்கு) */}
+              {/* Additional Services — exact approved bilingual names (separate entries under Documentation Works) */}
               <motion.div
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -432,8 +432,10 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
                             <ServiceIcon className="h-5 w-5 stroke-[1.8]" />
                           </span>
                           <span
-                            lang="ta"
-                            className="font-ta text-[17px] font-bold leading-snug text-[#790D26] transition-colors group-hover:text-[#B5123A]"
+                            lang={language}
+                            className={`text-[15.5px] font-bold leading-snug text-[#790D26] transition-colors group-hover:text-[#B5123A] sm:text-[16.5px] ${
+                              language === 'ta' ? 'font-ta' : 'font-ui'
+                            }`}
                           >
                             {service.label[language]}
                           </span>

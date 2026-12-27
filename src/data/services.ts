@@ -3,7 +3,6 @@ export type ServiceCategoryId = 'documentation' | 'real-estate' | 'legal-works';
 export interface BilingualText {
   en: string;
   ta: string;
-  preserveTamil?: boolean;
 }
 
 export interface DocumentationSubcategory {
@@ -233,7 +232,7 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
 ];
 
 /**
- * Additional services displayed as separate entries retaining exact Tamil spellings.
+ * Additional services displayed as separate entries with exact approved bilingual names.
  */
 export const ADDITIONAL_TAMIL_SERVICES: {
   id: string;
@@ -243,24 +242,22 @@ export const ADDITIONAL_TAMIL_SERVICES: {
   {
     id: 'seer-sevaigal',
     label: {
-      en: 'சீர் சேவைகள்',
+      en: 'Wedding Seer (Seer Varisai) Services',
       ta: 'சீர் சேவைகள்',
-      preserveTamil: true,
     },
     whatsappPrompt: {
-      en: 'Hello Kalpana Documentation, I would like to enquire about சீர் சேவைகள்.',
+      en: 'Hello Kalpana Documentation, I would like to enquire about Wedding Seer (Seer Varisai) Services.',
       ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், சீர் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
     },
   },
   {
     id: 'eema-sadangu',
     label: {
-      en: 'ஈம சடங்கு',
+      en: 'Funeral Rites Services',
       ta: 'ஈம சடங்கு',
-      preserveTamil: true,
     },
     whatsappPrompt: {
-      en: 'Hello Kalpana Documentation, I would like to enquire about ஈம சடங்கு.',
+      en: 'Hello Kalpana Documentation, I would like to enquire about Funeral Rites Services.',
       ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ஈம சடங்கு குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
     },
   },
