@@ -53,7 +53,7 @@ export default function Home({
         <WhyChooseUs t={t.whyUs} onPlaySound={onPlaySound} />
         <HelpingBellTrust t={t.trust} onPlaySound={onPlaySound} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
-        <Contact language={language} t={t.contact} onPlaySound={onPlaySound} />
+        <Contact t={t.contact} onPlaySound={onPlaySound} />
       </motion.main>
 
       <Footer

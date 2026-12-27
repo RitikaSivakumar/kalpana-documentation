@@ -359,7 +359,7 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'Get in Touch',
       heading: 'Contact Us',
       subtitle:
-        'Reach our mobile desk, email us, or prepare a structured WhatsApp enquiry below.',
+        'Reach our mobile desk directly by phone or email for any documentation or legal assistance.',
       directInfoTitle: 'Direct Contact',
       primaryPhoneLabel: 'Primary Mobile & WhatsApp',
       additionalPhonesLabel: 'Alternate Mobile Numbers',
@@ -601,7 +601,7 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'தொடர்பு கொள்ள',
       heading: 'தொடர்புக்கு',
       subtitle:
-        'எங்கள் மொபைல் எண்ணை அழைக்கவும், மின்னஞ்சல் அனுப்பவும் அல்லது கீழே உள்ள படிவத்தில் வாட்ஸ்அப் விசாரணையைத் தயார் செய்யவும்.',
+        'ஆவணங்கள் அல்லது சட்ட உதவிகளுக்கு எங்கள் மொபைல் எண் அல்லது மின்னஞ்சல் மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.',
       directInfoTitle: 'நேரடித் தொடர்பு',
       primaryPhoneLabel: 'முதன்மை மொபைல் & வாட்ஸ்அப்',
       additionalPhonesLabel: 'மாற்று மொபைல் எண்கள்',
