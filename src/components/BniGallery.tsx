@@ -15,29 +15,13 @@ interface BniGalleryProps {
   onPlaySound?: (effect: SoundEffect) => void;
 }
 
-const SLIDE_VARIANTS = {
-  enter: (direction: number) => ({
-    x: direction >= 0 ? 40 : -40,
-    opacity: 0,
-    scale: 0.985,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction >= 0 ? -40 : 40,
-    opacity: 0,
-    scale: 0.985,
-  }),
-};
-
 /**
  * Adaptive BNI Gallery:
  * - Clean soft ivory/white background (no solid maroon panel behind photos).
  * - Automatically sizes tightly around each photograph's natural portrait,
  *   landscape, or square aspect ratio using object-fit: contain.
+ * - Renders the active photograph directly from BNI_GALLERY_PHOTOS[safeIndex]
+ *   with enter-only animation (no blocking exit queue / stale image reuse).
  * - Dynamically supports any number of photographs added to src/data/bniGallery.ts.
  */
 export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps) {
@@ -45,7 +29,8 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
   const isTa = language === 'ta';
   const total = BNI_GALLERY_PHOTOS.length;
 
-  const [[activeIndex, direction], setSlide] = useState<[number, number]>([0, 1]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const thumbStripRef = useRef<HTMLDivElement | null>(null);
@@ -54,28 +39,52 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const hasMountedRef = useRef(false);
 
-  const safeIndex = total > 0 ? Math.min(activeIndex, total - 1) : 0;
+  const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0;
+  const activePhoto = total > 0 ? BNI_GALLERY_PHOTOS[safeIndex] : null;
 
-  const goTo = useCallback(
-    (nextIndex: number, dir?: number) => {
+  const selectIndex = useCallback(
+    (index: number) => {
       if (total === 0) return;
-      const wrapped = ((nextIndex % total) + total) % total;
-      setSlide(([prev]) => {
-        const computedDir = dir ?? (nextIndex >= prev ? 1 : -1);
-        return [wrapped, computedDir];
+      const wrapped = ((index % total) + total) % total;
+      setDirection((prevDir) => {
+        if (wrapped === safeIndex) return prevDir;
+        return wrapped > safeIndex ? 1 : -1;
       });
+      setActiveIndex(wrapped);
       onPlaySound?.('gallery');
     },
-    [total, onPlaySound]
+    [total, safeIndex, onPlaySound]
   );
 
   const showPrev = useCallback(() => {
-    goTo(safeIndex - 1, -1);
-  }, [safeIndex, goTo]);
+    if (total === 0) return;
+    setDirection(-1);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+    onPlaySound?.('gallery');
+  }, [total, onPlaySound]);
 
   const showNext = useCallback(() => {
-    goTo(safeIndex + 1, 1);
-  }, [safeIndex, goTo]);
+    if (total === 0) return;
+    setDirection(1);
+    setActiveIndex((prev) => (prev + 1) % total);
+    onPlaySound?.('gallery');
+  }, [total, onPlaySound]);
+
+  // Preload adjacent photographs so switching via arrows or thumbnails is instant
+  useEffect(() => {
+    if (total <= 1 || typeof window === 'undefined') return;
+    const indicesToPreload = [
+      (safeIndex + 1) % total,
+      (safeIndex + 2) % total,
+      (safeIndex - 1 + total) % total,
+    ];
+    indicesToPreload.forEach((idx) => {
+      const photo = BNI_GALLERY_PHOTOS[idx];
+      if (!photo) return;
+      const img = new window.Image();
+      img.src = photo.src;
+    });
+  }, [safeIndex, total]);
 
   // Scroll only inside the horizontal thumbnail strip (never moves the main page)
   useEffect(() => {
@@ -118,8 +127,6 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
       window.removeEventListener('keydown', handleKey);
     };
   }, [lightboxOpen, showPrev, showNext, onPlaySound]);
-
-  const activePhoto = total > 0 ? BNI_GALLERY_PHOTOS[safeIndex] : null;
 
   return (
     <motion.section
@@ -200,7 +207,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                 else if (delta >= 45) showPrev();
               }}
             >
-              {/* Desktop/Tablet Left Arrow (sits neatly outside the photograph) */}
+              {/* Desktop/Tablet Left Arrow */}
               {total > 1 && (
                 <motion.button
                   type="button"
@@ -214,39 +221,40 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                 </motion.button>
               )}
 
-              {/* Natural-Ratio Photograph Frame (shrinks snugly to portrait, expands for landscape) */}
+              {/* Natural-Ratio Photograph Frame — enter-only keyed render ensures immediate swap */}
               <div className="flex min-w-0 flex-1 items-center justify-center">
-                <AnimatePresence mode="wait" custom={direction} initial={false}>
-                  <motion.button
+                <motion.button
+                  key={activePhoto.src}
+                  type="button"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0.2, x: direction * 22 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={() => {
+                    onPlaySound?.('gallery');
+                    setLightboxOpen(true);
+                  }}
+                  aria-label={`${t.zoomHint}: ${activePhoto.alt}`}
+                  className="group relative inline-flex max-w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[#F4C542]/80 bg-[#FFFDF8] shadow-[0_14px_38px_rgba(40,35,35,0.1)] transition-shadow duration-300 hover:shadow-[0_18px_46px_rgba(121,13,38,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2"
+                >
+                  <img
                     key={activePhoto.src}
-                    type="button"
-                    custom={direction}
-                    variants={prefersReducedMotion ? undefined : SLIDE_VARIANTS}
-                    initial={prefersReducedMotion ? { opacity: 1 } : 'enter'}
-                    animate="center"
-                    exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
-                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                    onClick={() => {
-                      onPlaySound?.('gallery');
-                      setLightboxOpen(true);
-                    }}
-                    aria-label={`${t.zoomHint}: ${activePhoto.alt}`}
-                    className="group relative inline-flex max-w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[#F4C542]/80 bg-[#FFFDF8] shadow-[0_14px_38px_rgba(40,35,35,0.1)] transition-shadow duration-300 hover:shadow-[0_18px_46px_rgba(121,13,38,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2"
-                  >
-                    <img
-                      src={activePhoto.src}
-                      alt={activePhoto.alt}
-                      width={activePhoto.width}
-                      height={activePhoto.height}
-                      decoding="async"
-                      style={{ imageOrientation: 'from-image' }}
-                      className="block h-auto max-h-[64vh] w-auto max-w-full object-contain sm:max-h-[70vh]"
-                    />
-                  </motion.button>
-                </AnimatePresence>
+                    src={activePhoto.src}
+                    alt={activePhoto.alt}
+                    width={activePhoto.width}
+                    height={activePhoto.height}
+                    loading="eager"
+                    decoding="sync"
+                    style={{ imageOrientation: 'from-image' }}
+                    className="block h-auto max-h-[64vh] w-auto max-w-full object-contain sm:max-h-[70vh]"
+                  />
+                </motion.button>
               </div>
 
-              {/* Desktop/Tablet Right Arrow (sits neatly outside the photograph) */}
+              {/* Desktop/Tablet Right Arrow */}
               {total > 1 && (
                 <motion.button
                   type="button"
@@ -261,7 +269,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               )}
             </div>
 
-            {/* Clean Controls & Image Counter Row (below photo — never obscures faces or edges) */}
+            {/* Clean Controls & Image Counter Row */}
             <div className="mt-4 flex items-center justify-center gap-3">
               {total > 1 && (
                 <button
@@ -274,7 +282,10 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                 </button>
               )}
 
-              <span className="font-ui inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/70 bg-[#FFF9ED] px-3.5 py-1 text-xs font-bold tabular-nums tracking-wider text-[#790D26]">
+              <span
+                aria-live="polite"
+                className="font-ui inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/70 bg-[#FFF9ED] px-3.5 py-1 text-xs font-bold tabular-nums tracking-wider text-[#790D26]"
+              >
                 {safeIndex + 1} / {total}
               </span>
 
@@ -303,7 +314,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               )}
             </div>
 
-            {/* Horizontal Thumbnail Preview Strip (auto-adapts to any number of photos) */}
+            {/* Horizontal Thumbnail Preview Strip */}
             {total > 1 && (
               <div
                 ref={thumbStripRef}
@@ -319,7 +330,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                         thumbRefs.current[idx] = el;
                       }}
                       type="button"
-                      onClick={() => goTo(idx)}
+                      onClick={() => selectIndex(idx)}
                       aria-label={`${isTa ? 'புகைப்படம்' : 'Photo'} ${idx + 1}: ${photo.alt}`}
                       aria-current={isActive ? 'true' : undefined}
                       className={`group/thumb relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FFF9ED] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:h-[72px] sm:w-24 ${
@@ -347,7 +358,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
         )}
       </div>
 
-      {/* Full-Screen Lightbox */}
+      {/* Full-Screen Lightbox — enter-only keyed image swap */}
       <AnimatePresence>
         {lightboxOpen && activePhoto && (
           <motion.div
@@ -355,7 +366,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2 }}
             onClick={() => {
               onPlaySound?.('click');
               setLightboxOpen(false);
@@ -407,20 +418,23 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               </motion.button>
             )}
 
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                key={activePhoto.src}
-                src={activePhoto.src}
-                alt={activePhoto.alt}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                onClick={(e) => e.stopPropagation()}
-                style={{ imageOrientation: 'from-image' }}
-                className="max-h-[88vh] w-auto max-w-[92vw] rounded-lg object-contain shadow-2xl"
-              />
-            </AnimatePresence>
+            <motion.img
+              key={activePhoto.src}
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1 }
+                  : { opacity: 0.25, scale: 0.97 }
+              }
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              loading="eager"
+              decoding="sync"
+              style={{ imageOrientation: 'from-image' }}
+              className="max-h-[88vh] w-auto max-w-[92vw] rounded-lg object-contain shadow-2xl"
+            />
 
             {total > 1 && (
               <motion.button
