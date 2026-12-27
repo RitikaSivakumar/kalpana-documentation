@@ -3,8 +3,8 @@ import { Menu, X, Volume2, VolumeX, Music } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
+import { BUSINESS_CONTACT, type Translations } from '../data/translations';
 import type { Language } from '../hooks/useLanguage';
-import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
 interface NavbarProps {
@@ -30,6 +30,12 @@ const SECTION_IDS = [
   'contact',
 ];
 
+/**
+ * Header / Navigation layout:
+ * - LEFT:   Transparent BNI logo (secondary partner emblem)
+ * - CENTER: Navigation links (desktop)
+ * - RIGHT:  Audio/language controls + Primary transparent Kalpana Documentation logo
+ */
 export default function Navbar({
   language,
   onLanguageChange,
@@ -51,7 +57,6 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Track active section via IntersectionObserver for smooth indicator
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => Boolean(el)
@@ -74,12 +79,7 @@ export default function Navbar({
     return () => observer.disconnect();
   }, []);
 
-  const navLinks: {
-    id: string;
-    label: string;
-    href: string;
-    sectionMatch: string;
-  }[] = [
+  const navLinks = [
     { id: 'home', label: t.home, href: '#home', sectionMatch: 'home' },
     { id: 'about', label: t.about, href: '#about', sectionMatch: 'about' },
     { id: 'services', label: t.services, href: '#services', sectionMatch: 'services' },
@@ -120,33 +120,33 @@ export default function Navbar({
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#F4C542]/70 shadow-soft'
-          : 'bg-[#FFFFFF] border-b border-[#F4C542]/40'
+          ? 'border-b border-[#F4C542]/70 bg-[#FFFFFF]/95 shadow-soft backdrop-blur-md'
+          : 'border-b border-[#F4C542]/40 bg-[#FFFFFF]'
       }`}
     >
-      {/* Slim Animated Golden-Burgundy Top Brand Strip */}
+      {/* Slim Animated Golden-Burgundy Top Strip */}
       <div className="golden-bar-shimmer h-1 w-full" aria-hidden="true" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Identity */}
-        <motion.a
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 lg:px-8">
+        {/* LEFT SIDE: Transparent BNI Logo */}
+        <a
           href="#home"
           onClick={() => onPlaySound('nav')}
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          className="flex min-w-0 items-center gap-3 focus:outline-none"
-          aria-label={brandName}
+          className="flex shrink-0 items-center focus:outline-none"
+          aria-label="BNI Member"
         >
-          <Logo className="h-10 w-auto sm:h-12" />
-          <div className="hidden min-w-0 sm:block">
-            <p className="font-ui truncate text-[11px] font-medium text-[#790D26]/85">
-              {t.brandSubtitle}
-            </p>
-          </div>
-        </motion.a>
+          <img
+            src={BUSINESS_CONTACT.images.bniLogo}
+            alt="BNI Logo"
+            width={435}
+            height={177}
+            draggable={false}
+            className="h-5 w-auto select-none bg-transparent object-contain sm:h-6 md:h-7"
+          />
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-0.5" aria-label="Primary navigation">
+        {/* CENTER: Desktop Navigation */}
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
           {navLinks.map((link) => {
             const isActive =
               activeSection === link.sectionMatch ||
@@ -157,16 +157,15 @@ export default function Navbar({
                 key={link.id}
                 href={link.href}
                 onClick={handleLinkClick}
-                className={`font-ui group relative whitespace-nowrap rounded-md px-2.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 ${
+                className={`font-ui group relative whitespace-nowrap rounded-md px-2 py-2 text-[12.5px] font-medium tracking-wide transition-colors duration-200 ${
                   isActive
                     ? 'text-[#B5123A]'
                     : 'text-[#282323] hover:bg-[#FFF9ED] hover:text-[#B5123A]'
                 }`}
               >
                 <span>{link.label}</span>
-                {/* Hover underline animation */}
                 <span
-                  className={`pointer-events-none absolute left-2.5 right-2.5 bottom-1 h-[2px] origin-left rounded-full bg-[#F4C542] transition-transform duration-300 ${
+                  className={`pointer-events-none absolute bottom-1 left-2 right-2 h-[2px] origin-left rounded-full bg-[#F4C542] transition-transform duration-300 ${
                     isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -175,7 +174,7 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Right Controls: Sound Toggle + Ambient Music Toggle + Language Switcher + Mobile Menu */}
+        {/* RIGHT SIDE: Controls + Primary Transparent Kalpana Documentation Logo */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <motion.button
             type="button"
@@ -193,13 +192,13 @@ export default function Navbar({
                   ? 'மென்மையான பின்னணி இசையை இயக்க'
                   : 'Ambient music OFF (optional)'
             }
-            className={`hidden h-9 w-9 items-center justify-center rounded-full border transition-colors sm:inline-flex ${
+            className={`hidden h-8 w-8 items-center justify-center rounded-full border transition-colors sm:inline-flex ${
               ambientEnabled
                 ? 'border-[#790D26] bg-[#790D26] text-[#F4C542]'
                 : 'border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] hover:bg-[#F4C542]/30'
             }`}
           >
-            <Music className="h-4 w-4" />
+            <Music className="h-3.5 w-3.5" />
           </motion.button>
 
           <motion.button
@@ -217,21 +216,35 @@ export default function Navbar({
                   ? 'மென்மையான ஒலியை இயக்க'
                   : 'Sound OFF (click to enable)'
             }
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
               soundEnabled
                 ? 'border-[#B5123A] bg-[#B5123A] text-[#F4C542]'
                 : 'border-[#F4C542] bg-[#FFF9ED] text-[#790D26] hover:bg-[#F4C542]/30'
             }`}
           >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
           </motion.button>
 
-          <div className="hidden sm:block">
+          <div className="hidden md:block">
             <LanguageSwitcher language={language} onChange={handleLangChange} />
           </div>
-          <div className="sm:hidden">
+          <div className="md:hidden">
             <LanguageSwitcher language={language} onChange={handleLangChange} compact />
           </div>
+
+          <span className="hidden h-7 w-px bg-[#F4C542]/55 sm:inline-block" aria-hidden="true" />
+
+          {/* Primary Brand Logo — Kalpana Documentation (Transparent, Larger, Right Side) */}
+          <motion.a
+            href="#home"
+            onClick={() => onPlaySound('nav')}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="flex shrink-0 items-center focus:outline-none"
+            aria-label={brandName}
+          >
+            <Logo className="h-9 w-auto bg-transparent sm:h-11 lg:h-12" />
+          </motion.a>
 
           <motion.button
             type="button"
@@ -240,7 +253,7 @@ export default function Navbar({
               onPlaySound('click');
               setMenuOpen((prev) => !prev);
             }}
-            className="inline-flex xl:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-colors hover:bg-[#F4C542]/25"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-colors hover:bg-[#F4C542]/25 xl:hidden"
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
           >
@@ -252,7 +265,7 @@ export default function Navbar({
                 exit={{ rotate: 90, opacity: 0 }}
                 transition={{ duration: 0.16 }}
               >
-                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </motion.span>
             </AnimatePresence>
           </motion.button>
@@ -267,7 +280,7 @@ export default function Navbar({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="xl:hidden overflow-hidden border-t border-[#F4C542]/45 bg-[#FFFFFF]"
+            className="overflow-hidden border-t border-[#F4C542]/45 bg-[#FFFFFF] xl:hidden"
             aria-label="Mobile navigation"
           >
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-1 px-4 py-4 sm:grid-cols-2 sm:px-6">

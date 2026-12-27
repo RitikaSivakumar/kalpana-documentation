@@ -1,6 +1,14 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, PhoneCall, Award, ShieldCheck, UserCheck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  MapPin,
+  PhoneCall,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
@@ -11,6 +19,44 @@ interface HeroProps {
   language: Language;
   t: Translations['hero'];
   onPlaySound?: (effect: SoundEffect) => void;
+}
+
+function AnimatedCount({ target }: { target: number }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const prefersReducedMotion = useReducedMotion();
+  const [count, setCount] = useState(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (prefersReducedMotion) {
+      setCount(target);
+      return;
+    }
+
+    const duration = 1400;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * target));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, target, prefersReducedMotion]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {count}+
+    </span>
+  );
 }
 
 export default function Hero({ language, t, onPlaySound }: HeroProps) {
@@ -26,129 +72,131 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
       className="relative overflow-hidden bg-[#FFFFFF]"
       style={{
         background:
-          'radial-gradient(ellipse 62% 85% at 78% 50%, #FFF9ED 0%, #FFFBF4 48%, #FFFFFF 100%)',
+          'radial-gradient(ellipse 62% 85% at 78% 42%, #FFF9ED 0%, #FFFBF4 48%, #FFFFFF 100%)',
       }}
     >
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-        {/* Left Column — Letter-by-letter Heading, Upward Paragraph & Magnetic CTAs */}
-        <div className="lg:col-span-6">
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="font-ui inline-flex items-center gap-2 rounded-full border border-[#F4C542] bg-[#FFF9ED] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#790D26] shadow-soft"
-          >
-            <ShieldCheck className="icon-sway h-3.5 w-3.5 shrink-0 text-[#B5123A]" />
-            <span>{t.eyebrow}</span>
-          </motion.div>
-
-          {/* Letter-by-letter reveal in English; word-safe reveal in Tamil so conjuncts never split */}
-          <h1 key={t.heading} className="font-heading hero-heading mt-6 text-[#B5123A]">
-            {language === 'en'
-              ? headingWords.map((word, wIdx) => {
-                  const chars = Array.from(word);
-                  const wordStart = runningCharIdx;
-                  runningCharIdx += chars.length + 1;
-                  return (
-                    <span
-                      key={`${word}-${wIdx}`}
-                      className="mr-[0.26em] inline-block whitespace-nowrap py-[0.04em] align-baseline last:mr-0"
-                    >
-                      {chars.map((char, cIdx) => (
-                        <motion.span
-                          key={`${wIdx}-${cIdx}`}
-                          className="inline-block"
-                          initial={
-                            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
-                          }
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{
-                            duration: 0.36,
-                            delay: Math.min(0.08 + (wordStart + cIdx) * 0.018, 0.95),
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                        >
-                          {char}
-                        </motion.span>
-                      ))}
-                    </span>
-                  );
-                })
-              : headingWords.map((word, index) => (
-                  <span
-                    key={`${word}-${index}`}
-                    className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
-                  >
-                    <motion.span
-                      className="inline-block"
-                      initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.48,
-                        delay: 0.08 + index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                ))}
-          </h1>
-
-          <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
-
-          <motion.p
-            key={`desc-${t.description}`}
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 max-w-xl text-base leading-[1.75] text-[#282323]/85 sm:text-[17px]"
-          >
-            {t.description}
-          </motion.p>
-
-          {/* Magnetic CTA Buttons */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <MagneticButton
-              href="#services"
-              onClick={() => onPlaySound?.('click')}
-              className="font-ui group inline-flex items-center gap-2 rounded-lg bg-[#B5123A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FFFFFF] shadow-soft transition-colors hover:bg-[#790D26]"
-            >
-              <span>{t.exploreBtn}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </MagneticButton>
-
-            <MagneticButton
-              href="#contact"
-              onClick={() => onPlaySound?.('click')}
-              className="font-ui inline-flex items-center gap-2 rounded-lg border-2 border-[#B5123A] bg-[#FFFFFF] px-6 py-3 text-sm font-semibold tracking-wide text-[#B5123A] shadow-sm transition-colors hover:bg-[#FFF9ED]"
-            >
-              <PhoneCall className="icon-sway h-4 w-4" />
-              <span>{t.contactBtn}</span>
-            </MagneticButton>
-          </motion.div>
-        </div>
-
-        {/* Right Column — Large, Unobstructed Upright Vertical Portrait (SINGLE instance site-wide) */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
-          className="flex flex-col items-center lg:col-span-6 lg:items-end"
-        >
-          <div className="portrait-float w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column — Service Coverage Badge, Letter-by-letter Heading & CTAs */}
+          <div className="lg:col-span-6">
             <motion.div
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.012 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative select-none overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFFFFF] p-2.5 shadow-[0_24px_60px_rgba(121,13,38,0.16),0_4px_20px_rgba(244,197,66,0.22)] transition-shadow duration-300 hover:shadow-[0_28px_72px_rgba(121,13,38,0.22),0_0_28px_rgba(244,197,66,0.38)] sm:p-3"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              className="font-ui inline-flex items-center gap-2 rounded-full border border-[#F4C542] bg-[#FFF9ED] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#790D26] shadow-soft"
             >
-              {/* Exact natural upright 3:4 portrait (1500x2000) — zero cropping, rotation, or overlay */}
-              <div className="w-full overflow-hidden rounded-xl bg-[#FFF9ED]">
+              <ShieldCheck className="icon-sway h-3.5 w-3.5 shrink-0 text-[#B5123A]" />
+              <span>{t.eyebrow}</span>
+            </motion.div>
+
+            {/* Letter-by-letter reveal in English; word-safe reveal in Tamil */}
+            <h1 key={t.heading} className="font-heading hero-heading mt-6 text-[#B5123A]">
+              {language === 'en'
+                ? headingWords.map((word, wIdx) => {
+                    const chars = Array.from(word);
+                    const wordStart = runningCharIdx;
+                    runningCharIdx += chars.length + 1;
+                    return (
+                      <span
+                        key={`${word}-${wIdx}`}
+                        className="mr-[0.26em] inline-block whitespace-nowrap py-[0.04em] align-baseline last:mr-0"
+                      >
+                        {chars.map((char, cIdx) => (
+                          <motion.span
+                            key={`${wIdx}-${cIdx}`}
+                            className="inline-block"
+                            initial={
+                              prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+                            }
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: 0.36,
+                              delay: Math.min(0.08 + (wordStart + cIdx) * 0.018, 0.95),
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          >
+                            {char}
+                          </motion.span>
+                        ))}
+                      </span>
+                    );
+                  })
+                : headingWords.map((word, index) => (
+                    <span
+                      key={`${word}-${index}`}
+                      className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
+                    >
+                      <motion.span
+                        className="inline-block"
+                        initial={
+                          prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.48,
+                          delay: 0.08 + index * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+            </h1>
+
+            <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
+
+            <motion.p
+              key={`desc-${t.description}`}
+              initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 max-w-xl text-base leading-[1.75] text-[#282323]/85 sm:text-[17px]"
+            >
+              {t.description}
+            </motion.p>
+
+            {/* Magnetic CTA Buttons */}
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
+              <MagneticButton
+                href="#services"
+                onClick={() => onPlaySound?.('click')}
+                className="font-ui group inline-flex items-center gap-2 rounded-lg bg-[#B5123A] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#FFFFFF] shadow-soft transition-colors hover:bg-[#790D26]"
+              >
+                <span>{t.exploreBtn}</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </MagneticButton>
+
+              <MagneticButton
+                href="#contact"
+                onClick={() => onPlaySound?.('click')}
+                className="font-ui inline-flex items-center gap-2 rounded-lg border-2 border-[#B5123A] bg-[#FFFFFF] px-6 py-3 text-sm font-semibold tracking-wide text-[#B5123A] shadow-sm transition-colors hover:bg-[#FFF9ED]"
+              >
+                <PhoneCall className="icon-sway h-4 w-4" />
+                <span>{t.contactBtn}</span>
+              </MagneticButton>
+            </motion.div>
+          </div>
+
+          {/* Right Column — Clean Large Upright Portrait (NO outer white box) + Qualifications Directly Below */}
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+            className="flex flex-col items-center lg:col-span-6 lg:items-end"
+          >
+            <div className="portrait-float w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[520px]">
+              {/* Direct gold-bordered portrait image — zero white outer container */}
+              <motion.div
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.014 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] shadow-[0_22px_54px_rgba(121,13,38,0.18),0_4px_18px_rgba(244,197,66,0.24)] transition-shadow duration-300 hover:shadow-[0_28px_68px_rgba(121,13,38,0.24),0_0_26px_rgba(244,197,66,0.38)]"
+              >
                 {!imgError ? (
                   <img
                     src={BUSINESS_CONTACT.images.profile}
@@ -157,45 +205,105 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
                     height={2000}
                     decoding="async"
                     style={{ imageOrientation: 'from-image' }}
-                    className="pointer-events-none block h-auto w-full object-contain"
+                    className="pointer-events-none block h-auto w-full select-none object-contain"
                     draggable={false}
                     onError={() => setImgError(true)}
                   />
                 ) : (
                   <div className="flex aspect-[3/4] w-full flex-col items-center justify-center px-6 text-center">
                     <UserCheck className="h-14 w-14 text-[#B5123A]/60" />
-                    <p className="font-heading mt-3 text-lg font-semibold text-[#790D26]">
-                      {t.founderName}
-                    </p>
                   </div>
                 )}
-              </div>
+              </motion.div>
 
-              {/* Clean Name, Designation & Established Badge Footer (below image — zero overlap) */}
-              <div className="mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-[#F4C542]/55 bg-[#FFF9ED] px-5 py-3.5 text-center sm:flex-row sm:px-6 sm:text-left">
-                <div className="min-w-0">
-                  <p className="font-heading text-xl font-bold text-[#B5123A] sm:text-2xl">
-                    {t.founderName}
-                  </p>
-                  <p className="font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#790D26] sm:text-[13px]">
+              {/* Founder Name, Qualifications & Designation neatly directly below the photo */}
+              <div className="mt-5 text-center">
+                <p className="font-heading text-2xl font-bold text-[#B5123A] sm:text-[1.75rem]">
+                  {t.founderName}
+                </p>
+
+                <p className="font-ui mt-1.5 text-sm font-bold tracking-[0.06em] text-[#790D26] sm:text-[15px]">
+                  {BUSINESS_CONTACT.qualifications}
+                </p>
+
+                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                  <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-[#282323]/80">
                     {t.roleBadge}
-                  </p>
+                  </span>
+                  <span className="h-1 w-1 rounded-full bg-[#F4C542]" aria-hidden="true" />
+                  <span className="font-ui inline-flex items-center gap-1.5 rounded-full border border-[#F4C542] bg-[#B5123A] px-3 py-0.5 text-[11px] font-semibold tracking-wide text-[#FFFFFF]">
+                    <Award className="icon-float h-3 w-3 text-[#F4C542]" />
+                    {t.servingBadge}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Achievement Highlights — Positioned Directly Below Profile Content */}
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-3 lg:gap-6">
+          {t.achievements.map((item, idx) => {
+            const isCenter = item.id === 'rank';
+            const Icon =
+              item.id === 'completed'
+                ? CheckCircle2
+                : item.id === 'rank'
+                  ? Award
+                  : MapPin;
+
+            return (
+              <motion.div
+                key={item.id}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.52,
+                  delay: idx * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                className={`group flex items-center gap-4 rounded-2xl border-2 px-5 py-5 transition-shadow duration-300 sm:px-6 ${
+                  isCenter
+                    ? 'border-[#F4C542] bg-gradient-to-br from-[#790D26] to-[#B5123A] text-[#FFFFFF] shadow-elevated hover:shadow-[0_18px_40px_rgba(121,13,38,0.28)]'
+                    : 'border-[#F4C542]/85 bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'
+                }`}
+              >
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
+                    isCenter
+                      ? 'border-[#F4C542] bg-[#FFFFFF]/12 text-[#F4C542]'
+                      : 'border-[#F4C542] bg-[#FFFFFF] text-[#B5123A]'
+                  }`}
+                >
+                  <Icon
+                    className={`${
+                      item.id === 'coverage' ? 'icon-pin-pulse' : 'icon-float'
+                    } h-6 w-6 stroke-[1.9]`}
+                  />
                 </div>
 
-                <span className="font-ui inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#F4C542] bg-[#B5123A] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#FFFFFF]">
-                  <Award className="icon-float h-3.5 w-3.5 text-[#F4C542]" />
-                  {t.servingBadge}
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Subtle Breathing Ground Shadow Synced to Vertical Float */}
-            <div
-              className="portrait-shadow mx-auto mt-5 h-4 w-[70%] rounded-full bg-[#790D26]/20 blur-md"
-              aria-hidden="true"
-            />
-          </div>
-        </motion.div>
+                <div className="min-w-0">
+                  <p
+                    className={`font-heading text-2xl font-bold leading-tight sm:text-[1.7rem] ${
+                      isCenter ? 'text-[#F4C542]' : 'text-[#B5123A]'
+                    }`}
+                  >
+                    {item.numeric ? <AnimatedCount target={item.numeric} /> : item.title}
+                  </p>
+                  <p
+                    className={`font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] sm:text-[12.5px] ${
+                      isCenter ? 'text-[#FFF9ED]' : 'text-[#790D26]'
+                    }`}
+                  >
+                    {item.subtitle}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

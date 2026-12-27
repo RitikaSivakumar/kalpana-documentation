@@ -20,7 +20,7 @@ export const BUSINESS_CONTACT = {
   websiteUrl: 'http://www.documentwriterpollachi.com',
   images: {
     logo: '/images/kalpana-logo.png?v=2',
-    bniLogo: '/images/bni-logo.png',
+    bniLogo: '/images/bni-logo.png?v=2',
     profile: '/images/kalpana-profile.jpg',
   },
 };
@@ -54,6 +54,12 @@ export interface Translations {
     roleBadge: string;
     founderName: string;
     portraitAlt: string;
+    achievements: {
+      id: 'completed' | 'rank' | 'coverage';
+      title: string;
+      subtitle: string;
+      numeric?: number;
+    }[];
   };
   about: {
     eyebrow: string;
@@ -171,7 +177,7 @@ export const translations: Record<Language, Translations> = {
       closeMenu: 'Close navigation menu',
     },
     hero: {
-      eyebrow: 'Pollachi & Anamalai • Established 2010',
+      eyebrow: 'SERVICES ACROSS TAMIL NADU • EST. 2010',
       heading: 'Trusted Real Estate, Documentation & Legal Works.',
       description:
         'Orderly property documentation, stamp paper preparation, registrations, and dependable legal assistance tailored for individuals, families, and landowners.',
@@ -181,6 +187,24 @@ export const translations: Record<Language, Translations> = {
       roleBadge: 'Founder & Lead Consultant',
       founderName: 'Prof. C. Kalpana',
       portraitAlt: 'Prof. C. Kalpana — Founder, Kalpana Documentation',
+      achievements: [
+        {
+          id: 'completed',
+          numeric: 1200,
+          title: '1200+',
+          subtitle: 'Services Completed',
+        },
+        {
+          id: 'rank',
+          title: 'No. 1',
+          subtitle: 'Document Writer in Pollachi',
+        },
+        {
+          id: 'coverage',
+          title: 'Tamil Nadu',
+          subtitle: 'Services Across Tamil Nadu',
+        },
+      ],
     },
     about: {
       eyebrow: 'Our Story',
@@ -360,7 +384,7 @@ export const translations: Record<Language, Translations> = {
       closeMenu: 'வழிசெலுத்தல் மெனுவை மூட',
     },
     hero: {
-      eyebrow: 'பொள்ளாச்சி & ஆனைமலை • 2010 முதல்',
+      eyebrow: 'தமிழ்நாடு முழுவதும் சேவைகள் • 2010 முதல்',
       heading: 'நம்பகமான ரியல் எஸ்டேட், ஆவணப் பணிகள் & சட்டப் பணிகள்.',
       description:
         'தனிநபர்கள், குடும்பங்கள் மற்றும் நில உரிமையாளர்களுக்கான ஒழுங்கமைக்கப்பட்ட சொத்து ஆவணங்கள், முத்திரைத்தாள் தயாரிப்பு, பதிவு மற்றும் சட்ட உதவி.',
@@ -370,6 +394,24 @@ export const translations: Record<Language, Translations> = {
       roleBadge: 'நிறுவனர் & தலைமை ஆலோசகர்',
       founderName: 'பேராசிரியர் C. கல்பனா',
       portraitAlt: 'பேராசிரியர் C. கல்பனா — நிறுவனர், கல்பனா டாக்குமெண்டேஷன்',
+      achievements: [
+        {
+          id: 'completed',
+          numeric: 1200,
+          title: '1200+',
+          subtitle: 'நிறைவேற்றிய சேவைகள்',
+        },
+        {
+          id: 'rank',
+          title: 'நம்பர் 1',
+          subtitle: 'பொள்ளாச்சியின் சிறந்த பத்திர எழுத்தர்',
+        },
+        {
+          id: 'coverage',
+          title: 'தமிழ்நாடு',
+          subtitle: 'தமிழ்நாடு முழுவதும் சேவைகள்',
+        },
+      ],
     },
     about: {
       eyebrow: 'நமது வரலாறு',
