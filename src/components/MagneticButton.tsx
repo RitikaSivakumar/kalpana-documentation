@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type MouseEvent } from 'react';
+import { useRef, useState, type ReactNode, type MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 interface MagneticBaseProps {
@@ -25,14 +25,22 @@ interface MagneticButtonElementProps extends MagneticBaseProps {
 
 type MagneticProps = MagneticAnchorProps | MagneticButtonElementProps;
 
+interface RippleState {
+  id: number;
+  x: number;
+  y: number;
+  size: number;
+}
+
 /**
- * Tactile magnetic hover wrapper for primary CTAs and key buttons.
+ * Tactile magnetic hover wrapper with golden shimmer sweep and click ripple effect.
  * Uses GPU-accelerated transform springs and gracefully disables on reduced motion.
  */
 export default function MagneticButton(props: MagneticProps) {
-  const { children, className = '', strength = 0.22, ariaLabel, title } = props;
+  const { children, className = '', strength = 0.2, ariaLabel, title } = props;
   const prefersReducedMotion = useReducedMotion();
   const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
+  const [ripple, setRipple] = useState<RippleState | null>(null);
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -53,23 +61,58 @@ export default function MagneticButton(props: MagneticProps) {
     rawY.set(0);
   };
 
+  const spawnRipple = (e: MouseEvent<HTMLElement>) => {
+    if (prefersReducedMotion || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 0.9;
+    const id = Date.now();
+    setRipple({
+      id,
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      size,
+    });
+    window.setTimeout(() => {
+      setRipple((prev) => (prev?.id === id ? null : prev));
+    }, 620);
+  };
+
   const motionStyle = prefersReducedMotion ? undefined : { x, y };
+  const rippleEl = ripple ? (
+    <span
+      key={ripple.id}
+      className="btn-ripple-circle"
+      style={{
+        left: ripple.x,
+        top: ripple.y,
+        width: ripple.size,
+        height: ripple.size,
+      }}
+      aria-hidden="true"
+    />
+  ) : null;
+
+  const baseClass = `btn-shimmer relative overflow-hidden transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(244,197,66,0.34)] ${className}`;
 
   if (props.as === 'button') {
     return (
       <motion.button
         ref={ref}
         type={props.type ?? 'button'}
-        onClick={props.onClick}
+        onClick={(e) => {
+          spawnRipple(e);
+          props.onClick?.();
+        }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={motionStyle}
         whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
         aria-label={ariaLabel}
         title={title}
-        className={`btn-shimmer transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(244,197,66,0.32)] ${className}`}
+        className={baseClass}
       >
+        {rippleEl}
         {children}
       </motion.button>
     );
@@ -81,16 +124,20 @@ export default function MagneticButton(props: MagneticProps) {
       href={props.href}
       target={props.target}
       rel={props.rel}
-      onClick={props.onClick}
+      onClick={(e) => {
+        spawnRipple(e);
+        props.onClick?.();
+      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={motionStyle}
       whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-      whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
       aria-label={ariaLabel}
       title={title}
-      className={`btn-shimmer transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(244,197,66,0.32)] ${className}`}
+      className={baseClass}
     >
+      {rippleEl}
       {children}
     </motion.a>
   );

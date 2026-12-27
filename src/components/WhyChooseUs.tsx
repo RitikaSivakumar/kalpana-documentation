@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import {
   ClipboardCheck,
   Lock,
@@ -9,6 +10,7 @@ import {
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
+import AnimatedHeading from './AnimatedHeading';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -27,14 +29,24 @@ const FEATURE_ICONS = [
 ];
 
 export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const ringY = useTransform(scrollYProgress, [0, 1], [30, -30]);
+
   return (
     <motion.section
+      ref={sectionRef}
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
       className="relative overflow-hidden border-b border-[#F4C542]/40 soft-cream-drift py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="3.5s" />
-      <div
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: ringY }}
         className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-[#F4C542]/30"
         aria-hidden="true"
       />
@@ -49,9 +61,10 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
           <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
             {t.eyebrow}
           </p>
-          <h2 className="font-heading section-heading mt-2.5 text-[#B5123A]">
-            {t.heading}
-          </h2>
+          <AnimatedHeading
+            text={t.heading}
+            className="font-heading section-heading mt-2.5 text-[#B5123A]"
+          />
           <GoldenDivider align="center" className="mt-5" />
           <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
             {t.subtitle}

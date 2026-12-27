@@ -1,8 +1,10 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import ServiceCard from './ServiceCard';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import FloatingParticles from './FloatingParticles';
+import AnimatedHeading from './AnimatedHeading';
 import { SERVICE_CATEGORIES } from '../data/services';
 import type { Translations } from '../data/translations';
 import type { Language } from '../hooks/useLanguage';
@@ -21,8 +23,18 @@ interface ServicesProps {
  * 3. 100+ Legal Works (highlighted category — no extra cards or listings)
  */
 export default function Services({ language, t, onPlaySound }: ServicesProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const orbTopY = useTransform(scrollYProgress, [0, 1], [-24, 34]);
+  const orbBottomY = useTransform(scrollYProgress, [0, 1], [28, -32]);
+
   return (
     <motion.section
+      ref={sectionRef}
       id="services"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
@@ -35,11 +47,13 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
         className="pointer-events-none absolute inset-x-0 top-1/2 h-[480px] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,249,237,0.9)_0%,rgba(255,255,255,0)_72%)]"
         aria-hidden="true"
       />
-      <div
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: orbTopY }}
         className="pointer-events-none absolute -left-24 top-20 h-64 w-64 rounded-full border border-[#F4C542]/25"
         aria-hidden="true"
       />
-      <div
+      <motion.div
+        style={prefersReducedMotion ? undefined : { y: orbBottomY }}
         className="pointer-events-none absolute -right-24 bottom-16 h-64 w-64 rounded-full border border-[#B5123A]/10"
         aria-hidden="true"
       />
@@ -56,9 +70,10 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
           <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
             {t.eyebrow}
           </p>
-          <h2 className="font-heading section-heading mt-2.5 text-[#B5123A]">
-            {t.heading}
-          </h2>
+          <AnimatedHeading
+            text={t.heading}
+            className="font-heading section-heading mt-2.5 text-[#B5123A]"
+          />
           <GoldenDivider align="center" className="mt-5" />
           <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
             {t.subtitle}

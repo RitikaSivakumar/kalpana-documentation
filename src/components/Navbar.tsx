@@ -214,7 +214,7 @@ export default function Navbar({
             type="button"
             whileTap={{ scale: 0.94 }}
             onClick={() => {
-              onPlaySound('click');
+              onPlaySound(menuOpen ? 'menuClose' : 'menuOpen');
               setMenuOpen((prev) => !prev);
             }}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-colors hover:bg-[#F4C542]/25 xl:hidden"

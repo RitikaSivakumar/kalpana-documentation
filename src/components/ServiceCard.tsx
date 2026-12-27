@@ -165,7 +165,7 @@ export default function ServiceCard({
         }
         className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 transition-shadow duration-300 sm:p-7 ${
           isHighlighted
-            ? 'border-[#F4C542] bg-gradient-to-br from-[#790D26] via-[#6B0A21] to-[#4F0618] text-[#FFFFFF] shadow-elevated hover:shadow-[0_22px_50px_rgba(121,13,38,0.3),0_0_0_1px_rgba(244,197,66,0.85)]'
+            ? 'border-travel-gold border-[#F4C542] bg-gradient-to-br from-[#790D26] via-[#6B0A21] to-[#4F0618] text-[#FFFFFF] shadow-elevated hover:shadow-[0_22px_50px_rgba(121,13,38,0.3),0_0_0_1px_rgba(244,197,66,0.85)]'
             : isCream
               ? 'border-[#F4C542] bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'
               : 'border-[#F4C542]/80 bg-[#FFFFFF] text-[#282323] shadow-soft hover:border-[#F4C542] hover:shadow-goldGlow'

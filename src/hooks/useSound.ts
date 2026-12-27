@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+const MUTE_STORAGE_KEY = 'kalpana_doc_sounds_muted';
 
 export type SoundEffect =
   | 'intro'
@@ -7,13 +9,15 @@ export type SoundEffect =
   | 'click'
   | 'hover'
   | 'card'
+  | 'menuOpen'
+  | 'menuClose'
   | 'whatsapp'
   | 'lang'
   | 'reveal'
   | 'gallery'
-  | 'success';
+  | 'success'
+  | 'error';
 
-// Per-effect minimum cooldown (ms) to prevent overlapping or excessive sound spam
 const COOLDOWN_MS: Record<SoundEffect, number> = {
   intro: 2500,
   sparkle: 2000,
@@ -21,28 +25,56 @@ const COOLDOWN_MS: Record<SoundEffect, number> = {
   click: 90,
   hover: 380,
   card: 260,
+  menuOpen: 180,
+  menuClose: 180,
   whatsapp: 260,
   lang: 220,
   reveal: 950,
   gallery: 360,
   success: 400,
+  error: 320,
 };
 
+function getInitialMuted(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Silent-by-default Web Audio API micro-sound engine (no background music, no visible toggles).
- * Strictly respects browser autoplay policies: only unlocks AudioContext after the visitor's
- * first real interaction (pointerdown / keydown), throttles every effect to prevent overlap,
- * and gracefully no-ops if Web Audio is unavailable or restricted.
+ * Subtle Web Audio API UI micro-sound engine (no background music, no navbar icons).
+ * Respects browser autoplay policies by unlocking only after first user interaction,
+ * throttles effects against overlap, and exposes an accessible mute toggle.
  */
 export function useSound() {
+  const [muted, setMuted] = useState<boolean>(getInitialMuted);
   const ctxRef = useRef<AudioContext | null>(null);
   const unlockedRef = useRef(false);
+  const mutedRef = useRef(muted);
   const lastPlayedRef = useRef<Partial<Record<SoundEffect, number>>>({});
   const lastGlobalRef = useRef(0);
 
+  useEffect(() => {
+    mutedRef.current = muted;
+  }, [muted]);
+
+  const toggleMuted = useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(MUTE_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
+
   const ensureUnlockedContext = useCallback((): AudioContext | null => {
-    if (typeof window === 'undefined') return null;
-    if (!unlockedRef.current) return null;
+    if (typeof window === 'undefined' || !unlockedRef.current || mutedRef.current) return null;
 
     try {
       const AudioCtx =
@@ -54,9 +86,7 @@ export function useSound() {
         ctxRef.current = new AudioCtx();
       }
       if (ctxRef.current.state === 'suspended') {
-        ctxRef.current.resume().catch(() => {
-          // Silently ignore browser audio restrictions
-        });
+        ctxRef.current.resume().catch(() => {});
       }
       return ctxRef.current.state === 'running' ? ctxRef.current : null;
     } catch {
@@ -64,7 +94,6 @@ export function useSound() {
     }
   }, []);
 
-  // Unlock audio cleanly on the very first real user interaction
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -129,7 +158,7 @@ export function useSound() {
         osc.start(now);
         osc.stop(now + duration + 0.03);
       } catch {
-        // Never break UI if audio scheduling fails
+        // Never break UI
       }
     },
     [ensureUnlockedContext]
@@ -137,10 +166,9 @@ export function useSound() {
 
   const playSound = useCallback(
     (effect: SoundEffect) => {
-      if (!unlockedRef.current) return;
+      if (!unlockedRef.current || mutedRef.current) return;
 
       const nowMs = Date.now();
-      // Global tiny guard against overlapping simultaneous sounds
       if (effect !== 'intro' && nowMs - lastGlobalRef.current < 75) return;
 
       const lastEffect = lastPlayedRef.current[effect] ?? 0;
@@ -167,15 +195,19 @@ export function useSound() {
           playTone(460, 0.05, 0.018, 'triangle', 0, 320);
           break;
         case 'hover':
-          // Whisper-soft hover tick
           playTone(760, 0.04, 0.007, 'sine', 0, 820);
           break;
         case 'card':
           playTone(587.33, 0.15, 0.014, 'sine', 0);
           playTone(880, 0.2, 0.009, 'sine', 0.045);
           break;
+        case 'menuOpen':
+          playTone(440, 0.09, 0.013, 'sine', 0, 620);
+          break;
+        case 'menuClose':
+          playTone(580, 0.085, 0.012, 'sine', 0, 390);
+          break;
         case 'whatsapp':
-          // Warm, friendly gentle two-tone chime
           playTone(587.33, 0.12, 0.018, 'sine', 0);
           playTone(783.99, 0.19, 0.016, 'sine', 0.065);
           break;
@@ -184,7 +216,6 @@ export function useSound() {
           playTone(659.25, 0.14, 0.016, 'sine', 0.055);
           break;
         case 'reveal':
-          // Ultra-gentle airy shimmer for section reveal
           playTone(523.25, 0.22, 0.007, 'sine', 0, 587.33);
           break;
         case 'gallery':
@@ -194,6 +225,9 @@ export function useSound() {
           playTone(523.25, 0.15, 0.02, 'sine', 0);
           playTone(659.25, 0.18, 0.018, 'sine', 0.08);
           playTone(1046.5, 0.28, 0.014, 'triangle', 0.16);
+          break;
+        case 'error':
+          playTone(300, 0.11, 0.016, 'triangle', 0, 220);
           break;
       }
     },
@@ -209,5 +243,5 @@ export function useSound() {
     };
   }, []);
 
-  return { playSound };
+  return { muted, toggleMuted, playSound };
 }

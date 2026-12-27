@@ -9,6 +9,7 @@ import {
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import FloatingParticles from './FloatingParticles';
+import AnimatedHeading from './AnimatedHeading';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -86,9 +87,10 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
           <p className="font-ui text-xs font-bold uppercase tracking-[0.18em] text-[#790D26]">
             {t.eyebrow}
           </p>
-          <h2 className="font-heading section-heading mt-3 text-[#790D26]">
-            {t.heading}
-          </h2>
+          <AnimatedHeading
+            text={t.heading}
+            className="font-heading section-heading mt-3 text-[#790D26]"
+          />
           <GoldenDivider align="center" className="mt-5" />
           <p className="mt-6 text-base leading-[1.85] text-[#282323]/85 sm:text-[17px]">
             {t.intro}

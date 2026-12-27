@@ -553,6 +553,75 @@ body.lang-ta .section-heading {
   transform: skewX(-20deg) translate3d(520%, 0, 0);
 }
 
+/* Animated golden light travelling around selected flagship cards */
+@property --gold-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes goldBorderTravel {
+  from {
+    --gold-angle: 0deg;
+  }
+  to {
+    --gold-angle: 360deg;
+  }
+}
+
+.border-travel-gold {
+  position: relative;
+}
+
+.border-travel-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--gold-angle),
+    transparent 0deg,
+    transparent 240deg,
+    rgba(244, 197, 66, 0.25) 280deg,
+    #f4c542 325deg,
+    #fff4c2 342deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: goldBorderTravel 6s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tactile golden ripple ring on button clicks */
+@keyframes buttonRipple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.btn-ripple-circle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 248, 214, 0.85) 0%, rgba(244, 197, 66, 0.35) 65%, transparent 100%);
+  pointer-events: none;
+  animation: buttonRipple 0.6s ease-out forwards;
+  z-index: 1;
+}
+
 /* Hide scrollbars cleanly on horizontal mobile filter strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -586,8 +655,13 @@ body.lang-ta .section-heading {
   .icon-lifeline,
   .icon-uplift,
   .soft-cream-drift,
-  .golden-bar-shimmer {
+  .golden-bar-shimmer,
+  .border-travel-gold::after {
     animation: none !important;
+  }
+  .border-travel-gold::after,
+  .btn-ripple-circle {
+    display: none;
   }
   .glass-sheen::before {
     display: none;

@@ -237,7 +237,7 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                 onMouseEnter={() => onPlaySound?.('hover')}
                 className={`group flex items-center gap-3.5 rounded-2xl border-2 px-4 py-4 transition-shadow duration-300 sm:px-5 ${
                   isCenter
-                    ? 'border-[#F4C542] bg-gradient-to-br from-[#790D26] to-[#B5123A] text-[#FFFFFF] shadow-elevated hover:shadow-[0_18px_40px_rgba(121,13,38,0.28)]'
+                    ? 'border-travel-gold border-[#F4C542] bg-gradient-to-br from-[#790D26] to-[#B5123A] text-[#FFFFFF] shadow-elevated hover:shadow-[0_18px_40px_rgba(121,13,38,0.28)]'
                     : 'border-[#F4C542]/85 bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'
                 }`}
               >

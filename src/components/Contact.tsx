@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
+import AnimatedHeading from './AnimatedHeading';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -34,9 +35,10 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
           <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
             {t.eyebrow}
           </p>
-          <h2 className="font-heading section-heading mt-2.5 text-[#B5123A]">
-            {t.heading}
-          </h2>
+          <AnimatedHeading
+            text={t.heading}
+            className="font-heading section-heading mt-2.5 text-[#B5123A]"
+          />
           <GoldenDivider align="center" className="mt-4" />
           <p className="mt-4 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
             {t.subtitle}
@@ -51,7 +53,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto mt-8 max-w-xl"
         >
-          <div className="glass-sheen rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-6 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-7">
+          <div className="border-travel-gold glass-sheen rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-6 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-7">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}

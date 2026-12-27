@@ -3,6 +3,7 @@ import { MapPin, Phone, ExternalLink, Building2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import SectionBeam from './SectionBeam';
+import AnimatedHeading from './AnimatedHeading';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -31,9 +32,10 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
           <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
             {t.eyebrow}
           </p>
-          <h2 className="font-heading section-heading mt-2.5 text-[#B5123A]">
-            {t.heading}
-          </h2>
+          <AnimatedHeading
+            text={t.heading}
+            className="font-heading section-heading mt-2.5 text-[#B5123A]"
+          />
           <GoldenDivider align="center" className="mt-5" />
           <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
             {t.subtitle}

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Calendar, CheckCircle2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
+import AnimatedHeading from './AnimatedHeading';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -37,9 +38,10 @@ export default function About({ t, onPlaySound }: AboutProps) {
             <p className="font-ui text-xs font-bold uppercase tracking-[0.16em] text-[#790D26]">
               {t.eyebrow}
             </p>
-            <h2 className="font-heading section-heading mt-2.5 text-[#B5123A]">
-              {t.heading}
-            </h2>
+            <AnimatedHeading
+              text={t.heading}
+              className="font-heading section-heading mt-2.5 text-[#B5123A]"
+            />
             <GoldenDivider align="left" className="mt-4" />
 
             <div className="mt-6 space-y-5 text-[15px] leading-[1.8] text-[#282323]/90 sm:text-base">
