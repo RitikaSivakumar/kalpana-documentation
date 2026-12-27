@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, PhoneCall, Award, ShieldCheck, UserCheck } from 'lucide-react';
-import FloatingParticles from './FloatingParticles';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
@@ -17,33 +16,20 @@ interface HeroProps {
 export default function Hero({ language, t, onPlaySound }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
   const headingWords = t.heading.split(' ');
   let runningCharIdx = 0;
 
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF]"
+      className="relative overflow-hidden bg-[#FFFFFF]"
+      style={{
+        background:
+          'radial-gradient(ellipse 62% 85% at 78% 50%, #FFF9ED 0%, #FFFBF4 48%, #FFFFFF 100%)',
+      }}
     >
-      {/* Clean, distraction-free warm cream ambient panel behind the portrait side */}
-      <div
-        className="warm-ambient-bg pointer-events-none absolute inset-y-0 right-0 hidden w-[48%] lg:block"
-        aria-hidden="true"
-      />
-
-      {/* Ultra-subtle floating golden particles */}
-      <FloatingParticles />
-
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
         {/* Left Column — Letter-by-letter Heading, Upward Paragraph & Magnetic CTAs */}
         <div className="lg:col-span-6">
           <motion.div
@@ -148,58 +134,64 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Right Column — Large, Prominent Single Vertical 3:4 Portrait Card (EXACT uncropped ratio) */}
+        {/* Right Column — Large, Unobstructed Upright Vertical Portrait (SINGLE instance site-wide) */}
         <motion.div
-          style={prefersReducedMotion ? undefined : { y: portraitParallaxY }}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
           className="flex flex-col items-center lg:col-span-6 lg:items-end"
         >
-          <div className="portrait-float w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[530px]">
-            <div className="glass-sheen relative select-none overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFFFFF] p-2.5 shadow-[0_24px_60px_rgba(121,13,38,0.16),0_4px_20px_rgba(244,197,66,0.24)] sm:p-3">
-              {/* Exact 3:4 vertical container matching kalpana-profile.jpg (1500x2000) — zero cropping */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FFF9ED]">
+          <div className="portrait-float w-full max-w-[360px] sm:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]">
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.012 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative select-none overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFFFFF] p-2.5 shadow-[0_24px_60px_rgba(121,13,38,0.16),0_4px_20px_rgba(244,197,66,0.22)] transition-shadow duration-300 hover:shadow-[0_28px_72px_rgba(121,13,38,0.22),0_0_28px_rgba(244,197,66,0.38)] sm:p-3"
+            >
+              {/* Exact natural upright 3:4 portrait (1500x2000) — zero cropping, rotation, or overlay */}
+              <div className="w-full overflow-hidden rounded-xl bg-[#FFF9ED]">
                 {!imgError ? (
                   <img
                     src={BUSINESS_CONTACT.images.profile}
                     alt={t.portraitAlt}
+                    width={1500}
+                    height={2000}
                     decoding="async"
-                    className="pointer-events-none h-full w-full object-cover object-center"
+                    style={{ imageOrientation: 'from-image' }}
+                    className="pointer-events-none block h-auto w-full object-contain"
                     draggable={false}
                     onError={() => setImgError(true)}
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                  <div className="flex aspect-[3/4] w-full flex-col items-center justify-center px-6 text-center">
                     <UserCheck className="h-14 w-14 text-[#B5123A]/60" />
                     <p className="font-heading mt-3 text-lg font-semibold text-[#790D26]">
                       {t.founderName}
                     </p>
                   </div>
                 )}
+              </div>
 
-                <div className="font-ui absolute left-3.5 top-3.5 rounded-lg border border-[#F4C542] bg-[#B5123A]/95 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#FFFFFF] shadow-soft">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Award className="icon-float h-3.5 w-3.5 text-[#F4C542]" />
-                    {t.servingBadge}
-                  </span>
+              {/* Clean Name, Designation & Established Badge Footer (below image — zero overlap) */}
+              <div className="mt-3 flex flex-col items-center justify-between gap-2 rounded-xl border border-[#F4C542]/55 bg-[#FFF9ED] px-5 py-3.5 text-center sm:flex-row sm:px-6 sm:text-left">
+                <div className="min-w-0">
+                  <p className="font-heading text-xl font-bold text-[#B5123A] sm:text-2xl">
+                    {t.founderName}
+                  </p>
+                  <p className="font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#790D26] sm:text-[13px]">
+                    {t.roleBadge}
+                  </p>
                 </div>
-              </div>
 
-              {/* Clean Name & Designation Footer */}
-              <div className="mt-3 rounded-xl border border-[#F4C542]/55 bg-[#FFF9ED] px-5 py-3.5 text-center sm:px-6">
-                <p className="font-heading text-xl font-bold text-[#B5123A] sm:text-2xl">
-                  {t.founderName}
-                </p>
-                <p className="font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#790D26] sm:text-[13px]">
-                  {t.roleBadge}
-                </p>
+                <span className="font-ui inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#F4C542] bg-[#B5123A] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#FFFFFF]">
+                  <Award className="icon-float h-3.5 w-3.5 text-[#F4C542]" />
+                  {t.servingBadge}
+                </span>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Subtle Breathing Ground Shadow Synced to Floating Portrait */}
+            {/* Subtle Breathing Ground Shadow Synced to Vertical Float */}
             <div
-              className="portrait-shadow mx-auto mt-5 h-4 w-[72%] rounded-full bg-[#790D26]/22 blur-md"
+              className="portrait-shadow mx-auto mt-5 h-4 w-[70%] rounded-full bg-[#790D26]/20 blur-md"
               aria-hidden="true"
             />
           </div>

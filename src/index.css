@@ -151,22 +151,14 @@ body.lang-ta .section-heading {
   transform: translateX(140%);
 }
 
-/* Continuous gentle float + drift for Hero profile portrait */
+/* Continuous pure vertical gentle float for Hero founder portrait */
 @keyframes portraitFloat {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  25% {
-    transform: translate3d(4px, -9px, 0);
-  }
-  50% {
-    transform: translate3d(0, -14px, 0);
-  }
-  75% {
-    transform: translate3d(-4px, -7px, 0);
-  }
+  0%,
   100% {
     transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
   }
 }
 
