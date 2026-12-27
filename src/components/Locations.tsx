@@ -4,6 +4,7 @@ import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import SectionBeam from './SectionBeam';
 import AnimatedHeading from './AnimatedHeading';
+import AmbientGlow from './AmbientGlow';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -21,6 +22,7 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
       className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF] py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="1.5s" />
+      <AmbientGlow position="bottom-left" slow />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

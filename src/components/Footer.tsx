@@ -91,7 +91,7 @@ export default function Footer({
                 <a
                   href="#home"
                   onClick={() => onPlaySound?.('nav')}
-                  className="transition-colors hover:text-[#F4C542]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                 >
                   {nav.home}
                 </a>
@@ -100,7 +100,7 @@ export default function Footer({
                 <a
                   href="#about"
                   onClick={() => onPlaySound?.('nav')}
-                  className="transition-colors hover:text-[#F4C542]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                 >
                   {nav.about}
                 </a>
@@ -109,7 +109,7 @@ export default function Footer({
                 <a
                   href="#services"
                   onClick={() => onPlaySound?.('nav')}
-                  className="transition-colors hover:text-[#F4C542]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                 >
                   {nav.services}
                 </a>
@@ -118,7 +118,7 @@ export default function Footer({
                 <a
                   href="#helping-bell-trust"
                   onClick={() => onPlaySound?.('nav')}
-                  className="transition-colors hover:text-[#F4C542]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                 >
                   {nav.trust}
                 </a>
@@ -127,7 +127,7 @@ export default function Footer({
                 <a
                   href="#contact"
                   onClick={() => onPlaySound?.('nav')}
-                  className="transition-colors hover:text-[#F4C542]"
+                  className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                 >
                   {nav.contact}
                 </a>
@@ -151,7 +151,7 @@ export default function Footer({
                   <a
                     href={`#${cat.id}`}
                     onClick={() => onPlaySound?.('nav')}
-                    className="transition-colors hover:text-[#F4C542]"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F4C542]"
                   >
                     {cat.title[language]}
                   </a>

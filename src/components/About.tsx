@@ -3,6 +3,7 @@ import { Calendar, CheckCircle2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import AnimatedHeading from './AnimatedHeading';
+import AmbientGlow from './AmbientGlow';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -24,6 +25,7 @@ export default function About({ t, onPlaySound }: AboutProps) {
       className="relative overflow-hidden border-y border-[#F4C542]/40 soft-cream-drift py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="1s" />
+      <AmbientGlow position="top-right" slow />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">

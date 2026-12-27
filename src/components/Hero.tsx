@@ -1,5 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -60,6 +66,27 @@ function AnimatedCount({ target }: { target: number }) {
 export default function Hero({ t, onPlaySound }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
+  const portraitWrapRef = useRef<HTMLDivElement | null>(null);
+
+  // Subtle desktop cursor-reactive 3D perspective tilt on founder portrait
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const smoothTiltX = useSpring(tiltX, { stiffness: 180, damping: 24, mass: 0.6 });
+  const smoothTiltY = useSpring(tiltY, { stiffness: 180, damping: 24, mass: 0.6 });
+
+  const handlePortraitMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !portraitWrapRef.current) return;
+    const rect = portraitWrapRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    tiltX.set((0.5 - py) * 6);
+    tiltY.set((px - 0.5) * 6);
+  };
+
+  const handlePortraitLeave = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
 
   const headingWords = t.heading.split(' ');
 
@@ -86,31 +113,37 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
               <span>{t.eyebrow}</span>
             </motion.div>
 
-            {/* Word-by-word animated main heading (smooth rise & fade, zero clipping) */}
+            {/* Word-by-word animated main heading with golden shimmer on key word */}
             <h1 key={t.heading} className="font-heading hero-heading mt-6 text-[#B5123A]">
-              {headingWords.map((word, index) => (
-                <span
-                  key={`${word}-${index}`}
-                  className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
-                >
-                  <motion.span
-                    className="inline-block"
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 1, y: 0 }
-                        : { opacity: 0, y: 22, filter: 'blur(4px)' }
-                    }
-                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    transition={{
-                      duration: 0.48,
-                      delay: 0.08 + index * 0.085,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
+              {headingWords.map((word, index) => {
+                const isEmphasis =
+                  index === 0 ||
+                  /^legal/i.test(word) ||
+                  word.includes('சட்டப்');
+                return (
+                  <span
+                    key={`${word}-${index}`}
+                    className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
                   >
-                    {word}
-                  </motion.span>
-                </span>
-              ))}
+                    <motion.span
+                      className={`inline-block ${isEmphasis ? 'text-gold-shimmer' : ''}`}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1, y: 0 }
+                          : { opacity: 0, y: 22, filter: 'blur(4px)' }
+                      }
+                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                      transition={{
+                        duration: 0.48,
+                        delay: 0.08 + index * 0.085,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                  </span>
+                );
+              })}
             </h1>
 
             <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
@@ -152,20 +185,46 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
             </motion.div>
           </div>
 
-          {/* Right Column — Clean Large Upright Portrait (NO outer white box) + Qualifications Directly Below */}
+          {/* Right Column — Clean Large Upright Portrait with float, 3D cursor parallax & golden sweep */}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.16 }}
+            style={{ perspective: '1200px' }}
             className="flex flex-col items-center lg:col-span-6 lg:items-end"
           >
-            <div className="portrait-float w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[520px]">
-              {/* Direct gold-bordered portrait image with soft breathing golden glow — zero white outer box, zero lines */}
+            <div
+              ref={portraitWrapRef}
+              onMouseMove={handlePortraitMove}
+              onMouseLeave={handlePortraitLeave}
+              className="portrait-float w-full max-w-[350px] sm:max-w-[440px] lg:max-w-[490px] xl:max-w-[520px]"
+            >
+              {/* Direct gold-bordered portrait image with soft breathing glow, 3D parallax & light sweep — zero white box, zero lines */}
               <motion.div
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        rotateX: smoothTiltX,
+                        rotateY: smoothTiltY,
+                        transformStyle: 'preserve-3d',
+                      }
+                }
                 whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="golden-glow-ring overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] transition-shadow duration-300"
+                className="golden-glow-ring relative overflow-hidden rounded-2xl border-[3px] border-[#F4C542] bg-[#FFF9ED] transition-shadow duration-300"
               >
+                {/* Delicate periodic golden light sweep across the framed portrait */}
+                {!prefersReducedMotion && (
+                  <div
+                    className="portrait-light-sweep pointer-events-none absolute -inset-y-10 left-0 z-10 w-[34%]"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.42) 48%, rgba(244,197,66,0.2) 56%, transparent 100%)',
+                    }}
+                    aria-hidden="true"
+                  />
+                )}
                 {!imgError ? (
                   <img
                     src={BUSINESS_CONTACT.images.profile}

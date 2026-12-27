@@ -5,6 +5,7 @@ import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import FloatingParticles from './FloatingParticles';
 import AnimatedHeading from './AnimatedHeading';
+import AmbientGlow from './AmbientGlow';
 import { SERVICE_CATEGORIES } from '../data/services';
 import type { Translations } from '../data/translations';
 import type { Language } from '../hooks/useLanguage';
@@ -43,6 +44,8 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
       {/* Subtle decorative cream radial backdrop, golden light beam & gentle floating particles */}
       <SectionBeam delay="2s" />
       <FloatingParticles />
+      <AmbientGlow position="top-right" />
+      <AmbientGlow position="bottom-left" slow />
       <div
         className="pointer-events-none absolute inset-x-0 top-1/2 h-[480px] -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(255,249,237,0.9)_0%,rgba(255,255,255,0)_72%)]"
         aria-hidden="true"

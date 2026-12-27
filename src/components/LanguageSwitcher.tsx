@@ -16,12 +16,14 @@ export default function LanguageSwitcher({
 
   return (
     <div
-      className="relative inline-flex items-center rounded-full border border-[#F4C542] bg-[#FFF9ED] p-0.5"
+      className="relative inline-flex items-center rounded-full border border-[#F4C542] bg-[#FFF9ED] p-0.5 shadow-sm transition-shadow duration-300 hover:shadow-[0_0_14px_rgba(244,197,66,0.35)]"
       role="group"
       aria-label="Language switcher"
     >
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.94 }}
         onClick={() => onChange('en')}
         aria-pressed={language === 'en'}
         className={`relative z-10 rounded-full font-semibold tracking-wide transition-colors duration-200 ${
@@ -31,15 +33,17 @@ export default function LanguageSwitcher({
         {language === 'en' && (
           <motion.span
             layoutId={layoutId}
-            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="absolute inset-0 -z-10 rounded-full bg-[#B5123A]"
+            transition={{ type: 'spring', stiffness: 440, damping: 30 }}
+            className="absolute inset-0 -z-10 rounded-full bg-[#B5123A] shadow-[0_2px_10px_rgba(181,18,58,0.3)]"
           />
         )}
         ENGLISH
-      </button>
+      </motion.button>
 
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.94 }}
         onClick={() => onChange('ta')}
         aria-pressed={language === 'ta'}
         className={`relative z-10 rounded-full font-semibold transition-colors duration-200 ${
@@ -49,12 +53,12 @@ export default function LanguageSwitcher({
         {language === 'ta' && (
           <motion.span
             layoutId={layoutId}
-            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            className="absolute inset-0 -z-10 rounded-full bg-[#B5123A]"
+            transition={{ type: 'spring', stiffness: 440, damping: 30 }}
+            className="absolute inset-0 -z-10 rounded-full bg-[#B5123A] shadow-[0_2px_10px_rgba(181,18,58,0.3)]"
           />
         )}
         தமிழ்
-      </button>
+      </motion.button>
     </div>
   );
 }

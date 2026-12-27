@@ -10,6 +10,7 @@ import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import FloatingParticles from './FloatingParticles';
 import AnimatedHeading from './AnimatedHeading';
+import AmbientGlow from './AmbientGlow';
 import type { Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -68,6 +69,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
       {/* Subtle warm golden ambient beam & delicate floating particles */}
       <SectionBeam subtle delay="1.2s" />
       <FloatingParticles />
+      <AmbientGlow position="center" slow />
 
       {/* Top dignified thin burgundy-gold accent rule */}
       <div
@@ -89,6 +91,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
           </p>
           <AnimatedHeading
             text={t.heading}
+            highlightFirst
             className="font-heading section-heading mt-3 text-[#790D26]"
           />
           <GoldenDivider align="center" className="mt-5" />
