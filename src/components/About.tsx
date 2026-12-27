@@ -13,7 +13,7 @@ interface AboutProps {
 
 /**
  * About Us section — focused on practice story and official designations.
- * Does NOT duplicate Professor Kalpana C's portrait, qualifications, or logo.
+ * Does NOT duplicate Prof. Kalpana C's portrait, qualifications, or logo.
  */
 export default function About({ t, onPlaySound }: AboutProps) {
   const prefersReducedMotion = useReducedMotion();

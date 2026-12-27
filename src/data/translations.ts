@@ -211,8 +211,8 @@ export const translations: Record<Language, Translations> = {
       contactBtn: 'Contact Us',
       servingBadge: 'Serving Since 2010',
       roleBadge: 'Founder & Lead Consultant',
-      founderName: 'Professor Kalpana C',
-      portraitAlt: 'Professor Kalpana C — Founder, Kalpana Documentation',
+      founderName: 'Prof. Kalpana C',
+      portraitAlt: 'Prof. Kalpana C — Founder, Kalpana Documentation',
       achievements: [
         {
           id: 'completed',
@@ -236,12 +236,12 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'Our Story',
       heading: 'Guided by Experience & Integrity',
       paragraphs: [
-        'Founded in 2010 by Professor Kalpana C',
+        'Founded in 2010 by Prof. Kalpana C',
         'Our practice brings together academic rigor, legal understanding, and practical experience to provide dependable documentation, registration and legal support. With familiarity in government procedures and government-related works, we help clients navigate documentation requirements with clarity and confidence.',
         'Every file is prepared carefully so clients understand required records, regulatory steps, and realistic timelines without unnecessary confusion or repeat visits.',
       ],
       founderLabel: 'Founder & Lead Consultant',
-      founderName: 'Professor Kalpana C',
+      founderName: 'Prof. Kalpana C',
       establishedLabel: 'Practice Established',
       establishedValue: '2010',
       designationsLabel: 'Official Designations',
@@ -465,8 +465,8 @@ export const translations: Record<Language, Translations> = {
       contactBtn: 'தொடர்புக்கு',
       servingBadge: '2010 முதல் சேவையில்',
       roleBadge: 'நிறுவனர் & தலைமை ஆலோசகர்',
-      founderName: 'பேராசிரியர் கல்பனா C',
-      portraitAlt: 'பேராசிரியர் கல்பனா C — நிறுவனர், கல்பனா டாக்குமெண்டேஷன்',
+      founderName: 'Prof. Kalpana C',
+      portraitAlt: 'Prof. Kalpana C — நிறுவனர், கல்பனா டாக்குமெண்டேஷன்',
       achievements: [
         {
           id: 'completed',
@@ -490,12 +490,12 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'நமது வரலாறு',
       heading: 'அனுபவம் மற்றும் நேர்மையின் வழிகாட்டுதல்',
       paragraphs: [
-        '2010 ஆம் ஆண்டு பேராசிரியர் கல்பனா C அவர்களால் தொடங்கப்பட்டது',
+        '2010 ஆம் ஆண்டு Prof. Kalpana C அவர்களால் தொடங்கப்பட்டது',
         'நமது மையம் கல்வி சார்ந்த ஆழமான அறிவு, சட்டப் புரிதல் மற்றும் நடைமுறை அனுபவங்களை ஒருங்கிணைத்து நம்பகமான ஆவணப் பணிகள், பதிவு மற்றும் சட்ட உதவிகளை வழங்குகிறது. அரசு நடைமுறைகள் மற்றும் அரசு சார்ந்த பணிகளில் உள்ள பரிச்சயத்துடன், வாடிக்கையாளர்கள் ஆவணத் தேவைகளைத் தெளிவுடனும் நம்பிக்கையுடனும் அணுக உதவுகிறோம்.',
         'தேவையற்ற குழப்பமோ மீண்டும் மீண்டும் அலையும் நிலையோ இன்றி, தேவையான ஆவணங்கள் மற்றும் பதிவுப் படிகளைத் தெளிவாகப் புரிந்துகொள்ளும் வகையில் ஒவ்வொரு கோப்பும் கவனமாகத் தயாரிக்கப்படுகிறது.',
       ],
       founderLabel: 'நிறுவனர் & தலைமை ஆலோசகர்',
-      founderName: 'பேராசிரியர் கல்பனா C',
+      founderName: 'Prof. Kalpana C',
       establishedLabel: 'தொடங்கப்பட்ட ஆண்டு',
       establishedValue: '2010',
       designationsLabel: 'தொழில்முறைப் பொறுப்புகள்',
