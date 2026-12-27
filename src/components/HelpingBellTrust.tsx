@@ -128,8 +128,10 @@ interface HelpingBellTrustProps {
 export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustProps) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const thumbStripRef = useRef<HTMLDivElement | null>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStartXRef = useRef<number | null>(null);
+  const hasInteractedRef = useRef(false);
 
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -147,6 +149,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
 
   const goTo = useCallback(
     (index: number, explicitDir?: number) => {
+      hasInteractedRef.current = true;
       const normalized = (index + total) % total;
       const nextDir =
         explicitDir !== undefined
@@ -164,16 +167,20 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
   const goPrev = useCallback(() => goTo(current - 1, -1), [current, goTo]);
   const goNext = useCallback(() => goTo(current + 1, 1), [current, goTo]);
 
-  // Smoothly scroll the thumbnail strip horizontally when navigating
+  // Horizontally center the active thumbnail ONLY inside its own strip (never scrolls the window)
+  // and ONLY after an explicit visitor interaction (never on initial page mount).
   useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    const strip = thumbStripRef.current;
     const activeBtn = thumbRefs.current[current];
-    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-      activeBtn.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
+    if (!strip || !activeBtn) return;
+
+    const targetLeft =
+      activeBtn.offsetLeft - strip.clientWidth / 2 + activeBtn.offsetWidth / 2;
+    strip.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   }, [current, prefersReducedMotion]);
 
   // Keyboard navigation in lightbox
@@ -413,6 +420,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
 
           {/* Slim Animated Thumbnail Row — Shared layoutId Highlight + Golden Shimmer + Hover Zoom */}
           <motion.div
+            ref={thumbStripRef}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}

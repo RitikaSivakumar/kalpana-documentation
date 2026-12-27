@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import IntroAnimation from './components/IntroAnimation';
 import Home from './pages/Home';
@@ -9,6 +10,15 @@ export default function App() {
   const { language, setLanguage } = useLanguage();
   const { muted, toggleMuted, playSound } = useSound();
   const t = translations[language];
+
+  // Always start at the very top Hero section on fresh open or refresh
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -32,9 +42,9 @@ export default function App() {
       <Home
         language={language}
         onLanguageChange={setLanguage}
+        onPlaySound={playSound}
         muted={muted}
         onToggleMuted={toggleMuted}
-        onPlaySound={playSound}
         t={t}
       />
     </MotionConfig>

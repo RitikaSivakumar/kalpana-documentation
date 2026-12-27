@@ -69,6 +69,9 @@ export default function IntroAnimation({
     } catch {
       // Ignore storage access errors
     }
+    if (typeof window !== 'undefined' && window.scrollY > 0 && !window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
   };
 
   useEffect(() => {
