@@ -110,6 +110,17 @@ export interface Translations {
     galleryPlaceholderText: string;
     separationNote: string;
   };
+  bniGallery: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    prevLabel: string;
+    nextLabel: string;
+    zoomHint: string;
+    thumbnailsLabel: string;
+    emptyTitle: string;
+    emptyText: string;
+  };
   locations: {
     eyebrow: string;
     heading: string;
@@ -343,6 +354,19 @@ export const translations: Record<Language, Translations> = {
         'Genuine photographs documenting Helping Bell Trust’s elderly care, medical aid, educational sponsorship, and community outreach activities will be showcased here.',
       separationNote:
         'Helping Bell Trust functions purely as a social welfare and charitable initiative, distinct from the commercial services of Kalpana Documentation.',
+    },
+    bniGallery: {
+      eyebrow: 'Business Networking & Recognition',
+      heading: 'BNI Gallery',
+      subtitle:
+        'Highlights from BNI Capital meetings, member collaborations, and recognition awards.',
+      prevLabel: 'Previous BNI photograph',
+      nextLabel: 'Next BNI photograph',
+      zoomHint: 'View full photograph',
+      thumbnailsLabel: 'BNI gallery thumbnails',
+      emptyTitle: 'BNI Photographs Coming Soon',
+      emptyText:
+        'Add BNI photographs to /public/images/bni/ and list them in src/data/bniGallery.ts to display them here.',
     },
     locations: {
       eyebrow: 'Visit Us',
@@ -604,6 +628,19 @@ export const translations: Record<Language, Translations> = {
         'ஹெல்பிங் பெல் அறக்கட்டளையின் முதியோர் பராமரிப்பு, மருத்துவ உதவி, கல்வி ஆதரவு மற்றும் சமூக நலப் பணிகளின் உண்மையான புகைப்படங்கள் இங்கே இடம்பெறும்.',
       separationNote:
         'ஹெல்பிங் பெல் அறக்கட்டளை முழுக்க முழுக்க சமூக நல மற்றும் அறப்பணி முயற்சியாக, கல்பனா டாக்குமெண்டேஷனின் வணிகச் சேவைகளிலிருந்து தனித்துச் செயல்படுகிறது.',
+    },
+    bniGallery: {
+      eyebrow: 'வணிகத் தொடர்பு & அங்கீகாரம்',
+      heading: 'BNI Gallery',
+      subtitle:
+        'BNI Capital சந்திப்புகள், உறுப்பினர் ஒருங்கிணைப்புகள் மற்றும் விருது தருணங்கள்.',
+      prevLabel: 'முந்தைய BNI புகைப்படம்',
+      nextLabel: 'அடுத்த BNI புகைப்படம்',
+      zoomHint: 'முழுப் புகைப்படத்தைக் காண்க',
+      thumbnailsLabel: 'BNI புகைப்படச் சிறுபடங்கள்',
+      emptyTitle: 'BNI புகைப்படங்கள் விரைவில் இணைக்கப்படும்',
+      emptyText:
+        '/public/images/bni/ கோப்புறையில் புகைப்படங்களைச் சேர்த்து src/data/bniGallery.ts கோப்பில் பட்டியலிடவும்.',
     },
     locations: {
       eyebrow: 'நேரில் வருகை தாருங்கள்',

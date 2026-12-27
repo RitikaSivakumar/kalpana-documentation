@@ -6,6 +6,7 @@ import About from '../components/About';
 import Services from '../components/Services';
 import WhyChooseUs from '../components/WhyChooseUs';
 import HelpingBellTrust from '../components/HelpingBellTrust';
+import BniGallery from '../components/BniGallery';
 import Locations from '../components/Locations';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
@@ -56,6 +57,7 @@ export default function Home({
         <Services language={language} t={t.services} onPlaySound={onPlaySound} />
         <WhyChooseUs t={t.whyUs} onPlaySound={onPlaySound} />
         <HelpingBellTrust language={language} t={t.trust} onPlaySound={onPlaySound} />
+        <BniGallery language={language} t={t.bniGallery} onPlaySound={onPlaySound} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
         <Contact t={t.contact} onPlaySound={onPlaySound} />
       </motion.main>
