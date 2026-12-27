@@ -112,6 +112,15 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="#helping-bell-trust"
+                  onClick={() => onPlaySound?.('nav')}
+                  className="transition-colors hover:text-[#F4C542]"
+                >
+                  {nav.trust}
+                </a>
+              </li>
+              <li>
+                <a
                   href="#contact"
                   onClick={() => onPlaySound?.('nav')}
                   className="transition-colors hover:text-[#F4C542]"

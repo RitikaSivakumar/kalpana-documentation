@@ -26,6 +26,7 @@ const SECTION_IDS = [
   'real-estate',
   'documentation',
   'legal-works',
+  'helping-bell-trust',
   'locations',
   'contact',
 ];
@@ -100,6 +101,12 @@ export default function Navbar({
       label: t.legalWorks,
       href: '#legal-works',
       sectionMatch: 'legal-works',
+    },
+    {
+      id: 'helping-bell-trust',
+      label: t.trust,
+      href: '#helping-bell-trust',
+      sectionMatch: 'helping-bell-trust',
     },
     { id: 'contact', label: t.contact, href: '#contact', sectionMatch: 'contact' },
   ];

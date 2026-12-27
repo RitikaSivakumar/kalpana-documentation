@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import About from '../components/About';
 import Services from '../components/Services';
 import WhyChooseUs from '../components/WhyChooseUs';
+import HelpingBellTrust from '../components/HelpingBellTrust';
 import Locations from '../components/Locations';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
@@ -56,6 +57,7 @@ export default function Home({
         <About t={t.about} />
         <Services language={language} t={t.services} onPlaySound={onPlaySound} />
         <WhyChooseUs t={t.whyUs} />
+        <HelpingBellTrust t={t.trust} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
         <Contact language={language} t={t.contact} onPlaySound={onPlaySound} />
       </main>

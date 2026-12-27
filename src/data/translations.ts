@@ -39,6 +39,7 @@ export interface Translations {
     realEstate: string;
     documentation: string;
     legalWorks: string;
+    trust: string;
     contact: string;
     brandSubtitle: string;
     openMenu: string;
@@ -85,6 +86,20 @@ export interface Translations {
     heading: string;
     subtitle: string;
     features: { title: string; desc: string }[];
+  };
+  trust: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    initiatives: {
+      id: 'elderly' | 'medical' | 'education' | 'community';
+      title: string;
+      desc: string;
+    }[];
+    galleryHeading: string;
+    galleryPlaceholderTitle: string;
+    galleryPlaceholderText: string;
+    separationNote: string;
   };
   locations: {
     eyebrow: string;
@@ -171,13 +186,14 @@ export const translations: Record<Language, Translations> = {
       realEstate: 'Real Estate',
       documentation: 'Documentation',
       legalWorks: '100+ Legal Works',
+      trust: 'Trust',
       contact: 'Contact',
       brandSubtitle: 'Est. 2010 • Pollachi & Anamalai',
       openMenu: 'Open navigation menu',
       closeMenu: 'Close navigation menu',
     },
     hero: {
-      eyebrow: 'SERVICES ACROSS TAMIL NADU • EST. 2010',
+      eyebrow: 'SERVICES ALL OVER TAMIL NADU • EST. 2010',
       heading: 'Trusted Real Estate, Documentation & Legal Works.',
       description:
         'Orderly property documentation, stamp paper preparation, registrations, and dependable legal assistance tailored for individuals, families, and landowners.',
@@ -202,7 +218,7 @@ export const translations: Record<Language, Translations> = {
         {
           id: 'coverage',
           title: 'Tamil Nadu',
-          subtitle: 'Services Across Tamil Nadu',
+          subtitle: 'Services All Over Tamil Nadu',
         },
       ],
     },
@@ -265,6 +281,40 @@ export const translations: Record<Language, Translations> = {
           desc: 'Sit down directly with experienced staff to review complex family deeds, land history, or business filings.',
         },
       ],
+    },
+    trust: {
+      eyebrow: 'Social Welfare & Community Development',
+      heading: 'Helping Bell Trust',
+      intro:
+        'A dedicated charitable initiative committed to dignity, compassionate care, and lasting community upliftment—operated separately from our commercial real estate and documentation services.',
+      initiatives: [
+        {
+          id: 'elderly',
+          title: 'Elderly Care & Residential Support',
+          desc: 'Operating and supporting old-age homes to provide shelter, care, dignity, and assistance to senior citizens.',
+        },
+        {
+          id: 'medical',
+          title: 'Medical Financial Assistance',
+          desc: 'Providing financial support for medical treatment, healthcare expenses, and assistance to individuals from economically disadvantaged backgrounds.',
+        },
+        {
+          id: 'education',
+          title: 'Educational Sponsorship & Student Welfare',
+          desc: 'Supporting students through trust-funded educational assistance, scholarships, and academic sponsorship to help them continue their studies.',
+        },
+        {
+          id: 'community',
+          title: 'Community Welfare Initiatives',
+          desc: 'Supporting underprivileged individuals and families through charitable and social development activities.',
+        },
+      ],
+      galleryHeading: 'Initiative Photographs',
+      galleryPlaceholderTitle: 'Dedicated Photo Archive',
+      galleryPlaceholderText:
+        'Genuine photographs documenting Helping Bell Trust’s elderly care, medical aid, educational sponsorship, and community outreach activities will be showcased here.',
+      separationNote:
+        'Helping Bell Trust functions purely as a social welfare and charitable initiative, distinct from the commercial services of Kalpana Documentation.',
     },
     locations: {
       eyebrow: 'Visit Us',
@@ -378,6 +428,7 @@ export const translations: Record<Language, Translations> = {
       realEstate: 'ரியல் எஸ்டேட்',
       documentation: 'ஆவணப் பணிகள்',
       legalWorks: '100+ சட்டப் பணிகள்',
+      trust: 'அறக்கட்டளை',
       contact: 'தொடர்புக்கு',
       brandSubtitle: '2010 முதல் • பொள்ளாச்சி & ஆனைமலை',
       openMenu: 'வழிசெலுத்தல் மெனுவைத் திறக்க',
@@ -472,6 +523,40 @@ export const translations: Record<Language, Translations> = {
           desc: 'குடும்பப் பத்திரங்கள், நில வரலாறு அல்லது வணிகப் பதிவுகள் குறித்து அனுபவம் வாய்ந்த குழுவுடன் நேரில் கலந்தாலோசிக்கலாம்.',
         },
       ],
+    },
+    trust: {
+      eyebrow: 'சமூக நலம் & சமுதாய மேம்பாடு',
+      heading: 'ஹெல்பிங் பெல் அறக்கட்டளை',
+      intro:
+        'கௌரவம், கருணை மற்றும் நிலைத்த சமுதாய முன்னேற்றத்திற்காக அர்ப்பணிக்கப்பட்ட தனித்த அறக்கட்டளை முயற்சி—எமது வணிக ரியல் எஸ்டேட் மற்றும் ஆவணச் சேவைகளிலிருந்து முற்றிலும் வேறுபட்டது.',
+      initiatives: [
+        {
+          id: 'elderly',
+          title: 'முதியோர் பராமரிப்பு & இல்ல ஆதரவு',
+          desc: 'மூத்த குடிமக்களுக்கு உறைவிடம், பராமரிப்பு, கௌரவம் மற்றும் தேவையான உதவிகளை வழங்க முதியோர் இல்லங்களை நடத்துதல் மற்றும் ஆதரித்தல்.',
+        },
+        {
+          id: 'medical',
+          title: 'மருத்துவ நிதி உதவி',
+          desc: 'பொருளாதாரத்தில் பின்தங்கிய நபர்களின் மருத்துவச் சிகிச்சை மற்றும் சுகாதாரச் செலவுகளுக்கு நிதியுதவியும் ஆதரவும் வழங்குதல்.',
+        },
+        {
+          id: 'education',
+          title: 'கல்வி உதவித்தொகை & மாணவர் நலன்',
+          desc: 'மாணவர்கள் தங்கள் கல்வியைத் தடையின்றித் தொடர அறக்கட்டளை மூலம் கல்வி உதவி, உதவித்தொகை மற்றும் கல்விப் பொறுப்பேற்பு வழங்குதல்.',
+        },
+        {
+          id: 'community',
+          title: 'சமுதாய நலத் திட்டங்கள்',
+          desc: 'நலிவடைந்த தனிநபர்கள் மற்றும் குடும்பங்களுக்கு அறப்பணி மற்றும் சமூக மேம்பாட்டு நடவடிக்கைகளின் மூலம் ஆதரவளித்தல்.',
+        },
+      ],
+      galleryHeading: 'நலத்திட்டப் புகைப்படத் தொகுப்பு',
+      galleryPlaceholderTitle: 'அறக்கட்டளைப் புகைப்படப் பகுதி',
+      galleryPlaceholderText:
+        'ஹெல்பிங் பெல் அறக்கட்டளையின் முதியோர் பராமரிப்பு, மருத்துவ உதவி, கல்வி ஆதரவு மற்றும் சமூக நலப் பணிகளின் உண்மையான புகைப்படங்கள் இங்கே இடம்பெறும்.',
+      separationNote:
+        'ஹெல்பிங் பெல் அறக்கட்டளை முழுக்க முழுக்க சமூக நல மற்றும் அறப்பணி முயற்சியாக, கல்பனா டாக்குமெண்டேஷனின் வணிகச் சேவைகளிலிருந்து தனித்துச் செயல்படுகிறது.',
     },
     locations: {
       eyebrow: 'நேரில் வருகை தாருங்கள்',
