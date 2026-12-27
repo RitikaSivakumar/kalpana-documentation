@@ -18,16 +18,16 @@ interface IntroAnimationProps {
 
 const SESSION_KEY = 'kalpana_doc_intro_shown';
 
-// Crisp 4-point golden sparkles radiating softly as the main logo settles
+// Crisp 4-point golden sparkles radiating softly as the Kalpana logo settles
 const SPARKLES = [
-  { x: -120, y: -58, s: 18, d: 0 },
-  { x: 118, y: -64, s: 16, d: 0.06 },
-  { x: -145, y: 12, s: 13, d: 0.1 },
-  { x: 142, y: 18, s: 15, d: 0.08 },
-  { x: -72, y: -88, s: 12, d: 0.14 },
-  { x: 76, y: 84, s: 14, d: 0.12 },
-  { x: -84, y: 78, s: 11, d: 0.16 },
-  { x: 34, y: -92, s: 13, d: 0.05 },
+  { x: -150, y: -70, s: 18, d: 0 },
+  { x: 148, y: -74, s: 17, d: 0.05 },
+  { x: -175, y: 14, s: 14, d: 0.1 },
+  { x: 172, y: 18, s: 15, d: 0.08 },
+  { x: -88, y: -102, s: 13, d: 0.14 },
+  { x: 92, y: 96, s: 15, d: 0.12 },
+  { x: -96, y: 92, s: 12, d: 0.16 },
+  { x: 46, y: -108, s: 14, d: 0.04 },
 ];
 
 function FourPointSparkle({ size }: { size: number }) {
@@ -43,16 +43,13 @@ function FourPointSparkle({ size }: { size: number }) {
 }
 
 /**
- * 9-step cinematic dual-logo corporate opening:
- * 1. Cream/white stage with floating golden particles.
- * 2. Thin golden circular light trail draws across the center.
- * 3. Kalpana Documentation logo emerges from center with 3D swirling rotation to the RIGHT.
- * 4. Golden sparkle burst + gentle sparkle chime as it settles on the RIGHT.
- * 5. BNI logo fades & slides smoothly into position on the LEFT (never rotates/swirls).
- * 6. Golden light sweep glides behind both settled logos.
- * 7. Glowing horizontal line connects BNI (LEFT) and Kalpana Documentation (RIGHT).
- * 8. Cinematic letter-by-letter reveal of KALPANA DOCUMENTATION.
- * 9. Smooth zoom & fade exit transition into the homepage.
+ * Opening animation showcasing EXCLUSIVELY the original Kalpana Documentation logo:
+ * 1. Cream-to-white stage with floating golden particles.
+ * 2. Thin golden circular light trail draws around the center.
+ * 3. Only the Kalpana Documentation logo swirls smoothly in with 3D rotation.
+ * 4. Golden sparkle burst + subtle sparkle chime as the logo settles.
+ * 5. Elegant golden light sweep + letter-by-letter reveal of KALPANA DOCUMENTATION.
+ * 6. Smooth zoom & fade exit transition into the homepage.
  */
 export default function IntroAnimation({
   t,
@@ -85,17 +82,16 @@ export default function IntroAnimation({
   useEffect(() => {
     if (!visible) return;
     if (prefersReducedMotion) {
-      const quickTimer = window.setTimeout(dismiss, 950);
+      const quickTimer = window.setTimeout(dismiss, 900);
       return () => window.clearTimeout(quickTimer);
     }
 
-    // Plays only if sound is already opted-in & AudioContext is unlocked
     onPlaySound?.('intro');
     const sparkleTimer = window.setTimeout(() => {
       onPlaySound?.('sparkle');
-    }, 1520);
+    }, 1480);
 
-    const endTimer = window.setTimeout(dismiss, 4700);
+    const endTimer = window.setTimeout(dismiss, 3900);
     return () => {
       window.clearTimeout(sparkleTimer);
       window.clearTimeout(endTimer);
@@ -120,28 +116,24 @@ export default function IntroAnimation({
         <motion.div
           key="kalpana-intro"
           initial={{ opacity: 1, scale: 1 }}
-          exit={
-            prefersReducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 1.06 }
-          }
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06 }}
           transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#FFF9ED] px-4 py-8 text-center sm:px-8"
           role="dialog"
           aria-modal="true"
           aria-label={t.ariaLabel}
         >
-          {/* Soft cream-to-pure-white center stage so both original white-bg PNGs blend cleanly */}
+          {/* Soft cream-to-pure-white center stage so the unmodified logo blends seamlessly */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 70% 58% at 50% 50%, #FFFFFF 46%, #FFF9ED 82%, #F6E9CE 100%)',
+                'radial-gradient(ellipse 68% 58% at 50% 50%, #FFFFFF 46%, #FFF9ED 82%, #F6E9CE 100%)',
             }}
             aria-hidden="true"
           />
 
-          {/* Step 1: Floating subtle golden particles */}
+          {/* Floating subtle golden particles */}
           <FloatingParticles />
 
           {/* Top & bottom shimmering burgundy-gold accent hairlines */}
@@ -207,7 +199,7 @@ export default function IntroAnimation({
             {t.skip}
           </motion.button>
 
-          {/* Step 2: Thin golden circular light trail drawing across center */}
+          {/* Thin golden circular light trail drawing around the center */}
           <svg
             viewBox="0 0 420 420"
             fill="none"
@@ -238,13 +230,13 @@ export default function IntroAnimation({
             />
           </svg>
 
-          {/* Step 6: Elegant golden light sweep gliding behind both settled logos */}
+          {/* Elegant golden light sweep gliding behind the logo */}
           {!prefersReducedMotion && (
             <motion.div
               initial={{ x: '-140%', opacity: 0 }}
               animate={{ x: '160%', opacity: [0, 0.75, 0] }}
-              transition={{ duration: 1.35, delay: 2.25, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute inset-y-[22%] left-0 z-[5] w-[38%] -skew-x-12"
+              transition={{ duration: 1.3, delay: 1.75, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-y-[24%] left-0 z-[5] w-[36%] -skew-x-12"
               style={{
                 background:
                   'linear-gradient(90deg, transparent 0%, rgba(244,197,66,0.28) 48%, rgba(255,255,255,0.65) 54%, transparent 100%)',
@@ -253,123 +245,87 @@ export default function IntroAnimation({
             />
           )}
 
-          {/* Logos Stage — Strictly BNI (LEFT) | Glowing Connecting Line | Kalpana Documentation (RIGHT) */}
-          <div className="relative z-10 flex w-full max-w-4xl flex-row flex-nowrap items-center justify-center gap-3 sm:gap-7 md:gap-10">
-            {/* Step 5: BNI Logo (LEFT) — smooth fade & slide ONLY (zero rotation, zero swirl) */}
+          {/* ONLY the original Kalpana Documentation logo swirling smoothly into position */}
+          <div
+            className="relative z-10 flex items-center justify-center"
+            style={{ perspective: '1200px' }}
+          >
+            {/* Golden radial glow blooming behind the logo */}
             <motion.div
-              initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -28 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.85,
-                delay: prefersReducedMotion ? 0 : 1.7,
-                ease: [0.22, 1, 0.36, 1],
+              initial={prefersReducedMotion ? { opacity: 0.5, scale: 1 } : { opacity: 0, scale: 0.5 }}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 0.5, scale: 1 }
+                  : { opacity: [0, 0.9, 0.42], scale: [0.5, 1.22, 1] }
+              }
+              transition={{ duration: 1.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-none absolute -inset-8 rounded-full sm:-inset-14"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(244,197,66,0.36) 0%, rgba(244,197,66,0.12) 48%, rgba(255,255,255,0) 74%)',
               }}
-              className="flex shrink-0 items-center justify-center"
+              aria-hidden="true"
+            />
+
+            {/* Golden sparkle burst as the logo settles */}
+            {!prefersReducedMotion &&
+              SPARKLES.map((sp, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, scale: 0, x: 0, y: 0, rotate: 0 }}
+                  animate={{
+                    opacity: [0, 1, 0],
+                    scale: [0, 1.15, 0.3],
+                    x: sp.x * 0.78,
+                    y: sp.y * 0.78,
+                    rotate: 90,
+                  }}
+                  transition={{
+                    duration: 0.95,
+                    delay: 1.44 + sp.d,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="pointer-events-none absolute z-20"
+                  style={{ filter: 'drop-shadow(0 0 6px rgba(244,197,66,0.85))' }}
+                  aria-hidden="true"
+                >
+                  <FourPointSparkle size={sp.s} />
+                </motion.span>
+              ))}
+
+            {/* 3D swirling entrance of unmodified Kalpana Documentation logo */}
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, rotateY: 0, rotateZ: 0, scale: 1 }
+                  : { opacity: 0, rotateY: -540, rotateZ: -140, scale: 0.3 }
+              }
+              animate={{ opacity: 1, rotateY: 0, rotateZ: 0, scale: 1 }}
+              transition={{
+                duration: 1.6,
+                delay: prefersReducedMotion ? 0 : 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
+              className="relative z-10 flex items-center justify-center rounded-2xl bg-[#FFFFFF] px-2 py-2 sm:px-3"
             >
               <img
-                src={BUSINESS_CONTACT.images.bniLogo}
-                alt="BNI Logo"
+                src={BUSINESS_CONTACT.images.logo}
+                alt="Kalpana Documentation Logo"
+                width={400}
+                height={247}
                 draggable={false}
-                className="h-auto w-[82px] select-none object-contain sm:w-[126px] md:w-[152px] lg:w-[172px]"
+                className="h-auto w-[250px] select-none object-contain sm:w-[340px] md:w-[400px] lg:w-[440px]"
               />
             </motion.div>
-
-            {/* Step 7: Subtle glowing connecting line between the two logos */}
-            <motion.div
-              initial={prefersReducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
-              animate={{ scaleX: 1, opacity: 1 }}
-              transition={{
-                duration: 0.65,
-                delay: prefersReducedMotion ? 0 : 2.35,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative flex w-7 shrink-0 items-center justify-center sm:w-12 md:w-16"
-              aria-hidden="true"
-            >
-              <div className="h-[2px] w-full rounded-full bg-gradient-to-r from-[#B5123A]/55 via-[#F4C542] to-[#B5123A]/55 shadow-[0_0_12px_rgba(244,197,66,0.9)]" />
-              <span className="absolute h-2 w-2 rotate-45 bg-[#F4C542] shadow-[0_0_10px_rgba(244,197,66,1)]" />
-            </motion.div>
-
-            {/* Step 3 & 4: Kalpana Documentation Main Logo (RIGHT) — 3D swirling entrance from center + sparkles */}
-            <div
-              className="relative flex shrink-0 items-center justify-center"
-              style={{ perspective: '1200px' }}
-            >
-              {/* Golden radial glow blooming behind the right main logo */}
-              <motion.div
-                initial={prefersReducedMotion ? { opacity: 0.5, scale: 1 } : { opacity: 0, scale: 0.5 }}
-                animate={
-                  prefersReducedMotion
-                    ? { opacity: 0.5, scale: 1 }
-                    : { opacity: [0, 0.9, 0.42], scale: [0.5, 1.2, 1] }
-                }
-                transition={{ duration: 1.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="pointer-events-none absolute -inset-6 rounded-full sm:-inset-10"
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(244,197,66,0.36) 0%, rgba(244,197,66,0.12) 48%, rgba(255,255,255,0) 74%)',
-                }}
-                aria-hidden="true"
-              />
-
-              {/* Step 4: Golden sparkle burst as the logo lands */}
-              {!prefersReducedMotion &&
-                SPARKLES.map((sp, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ opacity: 0, scale: 0, x: 0, y: 0, rotate: 0 }}
-                    animate={{
-                      opacity: [0, 1, 0],
-                      scale: [0, 1.15, 0.3],
-                      x: sp.x * 0.72,
-                      y: sp.y * 0.72,
-                      rotate: 90,
-                    }}
-                    transition={{
-                      duration: 0.95,
-                      delay: 1.48 + sp.d,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="pointer-events-none absolute z-20 hidden sm:block"
-                    style={{ filter: 'drop-shadow(0 0 6px rgba(244,197,66,0.85))' }}
-                    aria-hidden="true"
-                  >
-                    <FourPointSparkle size={sp.s} />
-                  </motion.span>
-                ))}
-
-              {/* 3D swirling main logo — emerges from center toward final RIGHT position */}
-              <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1, x: 0, rotateY: 0, rotateZ: 0, scale: 1 }
-                    : { opacity: 0, x: -95, rotateY: -540, rotateZ: -140, scale: 0.32 }
-                }
-                animate={{ opacity: 1, x: 0, rotateY: 0, rotateZ: 0, scale: 1 }}
-                transition={{
-                  duration: 1.6,
-                  delay: prefersReducedMotion ? 0 : 0.2,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
-                className="relative z-10 flex items-center justify-center rounded-xl bg-[#FFFFFF] px-1 py-1 sm:px-2"
-              >
-                <img
-                  src={BUSINESS_CONTACT.images.logo}
-                  alt="Kalpana Documentation Logo"
-                  draggable={false}
-                  className="h-auto w-[176px] select-none object-contain sm:w-[264px] md:w-[335px] lg:w-[395px]"
-                />
-              </motion.div>
-            </div>
           </div>
 
-          {/* Step 8: Cinematic letter-by-letter reveal of KALPANA DOCUMENTATION */}
+          {/* Cinematic letter-by-letter reveal of KALPANA DOCUMENTATION */}
           <div className="relative z-10 mt-9 flex flex-col items-center sm:mt-11">
             <motion.div
               initial={prefersReducedMotion ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
               animate={{ scaleX: 1, opacity: 1 }}
-              transition={{ duration: 0.65, delay: prefersReducedMotion ? 0 : 2.6, ease: 'easeOut' }}
+              transition={{ duration: 0.6, delay: prefersReducedMotion ? 0 : 1.75, ease: 'easeOut' }}
               className="mb-4 h-[2px] w-24 origin-center rounded-full bg-gradient-to-r from-transparent via-[#F4C542] to-transparent sm:w-40"
             />
 
@@ -377,7 +333,7 @@ export default function IntroAnimation({
               className={`font-heading flex flex-wrap items-center justify-center font-bold text-[#B5123A] ${
                 language === 'ta'
                   ? 'gap-x-2 text-lg sm:text-2xl'
-                  : 'tracking-[0.14em] text-base sm:text-2xl md:text-[1.7rem]'
+                  : 'text-base tracking-[0.14em] sm:text-2xl md:text-[1.7rem]'
               }`}
               aria-label={t.brandName}
             >
@@ -394,7 +350,7 @@ export default function IntroAnimation({
                     duration: 0.36,
                     delay: prefersReducedMotion
                       ? 0
-                      : 2.75 + idx * (language === 'ta' ? 0.16 : 0.042),
+                      : 1.9 + idx * (language === 'ta' ? 0.14 : 0.042),
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={token === ' ' ? 'w-2 sm:w-3' : 'inline-block'}
@@ -409,10 +365,10 @@ export default function IntroAnimation({
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.5,
-                delay: prefersReducedMotion ? 0 : 3.55,
+                delay: prefersReducedMotion ? 0 : 2.75,
                 ease: 'easeOut',
               }}
-              className="font-ui mt-2 text-xs font-medium tracking-[0.14em] uppercase text-[#790D26]/85 sm:text-sm"
+              className="font-ui mt-2 text-xs font-medium uppercase tracking-[0.14em] text-[#790D26]/85 sm:text-sm"
             >
               {t.tagline}
             </motion.p>
