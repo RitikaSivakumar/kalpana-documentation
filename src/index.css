@@ -697,6 +697,21 @@ body.lang-ta .section-heading {
   will-change: transform, opacity;
 }
 
+/* Soft golden shimmer border pulse strictly for the active album thumbnail */
+@keyframes thumbGoldShimmer {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #f4c542, 0 0 10px rgba(244, 197, 66, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #ffe07d, 0 0 18px rgba(244, 197, 66, 0.68);
+  }
+}
+
+.thumb-gold-shimmer {
+  animation: thumbGoldShimmer 2.8s ease-in-out infinite;
+}
+
 /* Hide scrollbars cleanly on horizontal mobile filter strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -735,6 +750,7 @@ body.lang-ta .section-heading {
   .portrait-light-sweep,
   .ambient-orb,
   .ambient-orb-slow,
+  .thumb-gold-shimmer,
   .border-travel-gold::after {
     animation: none !important;
   }
