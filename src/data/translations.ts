@@ -228,7 +228,7 @@ export const translations: Record<Language, Translations> = {
           id: 'completed',
           numeric: 1200,
           title: '1200+',
-          subtitle: 'Services Completed',
+          subtitle: 'Registrations Completed',
         },
         {
           id: 'rank',
@@ -502,7 +502,7 @@ export const translations: Record<Language, Translations> = {
           id: 'completed',
           numeric: 1200,
           title: '1200+',
-          subtitle: 'நிறைவேற்றிய சேவைகள்',
+          subtitle: 'நிறைவேற்றிய பதிவுகள்',
         },
         {
           id: 'rank',
