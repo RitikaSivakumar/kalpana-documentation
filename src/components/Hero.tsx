@@ -113,62 +113,35 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
               <span>{t.eyebrow}</span>
             </motion.div>
 
-            {/* Prominent metallic maroon-and-gold glittering Hero tagline */}
-            <div ref={headingContainerRef} className="relative mt-6">
-              {/* Delicate occasional golden light-catch sparkles at outer edges */}
-              {!prefersReducedMotion && (
-                <>
-                  <span
-                    className="glitter-twinkle pointer-events-none absolute -left-2 -top-2 z-10 sm:-left-3 sm:-top-2.5"
-                    style={{ ['--twinkle-dur' as string]: '5.8s', ['--twinkle-delay' as string]: '0.6s' }}
-                    aria-hidden="true"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
-                        fill="#F4C542"
-                      />
-                    </svg>
-                  </span>
-                  <span
-                    className="glitter-twinkle pointer-events-none absolute right-2 top-[34%] z-10"
-                    style={{ ['--twinkle-dur' as string]: '6.6s', ['--twinkle-delay' as string]: '2.6s' }}
-                    aria-hidden="true"
-                  >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
-                        fill="#FFE694"
-                      />
-                    </svg>
-                  </span>
-                  <span
-                    className="glitter-twinkle pointer-events-none absolute -bottom-1 left-[58%] z-10 hidden sm:block"
-                    style={{ ['--twinkle-dur' as string]: '7.2s', ['--twinkle-delay' as string]: '4.1s' }}
-                    aria-hidden="true"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
-                        fill="#F4C542"
-                      />
-                    </svg>
-                  </span>
-                </>
-              )}
-
+            {/* Bold, high-contrast stationary burgundy & antique gold Hero headline (no glitter/shimmer) */}
+            <div ref={headingContainerRef} className="mt-6">
               <motion.h1
                 key={t.heading}
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1, y: 0, scale: 1 }
-                    : { opacity: 0, y: 24, scale: 0.96 }
+                    : { opacity: 0, y: 20, scale: 0.97 }
                 }
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.78, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="font-heading hero-heading hero-metallic-glitter py-[0.06em]"
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="font-heading hero-heading py-[0.06em]"
               >
-                {t.heading}
+                {t.heading.split(' ').map((word, idx, arr) => {
+                  const isTamil = /[\u0B80-\u0BFF]/.test(t.heading);
+                  const isGold = isTamil
+                    ? idx === 1 || idx === 2 || idx >= arr.length - 2
+                    : /^(Real|Estate,?|Legal|Works)$/i.test(word);
+                  return (
+                    <span
+                      key={`${word}-${idx}`}
+                      className={`mr-[0.26em] inline-block last:mr-0 ${
+                        isGold ? 'hero-tone-gold' : 'hero-tone-burgundy'
+                      }`}
+                    >
+                      {word}
+                    </span>
+                  );
+                })}
               </motion.h1>
             </div>
 
