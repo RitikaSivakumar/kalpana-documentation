@@ -331,7 +331,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               onClick={() => goPrev(true)}
               whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
               aria-label="Previous booklet page"
-              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-[#FFF9ED] opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
+              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-transparent opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
             >
               <img
                 src={prevPhoto.src}
@@ -372,40 +372,15 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 <ChevronRight className="h-5 w-5" />
               </motion.button>
 
-              {/* Main Rounded Booklet Photo Window — Swipeable + Subtle 3D Page-Turn */}
-              <div className="relative h-[390px] w-full overflow-hidden rounded-2xl bg-[#FFF9ED] shadow-[0_22px_52px_rgba(121,13,38,0.16)] sm:h-[440px] md:h-[480px]">
-                {/* Ambient warm blurred backdrop so upright portrait sits uncropped inside a wide horizontal booklet */}
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.img
-                    key={`bg-${activePhoto.src}`}
-                    src={activePhoto.src}
-                    alt=""
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 0.24 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
-                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
-                  />
-                </AnimatePresence>
-
-                {/* Subtle central booklet spine shadow */}
-                <div
-                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#790D26]/10 to-transparent"
-                  aria-hidden="true"
-                />
-                <div
-                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#790D26]/10 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Golden light reflection gliding subtly across the album */}
+              {/* Main Booklet Photo Window — Fully transparent background showing the page naturally */}
+              <div className="relative h-[390px] w-full overflow-hidden rounded-2xl bg-transparent sm:h-[440px] md:h-[480px]">
+                {/* Golden light reflection gliding subtly across the active photo */}
                 {!prefersReducedMotion && (
                   <div
-                    className="portrait-light-sweep pointer-events-none absolute -inset-y-10 left-0 z-20 w-[30%]"
+                    className="portrait-light-sweep pointer-events-none absolute -inset-y-4 left-0 z-20 w-[30%]"
                     style={{
                       background:
-                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.34) 48%, rgba(244,197,66,0.14) 56%, transparent 100%)',
+                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.28) 48%, rgba(244,197,66,0.12) 56%, transparent 100%)',
                     }}
                     aria-hidden="true"
                   />
@@ -484,7 +459,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               onClick={() => goNext(true)}
               whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
               aria-label="Next booklet page"
-              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-[#FFF9ED] opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
+              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-transparent opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
             >
               <img
                 src={nextPhoto.src}
