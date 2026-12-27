@@ -8,7 +8,7 @@ interface AnimatedHeadingProps {
 
 /**
  * Reusable scroll-triggered heading reveal.
- * Word-by-word rise & unblur (conjunct-safe for Tamil) with subtle animated underline shimmer.
+ * GPU-friendly word-by-word rise & fade (conjunct-safe for Tamil) triggered once per viewport entry.
  */
 export default function AnimatedHeading({
   text,
@@ -21,24 +21,24 @@ export default function AnimatedHeading({
   return (
     <h2 className={`relative ${className}`}>
       {words.map((word, idx) => {
-        const isShimmer = highlightFirst && idx === 0;
+        const isHighlight = highlightFirst && idx === 0;
         return (
           <span
             key={`${word}-${idx}`}
             className="mr-[0.26em] inline-block py-[0.03em] align-baseline last:mr-0"
           >
             <motion.span
-              className={`inline-block ${isShimmer ? 'text-gold-shimmer' : ''}`}
+              className={`inline-block ${isHighlight ? 'text-gold-shimmer' : ''}`}
               initial={
                 prefersReducedMotion
                   ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 20, filter: 'blur(3px)' }
+                  : { opacity: 0, y: 18 }
               }
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: true, amount: 0.35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{
-                duration: 0.48,
-                delay: Math.min(idx * 0.068, 0.45),
+                duration: 0.46,
+                delay: Math.min(idx * 0.055, 0.4),
                 ease: [0.22, 1, 0.36, 1],
               }}
             >

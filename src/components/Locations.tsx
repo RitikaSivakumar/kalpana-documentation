@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { MapPin, Phone, ExternalLink, Building2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
@@ -14,6 +14,8 @@ interface LocationsProps {
 }
 
 export default function Locations({ t, onPlaySound }: LocationsProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.section
       id="locations"
@@ -39,9 +41,15 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
             className="font-heading section-heading mt-2.5 text-[#B5123A]"
           />
           <GoldenDivider align="center" className="mt-5" />
-          <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
+          <motion.p
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base"
+          >
             {t.subtitle}
-          </p>
+          </motion.p>
         </motion.div>
 
         <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2" style={{ perspective: '1000px' }}>
@@ -53,7 +61,8 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.62, delay: idx * 0.14, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => onPlaySound?.('hover')}
-              className="glass-sheen flex flex-col justify-between rounded-2xl border border-[#F4C542] bg-[#FFF9ED] p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-goldGlow sm:p-7"
+              whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+              className="glass-sheen group flex flex-col justify-between rounded-2xl border border-[#F4C542] bg-[#FFF9ED] p-6 shadow-soft transition-[box-shadow,border-color] duration-300 hover:shadow-goldGlow sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -82,9 +91,9 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
                     href={`tel:${office.phoneTel}`}
                     onClick={() => onPlaySound?.('click')}
                     onMouseEnter={() => onPlaySound?.('hover')}
-                    className="font-ui mt-1 inline-flex items-center gap-2 text-base font-bold text-[#B5123A] hover:underline"
+                    className="font-ui group/phone mt-1 inline-flex items-center gap-2 text-base font-bold text-[#B5123A] transition-all duration-200 hover:translate-x-0.5 hover:text-[#790D26] hover:underline"
                   >
-                    <Phone className="h-4 w-4" />
+                    <Phone className="h-4 w-4 transition-transform duration-200 group-hover/phone:scale-110 group-hover/phone:-rotate-6" />
                     <span>{office.phoneDisplay}</span>
                   </a>
                 </div>

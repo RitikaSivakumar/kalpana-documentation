@@ -78,9 +78,15 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
             className="font-heading section-heading mt-2.5 text-[#B5123A]"
           />
           <GoldenDivider align="center" className="mt-5" />
-          <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
+          <motion.p
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base"
+          >
             {t.subtitle}
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Exactly Three Premium Animated Service Category Cards */}

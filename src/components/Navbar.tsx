@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
@@ -40,6 +40,7 @@ export default function Navbar({
   t,
   brandName,
 }: NavbarProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -116,11 +117,14 @@ export default function Navbar({
   };
 
   return (
-    <header
+    <motion.header
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#F4C542]/70 bg-[#FFFFFF]/95 shadow-soft backdrop-blur-md'
-          : 'border-b border-[#F4C542]/40 bg-[#FFFFFF]'
+          ? 'border-b border-[#F4C542]/75 bg-[#FFFFFF]/95 shadow-[0_6px_24px_rgba(121,13,38,0.08)] backdrop-blur-md'
+          : 'border-b border-[#F4C542]/40 bg-[#FFFFFF]/98'
       }`}
     >
       {/* Slim Animated Golden-Burgundy Top Strip */}
@@ -135,12 +139,12 @@ export default function Navbar({
         <motion.a
           href="#home"
           onClick={() => onPlaySound('nav')}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.96 }}
-          className="flex shrink-0 items-center focus:outline-none"
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={prefersReducedMotion ? undefined : { scale: 1.04, y: -1 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+          className="flex shrink-0 items-center rounded-md transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
           aria-label="BNI Member"
         >
           <img
@@ -153,7 +157,7 @@ export default function Navbar({
           />
         </motion.a>
 
-        {/* CENTER: Staggered Desktop Navigation */}
+        {/* CENTER: Staggered Desktop Navigation with Sliding Golden Active Underline */}
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
           {navLinks.map((link, idx) => {
             const isActive =
@@ -165,23 +169,31 @@ export default function Navbar({
                 key={link.id}
                 href={link.href}
                 onClick={handleLinkClick}
-                initial={{ opacity: 0, y: -8 }}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.05 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -1 }}
-                whileTap={{ scale: 0.95 }}
-                className={`font-ui group relative whitespace-nowrap rounded-md px-2 py-2 text-[12.5px] font-medium tracking-wide transition-colors duration-200 ${
+                transition={{
+                  duration: 0.36,
+                  delay: 0.06 + idx * 0.035,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={prefersReducedMotion ? undefined : { y: -1 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
+                className={`font-ui group relative whitespace-nowrap rounded-md px-2 py-2 text-[12.5px] font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] ${
                   isActive
                     ? 'text-[#B5123A]'
                     : 'text-[#282323] hover:bg-[#FFF9ED] hover:text-[#B5123A]'
                 }`}
               >
                 <span>{link.label}</span>
-                <span
-                  className={`pointer-events-none absolute bottom-1 left-2 right-2 h-[2px] origin-left rounded-full bg-[#F4C542] transition-transform duration-300 ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="pointer-events-none absolute bottom-1 left-2 right-2 h-[2px] rounded-full bg-[#F4C542]"
+                  />
+                ) : (
+                  <span className="pointer-events-none absolute bottom-1 left-2 right-2 h-[2px] origin-left scale-x-0 rounded-full bg-[#F4C542]/80 transition-transform duration-300 group-hover:scale-x-100" />
+                )}
               </motion.a>
             );
           })}
@@ -202,9 +214,12 @@ export default function Navbar({
           <motion.a
             href="#home"
             onClick={() => onPlaySound('nav')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex shrink-0 items-center focus:outline-none"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.035, y: -1 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+            className="flex shrink-0 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
             aria-label={brandName}
           >
             <Logo className="h-9 w-auto bg-transparent sm:h-11 lg:h-12" />
@@ -265,6 +280,6 @@ export default function Navbar({
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

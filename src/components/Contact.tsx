@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Phone, Mail } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
@@ -16,6 +16,8 @@ interface ContactProps {
  * Auto-adjusts height tightly to its content with zero empty space.
  */
 export default function Contact({ t, onPlaySound }: ContactProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.section
       id="contact"
@@ -40,9 +42,15 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
             className="font-heading section-heading mt-2.5 text-[#B5123A]"
           />
           <GoldenDivider align="center" className="mt-4" />
-          <p className="mt-4 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
+          <motion.p
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base"
+          >
             {t.subtitle}
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Centered Compact Direct Contact Card — auto-height, zero extra space */}
@@ -74,7 +82,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                 transition={{ duration: 0.42, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group -mx-2 flex items-start gap-3.5 rounded-xl p-2 transition-colors duration-300 hover:bg-[#FFF9ED]/70"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542] bg-[#FFF9ED] text-[#B5123A] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542] bg-[#FFF9ED] text-[#B5123A] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -99,7 +107,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                 transition={{ duration: 0.42, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 className="group -mx-2 flex items-start gap-3.5 rounded-xl p-2 transition-colors duration-300 hover:bg-[#FFF9ED]/70"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-all duration-300 group-hover:scale-105 group-hover:border-[#F4C542] group-hover:text-[#B5123A] group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:border-[#F4C542] group-hover:text-[#B5123A] group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
                   <Phone className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
@@ -129,7 +137,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                 transition={{ duration: 0.42, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="group -mx-2 flex items-start gap-3.5 rounded-xl p-2 transition-colors duration-300 hover:bg-[#FFF9ED]/70"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-all duration-300 group-hover:scale-105 group-hover:border-[#F4C542] group-hover:text-[#B5123A] group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542]/70 bg-[#FFF9ED] text-[#790D26] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:border-[#F4C542] group-hover:text-[#B5123A] group-hover:shadow-[0_0_16px_rgba(244,197,66,0.5)]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">

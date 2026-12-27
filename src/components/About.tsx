@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, CheckCircle2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
@@ -17,6 +17,8 @@ interface AboutProps {
  * Does NOT duplicate Prof. C. Kalpana's portrait, qualifications, or logo.
  */
 export default function About({ t, onPlaySound }: AboutProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.section
       id="about"
@@ -60,15 +62,19 @@ export default function About({ t, onPlaySound }: AboutProps) {
               ))}
             </div>
 
-            <div className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#F4C542]/80 bg-[#FFFFFF] px-5 py-2.5 shadow-sm">
-              <Calendar className="icon-float h-4 w-4 shrink-0 text-[#B5123A]" />
+            <motion.div
+              whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.02 }}
+              transition={{ duration: 0.22 }}
+              className="group mt-7 inline-flex items-center gap-2.5 rounded-full border border-[#F4C542]/80 bg-[#FFFFFF] px-5 py-2.5 shadow-sm transition-shadow duration-300 hover:border-[#F4C542] hover:shadow-[0_6px_18px_rgba(244,197,66,0.28)]"
+            >
+              <Calendar className="icon-float h-4 w-4 shrink-0 text-[#B5123A] transition-transform duration-200 group-hover:scale-110" />
               <span className="font-ui text-xs font-semibold uppercase tracking-wider text-[#790D26]">
                 {t.establishedLabel}:
               </span>
               <span className="font-ui text-sm font-bold text-[#B5123A]">
                 {t.establishedValue}
               </span>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right Column: Official Designations Panel (clean, no duplicate photo/qualifications/logo) */}
@@ -95,9 +101,9 @@ export default function About({ t, onPlaySound }: AboutProps) {
                     transition={{ duration: 0.35, delay: 0.14 + idx * 0.06 }}
                     onMouseEnter={() => onPlaySound?.('hover')}
                     onClick={() => onPlaySound?.('click')}
-                    className="flex cursor-default items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-2.5 text-sm font-semibold text-[#282323] transition-colors hover:border-[#F4C542] hover:bg-[#FFF9ED]"
+                    className="group flex cursor-default items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-2.5 text-sm font-semibold text-[#282323] transition-all duration-200 hover:translate-x-1 hover:border-[#F4C542] hover:bg-[#FFF9ED]"
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5123A]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5123A] transition-transform duration-200 group-hover:scale-110" />
                     <span>{role}</span>
                   </motion.div>
                 ))}

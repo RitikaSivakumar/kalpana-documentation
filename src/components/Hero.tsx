@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
+import AmbientGlow from './AmbientGlow';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
 import type { SoundEffect } from '../hooks/useSound';
 
@@ -27,7 +28,7 @@ interface HeroProps {
 
 function AnimatedCount({ target }: { target: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
   const [count, setCount] = useState(prefersReducedMotion ? target : 0);
 
@@ -99,6 +100,9 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
           'radial-gradient(ellipse 62% 85% at 78% 42%, #FFF9ED 0%, #FFFBF4 48%, #FFFFFF 100%)',
       }}
     >
+      {/* Subtle floating ambient glow strictly on the left editorial side (never behind the portrait) */}
+      <AmbientGlow position="top-left" slow />
+
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8 lg:pb-14 lg:pt-12">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column — Service Coverage Badge, Letter-by-letter Heading & CTAs */}
@@ -113,45 +117,46 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
               <span>{t.eyebrow}</span>
             </motion.div>
 
-            {/* Bold, high-contrast stationary burgundy & antique gold Hero headline (no glitter/shimmer) */}
+            {/* Bold, high-contrast stationary burgundy & antique gold Hero headline — staggered word reveal (no glitter/shimmer) */}
             <div ref={headingContainerRef} className="mt-6">
-              <motion.h1
-                key={t.heading}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1, y: 0, scale: 1 }
-                    : { opacity: 0, y: 20, scale: 0.97 }
-                }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="font-heading hero-heading py-[0.06em]"
-              >
+              <h1 key={t.heading} className="font-heading hero-heading py-[0.06em]">
                 {t.heading.split(' ').map((word, idx, arr) => {
                   const isTamil = /[\u0B80-\u0BFF]/.test(t.heading);
                   const isGold = isTamil
                     ? idx === 1 || idx === 2 || idx >= arr.length - 2
                     : /^(Real|Estate,?|Legal|Works)$/i.test(word);
                   return (
-                    <span
+                    <motion.span
                       key={`${word}-${idx}`}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1, y: 0 }
+                          : { opacity: 0, y: 22 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.52,
+                        delay: 0.1 + idx * 0.065,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className={`mr-[0.26em] inline-block last:mr-0 ${
                         isGold ? 'hero-tone-gold' : 'hero-tone-burgundy'
                       }`}
                     >
                       {word}
-                    </span>
+                    </motion.span>
                   );
                 })}
-              </motion.h1>
+              </h1>
             </div>
 
-            <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
+            <GoldenDivider align="left" immediate delay={0.44} className="mt-6" />
 
             <motion.p
               key={`desc-${t.description}`}
               initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.58, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 max-w-xl text-base leading-[1.75] text-[#282323]/85 sm:text-[17px]"
             >
               {t.description}
@@ -243,26 +248,41 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                 )}
               </motion.div>
 
-              {/* Founder Name, Qualifications & Designation neatly directly below the photo */}
+              {/* Founder Name, Qualifications & Designation neatly directly below the photo with staggered reveal */}
               <div className="mt-5 text-center">
-                <p className="font-heading text-2xl font-bold text-[#B5123A] sm:text-[1.75rem]">
+                <motion.p
+                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-heading text-2xl font-bold text-[#B5123A] sm:text-[1.75rem]"
+                >
                   {t.founderName}
-                </p>
+                </motion.p>
 
-                <p className="font-ui mt-1.5 text-sm font-bold tracking-[0.06em] text-[#790D26] sm:text-[15px]">
+                <motion.p
+                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-ui mt-1.5 text-sm font-bold tracking-[0.06em] text-[#790D26] sm:text-[15px]"
+                >
                   {BUSINESS_CONTACT.qualifications}
-                </p>
+                </motion.p>
 
-                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+                <motion.div
+                  initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.48, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
+                  className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+                >
                   <span className="font-ui text-xs font-semibold uppercase tracking-[0.12em] text-[#282323]/80">
                     {t.roleBadge}
                   </span>
                   <span className="h-1 w-1 rounded-full bg-[#F4C542]" aria-hidden="true" />
-                  <span className="font-ui inline-flex items-center gap-1.5 rounded-full border border-[#F4C542] bg-[#B5123A] px-3 py-0.5 text-[11px] font-semibold tracking-wide text-[#FFFFFF]">
-                    <Award className="icon-float h-3 w-3 text-[#F4C542]" />
+                  <span className="font-ui group inline-flex items-center gap-1.5 rounded-full border border-[#F4C542] bg-[#B5123A] px-3 py-0.5 text-[11px] font-semibold tracking-wide text-[#FFFFFF] transition-transform duration-200 hover:scale-[1.03]">
+                    <Award className="icon-float h-3 w-3 text-[#F4C542] transition-transform duration-200 group-hover:rotate-6" />
                     {t.servingBadge}
                   </span>
-                </div>
+                </motion.div>
               </div>
             </div>
           </motion.div>
@@ -300,7 +320,7 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                 }`}
               >
                 <div
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 ${
                     isCenter
                       ? 'border-[#F4C542] bg-[#FFFFFF]/12 text-[#F4C542]'
                       : 'border-[#F4C542] bg-[#FFFFFF] text-[#B5123A]'
@@ -321,13 +341,17 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                   >
                     {item.numeric ? <AnimatedCount target={item.numeric} /> : item.title}
                   </p>
-                  <p
+                  <motion.p
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.42, delay: 0.14 + idx * 0.1 }}
                     className={`font-ui mt-0.5 text-xs font-semibold uppercase tracking-[0.08em] sm:text-[12.5px] ${
                       isCenter ? 'text-[#FFF9ED]' : 'text-[#790D26]'
                     }`}
                   >
                     {item.subtitle}
-                  </p>
+                  </motion.p>
                 </div>
               </motion.div>
             );

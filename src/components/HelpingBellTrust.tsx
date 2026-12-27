@@ -248,7 +248,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 className="group relative grid grid-cols-1 items-start gap-3 py-5 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-6"
               >
                 <div className="flex items-start gap-4 md:col-span-5">
-                  <div className="mt-0.5 shrink-0 text-[#B5123A] transition-transform duration-300 group-hover:scale-110">
+                  <div className="mt-0.5 shrink-0 text-[#B5123A] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
                     <Icon className={`${iconMotion} h-7 w-7 stroke-[1.6]`} />
                   </div>
                   <h3 className="font-heading text-xl font-bold leading-snug text-[#790D26] transition-colors duration-300 group-hover:text-[#B5123A] sm:text-[1.45rem]">
@@ -313,7 +313,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               aria-label={`Open photograph: ${featurePhoto.alt}`}
-              className="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_8px_28px_rgba(40,35,35,0.09)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] lg:aspect-auto lg:h-full"
+              className="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_8px_28px_rgba(40,35,35,0.09)] transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(121,13,38,0.14),0_0_0_1px_rgba(244,197,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] lg:aspect-auto lg:h-full"
             >
               <img
                 src={featurePhoto.src}
@@ -349,7 +349,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     aria-label={`Open photograph: ${photo.alt}`}
-                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_6px_22px_rgba(40,35,35,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
+                    className="group relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_6px_22px_rgba(40,35,35,0.08)] transition-shadow duration-300 hover:shadow-[0_14px_32px_rgba(121,13,38,0.14),0_0_0_1px_rgba(244,197,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
                   >
                     <img
                       src={photo.src}
@@ -390,7 +390,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   aria-label={`Open photograph: ${photo.alt}`}
-                  className={`group relative block w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_6px_24px_rgba(40,35,35,0.08)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] ${
+                  className={`group relative block w-full overflow-hidden rounded-xl bg-[#FFF9ED] shadow-[0_6px_24px_rgba(40,35,35,0.08)] transition-shadow duration-300 hover:shadow-[0_14px_32px_rgba(121,13,38,0.14),0_0_0_1px_rgba(244,197,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] ${
                     isClosingFeature ? 'col-span-2 aspect-[3/4] lg:col-span-1' : 'aspect-[9/16]'
                   }`}
                 >
@@ -451,26 +451,30 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             aria-modal="true"
             aria-label="Helping Bell Trust photograph"
           >
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               onClick={closePhoto}
               aria-label="Close photograph"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/10 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
             >
               <X className="h-5 w-5" />
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08, x: -2 }}
+              whileTap={{ scale: 0.92 }}
               onClick={(e) => {
                 e.stopPropagation();
                 showPrev();
               }}
               aria-label="Previous photograph"
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/10 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:left-6 sm:h-11 sm:w-11"
+              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:left-6 sm:h-11 sm:w-11"
             >
               <ChevronLeft className="h-5 w-5" />
-            </button>
+            </motion.button>
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.img
@@ -487,17 +491,19 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               />
             </AnimatePresence>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08, x: 2 }}
+              whileTap={{ scale: 0.92 }}
               onClick={(e) => {
                 e.stopPropagation();
                 showNext();
               }}
               aria-label="Next photograph"
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/10 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:right-6 sm:h-11 sm:w-11"
+              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:right-6 sm:h-11 sm:w-11"
             >
               <ChevronRight className="h-5 w-5" />
-            </button>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>

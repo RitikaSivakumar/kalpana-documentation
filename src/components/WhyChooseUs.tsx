@@ -66,9 +66,15 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
             className="font-heading section-heading mt-2.5 text-[#B5123A]"
           />
           <GoldenDivider align="center" className="mt-5" />
-          <p className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base">
+          <motion.p
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-5 text-[15px] leading-relaxed text-[#282323]/80 sm:text-base"
+          >
             {t.subtitle}
-          </p>
+          </motion.p>
         </motion.div>
 
         <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,7 +89,8 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.52, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => onPlaySound?.('hover')}
-                className="glass-sheen group flex flex-col rounded-2xl border border-[#F4C542]/65 bg-[#FFFFFF] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-goldGlow"
+                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+                className="glass-sheen group flex flex-col rounded-2xl border border-[#F4C542]/65 bg-[#FFFFFF] p-6 transition-[box-shadow,border-color] duration-300 hover:border-[#F4C542] hover:shadow-goldGlow"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#F4C542] bg-[#FFF9ED] text-[#B5123A] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-6">
                   <Icon

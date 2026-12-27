@@ -39,7 +39,7 @@ const ICON_MAP = {
 
 function AnimatedLegalCounter({ target }: { target: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
   const [count, setCount] = useState(prefersReducedMotion ? target : 0);
 
@@ -163,12 +163,13 @@ export default function ServiceCard({
                 transformStyle: 'preserve-3d',
               }
         }
-        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 transition-shadow duration-300 sm:p-7 ${
+        whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 transition-[box-shadow,border-color] duration-300 sm:p-7 ${
           isHighlighted
-            ? 'border-travel-gold border-[#F4C542] bg-gradient-to-br from-[#790D26] via-[#6B0A21] to-[#4F0618] text-[#FFFFFF] shadow-elevated hover:shadow-[0_22px_50px_rgba(121,13,38,0.3),0_0_0_1px_rgba(244,197,66,0.85)]'
+            ? 'border-travel-gold border-[#F4C542] bg-gradient-to-br from-[#790D26] via-[#6B0A21] to-[#4F0618] text-[#FFFFFF] shadow-elevated hover:shadow-[0_22px_50px_rgba(121,13,38,0.3),0_0_0_1px_rgba(244,197,66,0.9)]'
             : isCream
-              ? 'border-[#F4C542] bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'
-              : 'border-[#F4C542]/80 bg-[#FFFFFF] text-[#282323] shadow-soft hover:border-[#F4C542] hover:shadow-goldGlow'
+              ? 'border-[#F4C542]/85 bg-[#FFF9ED] text-[#282323] shadow-soft hover:border-[#F4C542] hover:shadow-[0_18px_36px_rgba(181,18,58,0.10),0_0_0_1px_rgba(244,197,66,0.65)]'
+              : 'border-[#F4C542]/80 bg-[#FFFFFF] text-[#282323] shadow-soft hover:border-[#F4C542] hover:shadow-[0_18px_36px_rgba(181,18,58,0.10),0_0_0_1px_rgba(244,197,66,0.65)]'
         }`}
       >
         {/* Interactive glass-like golden spotlight following cursor */}
@@ -207,7 +208,7 @@ export default function ServiceCard({
           {/* Card Header: Animated Icon Emblem + Editorial Index */}
           <div className="flex items-start justify-between gap-4">
             <div
-              className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-transform duration-300 group-hover:-translate-y-0.5 ${
+              className={`flex h-14 w-14 items-center justify-center rounded-2xl border-2 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-3 ${
                 isHighlighted
                   ? 'border-[#F4C542] bg-[#B5123A]/80 text-[#F4C542] shadow-[0_0_24px_rgba(244,197,66,0.28)]'
                   : 'border-[#F4C542] bg-[#FFFFFF] text-[#B5123A] shadow-sm'
@@ -278,9 +279,15 @@ export default function ServiceCard({
                 </span>
               </div>
 
-              <p className="mt-6 text-base font-medium leading-[1.8] text-[#FFF9ED]/95 sm:text-[17px]">
+              <motion.p
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-6 text-base font-medium leading-[1.8] text-[#FFF9ED]/95 sm:text-[17px]"
+              >
                 {category.description[language]}
-              </p>
+              </motion.p>
             </div>
           )}
         </div>

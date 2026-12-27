@@ -92,7 +92,7 @@ export default function MagneticButton(props: MagneticProps) {
     />
   ) : null;
 
-  const baseClass = `btn-shimmer relative overflow-hidden transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(244,197,66,0.34)] ${className}`;
+  const baseClass = `btn-shimmer relative overflow-hidden transition-[background-color,color,border-color,box-shadow] duration-300 hover:shadow-[0_12px_28px_rgba(244,197,66,0.34)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2 ${className}`;
 
   if (props.as === 'button') {
     return (
@@ -106,8 +106,9 @@ export default function MagneticButton(props: MagneticProps) {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={motionStyle}
-        whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+        whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -2 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.96, y: 0 }}
+        transition={{ type: 'spring', stiffness: 380, damping: 24 }}
         aria-label={ariaLabel}
         title={title}
         className={baseClass}
@@ -131,8 +132,9 @@ export default function MagneticButton(props: MagneticProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={motionStyle}
-      whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
-      whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+      whileHover={prefersReducedMotion ? undefined : { scale: 1.03, y: -2 }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.96, y: 0 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 24 }}
       aria-label={ariaLabel}
       title={title}
       className={baseClass}

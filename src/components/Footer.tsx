@@ -171,26 +171,26 @@ export default function Footer({
               {t.contactTitle}
             </h3>
             <div className="font-ui mt-4 space-y-3 text-xs leading-relaxed text-[#FFF9ED]/90">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F4C542]" />
+              <div className="group flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F4C542] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" />
                 <span>{t.officeSummary}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#F4C542]" />
+              <div className="group flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#F4C542] transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
                 <a
                   href={`tel:${BUSINESS_CONTACT.primaryMobileE164}`}
                   onClick={() => onPlaySound?.('click')}
-                  className="hover:text-[#F4C542]"
+                  className="transition-all duration-200 hover:translate-x-0.5 hover:text-[#F4C542]"
                 >
                   +91 {BUSINESS_CONTACT.primaryMobileDisplay}
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#F4C542]" />
+              <div className="group flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-[#F4C542] transition-transform duration-200 group-hover:scale-110" />
                 <a
                   href={`mailto:${BUSINESS_CONTACT.email}`}
                   onClick={() => onPlaySound?.('click')}
-                  className="break-all hover:text-[#F4C542]"
+                  className="break-all transition-all duration-200 hover:translate-x-0.5 hover:text-[#F4C542]"
                 >
                   {BUSINESS_CONTACT.email}
                 </a>
@@ -228,11 +228,11 @@ export default function Footer({
             <motion.button
               type="button"
               onClick={scrollToTop}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.05, y: -1 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/60 px-3.5 py-1.5 font-semibold text-[#F4C542] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/60 px-3.5 py-1.5 font-semibold text-[#F4C542] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
             >
-              <ArrowUp className="icon-float h-3.5 w-3.5" />
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
               <span>{t.backToTop}</span>
             </motion.button>
           </div>

@@ -89,7 +89,13 @@
 
   :focus-visible {
     outline: 2px solid var(--brand-gold);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -232,14 +238,14 @@ body.lang-ta .section-heading {
 @keyframes whatsappPulse {
   0% {
     transform: scale(1);
-    opacity: 0.55;
+    opacity: 0.42;
   }
-  70% {
-    transform: scale(1.26);
+  75% {
+    transform: scale(1.22);
     opacity: 0;
   }
   100% {
-    transform: scale(1.26);
+    transform: scale(1.22);
     opacity: 0;
   }
 }
@@ -293,8 +299,8 @@ body.lang-ta .section-heading {
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  border: 2px solid #f4c542;
-  animation: whatsappPulse 2.4s ease-out infinite;
+  border: 2px solid rgba(244, 197, 66, 0.85);
+  animation: whatsappPulse 3.2s ease-out infinite;
   pointer-events: none;
 }
 
@@ -522,9 +528,9 @@ body.lang-ta .section-heading {
 }
 
 .golden-bar-shimmer {
-  background: linear-gradient(90deg, #b5123a 0%, #f4c542 28%, #fff1b8 50%, #f4c542 72%, #b5123a 100%);
+  background: linear-gradient(90deg, #b5123a 0%, #f4c542 30%, #f9df8b 50%, #f4c542 70%, #b5123a 100%);
   background-size: 200% 100%;
-  animation: barShimmer 7s linear infinite;
+  animation: barShimmer 14s ease-in-out infinite;
 }
 
 /* Glass sheen sweep on cards & portraits */
@@ -624,31 +630,17 @@ body.lang-ta .section-heading {
   z-index: 1;
 }
 
-/* Subtle maroon-to-gold shimmer highlight on key headline words */
-@keyframes textGoldShimmer {
-  0% {
-    background-position: -180% 0;
-  }
-  100% {
-    background-position: 180% 0;
-  }
-}
-
+/* Refined stationary rich burgundy-to-gold highlight (no distracting flashing/glitter) */
 .text-gold-shimmer {
   background: linear-gradient(
-    110deg,
-    #b5123a 0%,
-    #b5123a 38%,
-    #d89a16 48%,
-    #f4c542 52%,
-    #b5123a 64%,
-    #b5123a 100%
+    180deg,
+    #790d26 0%,
+    #9e1435 52%,
+    #b67b08 100%
   );
-  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: textGoldShimmer 6.5s ease-in-out infinite;
 }
 
 /* Soft periodic golden light sweep across the founder portrait */
@@ -697,21 +689,6 @@ body.lang-ta .section-heading {
 .ambient-orb-slow {
   animation: ambientOrbDrift 19s ease-in-out 2s infinite reverse;
   will-change: transform, opacity;
-}
-
-/* Soft golden shimmer border pulse strictly for the active album thumbnail */
-@keyframes thumbGoldShimmer {
-  0%,
-  100% {
-    box-shadow: 0 0 0 2px #f4c542, 0 0 10px rgba(244, 197, 66, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 2px #ffe07d, 0 0 18px rgba(244, 197, 66, 0.68);
-  }
-}
-
-.thumb-gold-shimmer {
-  animation: thumbGoldShimmer 2.8s ease-in-out infinite;
 }
 
 /* Bold, high-contrast stationary burgundy & antique gold typography (zero glitter/shimmer) */
@@ -769,7 +746,6 @@ body.lang-ta .section-heading {
   .portrait-light-sweep,
   .ambient-orb,
   .ambient-orb-slow,
-  .thumb-gold-shimmer,
   .border-travel-gold::after {
     animation: none !important;
   }
