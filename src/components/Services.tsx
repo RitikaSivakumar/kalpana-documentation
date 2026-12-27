@@ -17,13 +17,11 @@ import {
   Factory,
   FileCheck2,
   FileSignature,
-  HeartHandshake,
   Home,
   Landmark,
   MessageCircle,
   Scale,
   ScrollText,
-  Sparkles,
   Stamp,
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
@@ -31,7 +29,6 @@ import AnimatedHeading from './AnimatedHeading';
 import AmbientGlow from './AmbientGlow';
 import MagneticButton from './MagneticButton';
 import {
-  ADDITIONAL_TAMIL_SERVICES,
   BANK_LOAN_STATEMENT,
   DOCUMENTATION_SUBCATEGORIES,
   REAL_ESTATE_DIVISIONS,
@@ -402,50 +399,6 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
                   );
                 })}
               </div>
-
-              {/* Additional Services — exact approved bilingual names (separate entries under Documentation Works) */}
-              <motion.div
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: 0.08 }}
-                className="mt-5 rounded-2xl border border-[#F4C542]/65 bg-[#FFF9ED]/85 p-5 sm:p-6"
-              >
-                <p className="font-ui text-[11px] font-bold uppercase tracking-[0.16em] text-[#790D26]">
-                  {t.additionalServicesLabel}
-                </p>
-                <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  {ADDITIONAL_TAMIL_SERVICES.map((service, idx) => {
-                    const ServiceIcon = idx === 0 ? Sparkles : HeartHandshake;
-                    return (
-                      <a
-                        key={service.id}
-                        href={buildWhatsappUrl(service.whatsappPrompt[language])}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => onPlaySound?.('whatsapp')}
-                        onMouseEnter={() => onPlaySound?.('hover')}
-                        className="group flex items-center justify-between gap-3 rounded-xl border border-[#F4C542]/70 bg-[#FFFFFF] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B5123A]/55 hover:shadow-[0_8px_20px_rgba(121,13,38,0.08)]"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF9ED] text-[#B5123A] ring-1 ring-[#F4C542]/70 transition-transform duration-200 group-hover:scale-105">
-                            <ServiceIcon className="h-5 w-5 stroke-[1.8]" />
-                          </span>
-                          <span
-                            lang={language}
-                            className={`text-[15.5px] font-bold leading-snug text-[#790D26] transition-colors group-hover:text-[#B5123A] sm:text-[16.5px] ${
-                              language === 'ta' ? 'font-ta' : 'font-ui'
-                            }`}
-                          >
-                            {service.label[language]}
-                          </span>
-                        </div>
-                        <MessageCircle className="h-4 w-4 shrink-0 text-[#B5123A]/75 transition-transform duration-200 group-hover:scale-110 group-hover:text-[#B5123A]" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </motion.div>
 
               {/* Prominent Visiting-Card Bank Loan Facilities Banner */}
               <motion.div

@@ -12,6 +12,7 @@ import {
   GraduationCap,
   HandHeart,
   HeartHandshake,
+  Sparkles,
   Stethoscope,
   X,
 } from 'lucide-react';
@@ -291,6 +292,46 @@ export default function HelpingBellTrust({
             );
           })}
         </div>
+
+        {/* Additional Services — name-only entries with icons, no links or buttons */}
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10"
+        >
+          <div className="flex flex-col items-center text-center">
+            <h3 className="font-heading text-xl font-bold text-[#790D26] sm:text-[1.4rem]">
+              {t.additionalServicesHeading}
+            </h3>
+            <div className="mt-2 h-[2px] w-12 rounded-full bg-[#F4C542]" aria-hidden="true" />
+          </div>
+
+          <div className="mx-auto mt-5 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {t.additionalServices.map((service) => {
+              const ServiceIcon =
+                service.id === 'seer-sevaigal' ? Sparkles : HeartHandshake;
+              return (
+                <div
+                  key={service.id}
+                  className="flex items-center gap-3.5 rounded-xl border border-[#F4C542]/65 bg-[#FFF9ED]/85 px-5 py-4 shadow-[0_4px_16px_rgba(121,13,38,0.05)]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFFFFF] text-[#B5123A] ring-1 ring-[#F4C542]/70">
+                    <ServiceIcon className="h-5 w-5 stroke-[1.75]" />
+                  </div>
+                  <p
+                    className={`text-[15.5px] font-semibold leading-snug text-[#790D26] sm:text-base ${
+                      isTa ? 'font-ta' : 'font-ui'
+                    }`}
+                  >
+                    {service.name}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
 
         {/* Pure Editorial Asymmetric Photography Gallery — ZERO widgets, thumbnails, counters or page controls */}
         <div id="helping-bell-gallery" className="mt-12">

@@ -231,38 +231,6 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
   },
 ];
 
-/**
- * Additional services displayed as separate entries with exact approved bilingual names.
- */
-export const ADDITIONAL_TAMIL_SERVICES: {
-  id: string;
-  label: BilingualText;
-  whatsappPrompt: BilingualText;
-}[] = [
-  {
-    id: 'seer-sevaigal',
-    label: {
-      en: 'Wedding Seer (Seer Varisai) Services',
-      ta: 'சீர் சேவைகள்',
-    },
-    whatsappPrompt: {
-      en: 'Hello Kalpana Documentation, I would like to enquire about Wedding Seer (Seer Varisai) Services.',
-      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், சீர் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
-    },
-  },
-  {
-    id: 'eema-sadangu',
-    label: {
-      en: 'Funeral Rites Services',
-      ta: 'ஈம சடங்கு',
-    },
-    whatsappPrompt: {
-      en: 'Hello Kalpana Documentation, I would like to enquire about Funeral Rites Services.',
-      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ஈம சடங்கு குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
-    },
-  },
-];
-
 export const BANK_LOAN_STATEMENT = {
   title: {
     en: 'All Types of Bank Loan Facilities Arranged',
