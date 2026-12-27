@@ -3,11 +3,13 @@ export type ServiceCategoryId = 'documentation' | 'real-estate' | 'legal-works';
 export interface BilingualText {
   en: string;
   ta: string;
+  preserveTamil?: boolean;
 }
 
 export interface DocumentationSubcategory {
   id: string;
   icon: 'ScrollText' | 'FileCheck2' | 'Briefcase' | 'Stamp';
+  featured?: boolean;
   title: BilingualText;
   items: BilingualText[];
 }
@@ -35,7 +37,7 @@ export interface ServiceCategory {
 
 /**
  * Approved service order across the entire Kalpana Documentation website:
- * 01. Documentation Works (First & most prominent — all 16 visiting-card services + bank loan statement + existing valid items)
+ * 01. Documentation Works (First & most prominent — Registration Services FIRST, then remaining services + additional Tamil services + bank loan statement)
  * 02. Real Estate Services (Second — divided into A. Domestic Real Estate & B. Commercial Real Estate)
  * 03. 100+ Legal Works (Preserved existing highlighted category)
  */
@@ -53,8 +55,8 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       ta: 'ஆவணப் பணிகள்',
     },
     description: {
-      en: 'Comprehensive documentation, stamp paper, registration, land record, certificate, and statutory filing services handled with accuracy.',
-      ta: 'முத்திரைத்தாள், பத்திரப்பதிவு, நில ஆவணங்கள், சான்றிதழ்கள் மற்றும் நிறுவனப் பதிவு உள்ளிட்ட அனைத்து ஆவணப் பணிகளும் துல்லியமாக மேற்கொள்ளப்படுகின்றன.',
+      en: 'Led by comprehensive Registration Services, alongside stamp paper, land records, certificates, statutory filings, notary support, and specialized assistance.',
+      ta: 'விரிவான பதிவுச் சேவைகளை முதன்மையாகக் கொண்டு, முத்திரைத்தாள், நில ஆவணங்கள், சான்றிதழ்கள், வரிப் பதிவுகள், நோட்டரி மற்றும் சிறப்புச் சேவைகள்.',
     },
     whatsappPrompt: {
       en: 'Hello Kalpana Documentation, I would like to enquire about Documentation Works.',
@@ -107,37 +109,52 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
 ];
 
 /**
- * All 16 Documentation Works services from the visiting card organized into
- * 4 meaningful expandable subcategories, preserving existing valid items as well.
+ * Documentation Works subcategories:
+ * 1. REGISTRATION SERVICES (FIRST & MOST PROMINENT — all 8 registration services together)
+ * 2. Stamp Paper, Land Records & Certificates
+ * 3. Tax, Approvals & Notary Support
  */
 export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
   {
-    id: 'deeds-registration',
+    id: 'registration-services',
     icon: 'ScrollText',
+    featured: true,
     title: {
-      en: 'Stamp Paper & Registration Services',
-      ta: 'முத்திரைத்தாள் மற்றும் பதிவுச் சேவைகள்',
+      en: 'REGISTRATION SERVICES',
+      ta: 'பதிவுச் சேவைகள்',
     },
     items: [
-      {
-        en: 'Stamp Paper',
-        ta: 'முத்திரைத்தாள்',
-      },
       {
         en: 'Document Registration',
         ta: 'பத்திரப்பதிவு',
       },
       {
-        en: 'MOD Registration',
-        ta: 'MOD பதிவு (அடமான ஒப்பந்தப் பதிவு)',
+        en: 'Partnership Registration',
+        ta: 'கூட்டாண்மை நிறுவனப் பதிவு',
+      },
+      {
+        en: 'Company Registration',
+        ta: 'நிறுவனப் பதிவு',
+      },
+      {
+        en: 'Trademark Registration',
+        ta: 'வணிகக் குறியீடு (Trademark) பதிவு',
       },
       {
         en: 'Marriage Registration',
         ta: 'திருமணப் பதிவு',
       },
       {
-        en: 'DTCP and TNRERA',
-        ta: 'DTCP மற்றும் TNRERA',
+        en: 'Birth and Death Registration',
+        ta: 'பிறப்பு மற்றும் இறப்புப் பதிவு',
+      },
+      {
+        en: 'Trust Registration',
+        ta: 'அறக்கட்டளை (Trust) பதிவு',
+      },
+      {
+        en: 'MOD Registration',
+        ta: 'MOD பதிவு (அடமான ஒப்பந்தப் பதிவு)',
       },
     ],
   },
@@ -145,10 +162,14 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
     id: 'records-certificates',
     icon: 'FileCheck2',
     title: {
-      en: 'Land Records & Official Certificates',
-      ta: 'நில ஆவணங்கள் மற்றும் சான்றிதழ்கள்',
+      en: 'Stamp Paper, Land Records & Certificates',
+      ta: 'முத்திரைத்தாள், நில ஆவணங்கள் மற்றும் சான்றிதழ்கள்',
     },
     items: [
+      {
+        en: 'Stamp Paper',
+        ta: 'முத்திரைத்தாள்',
+      },
       {
         en: 'Certified Copies and Encumbrance Certificates',
         ta: 'சான்றளிக்கப்பட்ட நகல்கள் மற்றும் வில்லங்கச் சான்றிதழ்கள்',
@@ -172,11 +193,11 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
     ],
   },
   {
-    id: 'business-registrations',
-    icon: 'Briefcase',
+    id: 'tax-approvals-notary',
+    icon: 'Stamp',
     title: {
-      en: 'Business, Company & Trust Registrations',
-      ta: 'வணிகம், நிறுவனம் மற்றும் அறக்கட்டளைப் பதிவுகள்',
+      en: 'Tax, Approvals & Notary Support',
+      ta: 'வரி, ஒப்புதல்கள் மற்றும் நோட்டரி சேவைகள்',
     },
     items: [
       {
@@ -184,31 +205,9 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
         ta: 'GST / IT / MSME / UDYAM பதிவு',
       },
       {
-        en: 'New Company Registration',
-        ta: 'புதிய நிறுவனப் பதிவு',
+        en: 'DTCP and TNRERA',
+        ta: 'DTCP மற்றும் TNRERA',
       },
-      {
-        en: 'Partnership Registration',
-        ta: 'கூட்டாண்மை நிறுவனப் பதிவு',
-      },
-      {
-        en: 'Trademark Registration',
-        ta: 'வணிகக் குறியீடு (Trademark) பதிவு',
-      },
-      {
-        en: 'Trust Registration',
-        ta: 'அறக்கட்டளை (Trust) பதிவு',
-      },
-    ],
-  },
-  {
-    id: 'notary-drafting',
-    icon: 'Stamp',
-    title: {
-      en: 'Notary & Drafting Support',
-      ta: 'நோட்டரி மற்றும் ஆவணத் தயாரிப்பு உதவிகள்',
-    },
-    items: [
       {
         en: 'Notary Services',
         ta: 'நோட்டரி சேவைகள்',
@@ -230,6 +229,40 @@ export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
         ta: 'பிற ஆவண உதவிகள்',
       },
     ],
+  },
+];
+
+/**
+ * Additional services displayed as separate entries retaining exact Tamil spellings.
+ */
+export const ADDITIONAL_TAMIL_SERVICES: {
+  id: string;
+  label: BilingualText;
+  whatsappPrompt: BilingualText;
+}[] = [
+  {
+    id: 'seer-sevaigal',
+    label: {
+      en: 'சீர் சேவைகள்',
+      ta: 'சீர் சேவைகள்',
+      preserveTamil: true,
+    },
+    whatsappPrompt: {
+      en: 'Hello Kalpana Documentation, I would like to enquire about சீர் சேவைகள்.',
+      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், சீர் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+    },
+  },
+  {
+    id: 'eema-sadangu',
+    label: {
+      en: 'ஈம சடங்கு',
+      ta: 'ஈம சடங்கு',
+      preserveTamil: true,
+    },
+    whatsappPrompt: {
+      en: 'Hello Kalpana Documentation, I would like to enquire about ஈம சடங்கு.',
+      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ஈம சடங்கு குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+    },
   },
 ];
 

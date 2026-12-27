@@ -13,7 +13,7 @@ interface AboutProps {
 
 /**
  * About Us section — focused on practice story and official designations.
- * Does NOT duplicate Prof. Kalpana C's portrait, qualifications, or logo.
+ * Does NOT duplicate Professor Kalpana C's portrait, qualifications, or logo.
  */
 export default function About({ t, onPlaySound }: AboutProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -46,7 +46,7 @@ export default function About({ t, onPlaySound }: AboutProps) {
             />
             <GoldenDivider align="left" className="mt-4" />
 
-            <div className="mt-6 space-y-5 text-[15px] leading-[1.8] text-[#282323]/90 sm:text-base">
+            <div className="mt-6 space-y-4 text-[15px] leading-[1.8] text-[#282323]/90 sm:text-base">
               {t.paragraphs.map((paragraph, idx) => (
                 <motion.p
                   key={idx}
@@ -54,6 +54,11 @@ export default function About({ t, onPlaySound }: AboutProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.45, delay: 0.1 + idx * 0.08 }}
+                  className={
+                    idx === 0
+                      ? 'font-heading text-lg font-bold leading-snug text-[#790D26] sm:text-xl'
+                      : undefined
+                  }
                 >
                   {paragraph}
                 </motion.p>

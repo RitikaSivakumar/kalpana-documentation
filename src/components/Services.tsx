@@ -17,11 +17,13 @@ import {
   Factory,
   FileCheck2,
   FileSignature,
+  HeartHandshake,
   Home,
   Landmark,
   MessageCircle,
   Scale,
   ScrollText,
+  Sparkles,
   Stamp,
 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
@@ -29,6 +31,7 @@ import AnimatedHeading from './AnimatedHeading';
 import AmbientGlow from './AmbientGlow';
 import MagneticButton from './MagneticButton';
 import {
+  ADDITIONAL_TAMIL_SERVICES,
   BANK_LOAN_STATEMENT,
   DOCUMENTATION_SUBCATEGORIES,
   REAL_ESTATE_DIVISIONS,
@@ -260,56 +263,83 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
               </div>
             </div>
 
-            {/* 4 Clean Expandable Subcategories (all expanded by default for full readability) */}
+            {/* Expandable Documentation Subcategories: REGISTRATION SERVICES FIRST (full-width featured), then remaining 2 side-by-side */}
             <div className="p-5 sm:p-8">
               <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-5">
                 {DOCUMENTATION_SUBCATEGORIES.map((sub, subIdx) => {
                   const SubIcon = DOC_ICON_MAP[sub.icon];
                   const isOpen = expandedIds.includes(sub.id);
+                  const isFeatured = Boolean(sub.featured);
                   const panelId = `doc-sub-panel-${sub.id}`;
 
                   return (
                     <motion.div
                       key={sub.id}
+                      id={sub.id}
                       initial={
                         prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }
                       }
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
+                      viewport={{ once: true, amount: 0.12 }}
                       transition={{
                         duration: 0.45,
                         delay: subIdx * 0.06,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                        isOpen
-                          ? 'border-[#F4C542]/80 bg-[#FFFFFF] shadow-[0_8px_24px_rgba(121,13,38,0.06)]'
-                          : 'border-[#F4C542]/45 bg-[#FFF9ED]/65 hover:border-[#F4C542]'
+                        isFeatured
+                          ? 'border-[#C99214] bg-[#FFFFFF] shadow-[0_12px_32px_rgba(121,13,38,0.1)] md:col-span-2'
+                          : isOpen
+                            ? 'border-[#F4C542]/80 bg-[#FFFFFF] shadow-[0_8px_24px_rgba(121,13,38,0.06)]'
+                            : 'border-[#F4C542]/45 bg-[#FFF9ED]/65 hover:border-[#F4C542]'
                       }`}
                     >
+                      {isFeatured && (
+                        <div
+                          className="h-1 w-full bg-gradient-to-r from-[#790D26] via-[#C99214] to-[#790D26]"
+                          aria-hidden="true"
+                        />
+                      )}
+
                       <button
                         type="button"
                         onClick={() => toggleSubcategory(sub.id)}
                         aria-expanded={isOpen}
                         aria-controls={panelId}
-                        className="group flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[#FFF9ED]/70"
+                        className={`group flex w-full items-center justify-between gap-3 px-5 py-4 text-left transition-colors ${
+                          isFeatured
+                            ? 'bg-gradient-to-r from-[#FFF8E6] via-[#FFFDF8] to-[#FFF8E6] hover:from-[#FFF3D1] hover:to-[#FFF3D1] sm:px-6 sm:py-5'
+                            : 'hover:bg-[#FFF9ED]/70'
+                        }`}
                       >
                         <div className="flex min-w-0 items-center gap-3.5">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF9ED] text-[#B5123A] ring-1 ring-[#F4C542]/70 transition-transform duration-200 group-hover:scale-105">
-                            <SubIcon className="h-5 w-5 stroke-[1.8]" />
+                          <div
+                            className={`flex shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${
+                              isFeatured
+                                ? 'h-12 w-12 bg-[#790D26] text-[#F4C542] shadow-sm'
+                                : 'h-10 w-10 bg-[#FFF9ED] text-[#B5123A] ring-1 ring-[#F4C542]/70'
+                            }`}
+                          >
+                            <SubIcon className={isFeatured ? 'h-6 w-6 stroke-[1.8]' : 'h-5 w-5 stroke-[1.8]'} />
                           </div>
                           <div className="min-w-0">
-                            <h4 className="font-heading text-[17px] font-bold leading-snug text-[#790D26] sm:text-lg">
+                            <h4
+                              className={`font-heading font-bold leading-snug text-[#790D26] ${
+                                isFeatured
+                                  ? 'text-xl tracking-wide sm:text-[1.4rem]'
+                                  : 'text-[17px] sm:text-lg'
+                              }`}
+                            >
                               {sub.title[language]}
                             </h4>
-                            <p className="font-ui mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#790D26]/70">
+                            <p className="font-ui mt-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#790D26]/75">
                               {sub.items.length} {t.servicesCountSuffix}
                             </p>
                           </div>
                         </div>
 
                         <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F4C542]/60 bg-[#FFFDF8] text-[#790D26] transition-transform duration-300 ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F4C542]/70 bg-[#FFFDF8] text-[#790D26] transition-transform duration-300 ${
                             isOpen ? 'rotate-180 bg-[#FFF9ED]' : ''
                           }`}
                           aria-hidden="true"
@@ -336,14 +366,32 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
                             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            <ul className="divide-y divide-[#F4C542]/28 border-t border-[#F4C542]/35 px-5 pb-2 pt-1">
-                              {sub.items.map((item) => (
+                            <ul
+                              className={
+                                isFeatured
+                                  ? 'grid grid-cols-1 gap-x-6 border-t border-[#F4C542]/45 px-5 py-3 sm:grid-cols-2 sm:px-6'
+                                  : 'divide-y divide-[#F4C542]/28 border-t border-[#F4C542]/35 px-5 pb-2 pt-1'
+                              }
+                            >
+                              {sub.items.map((item, itemIdx) => (
                                 <li
                                   key={item.en}
-                                  className="flex items-start gap-3 py-2.5 text-[14.5px] leading-relaxed text-[#282323]/92 sm:text-[15px]"
+                                  className={`flex items-start gap-3 py-2.5 text-[14.5px] leading-relaxed text-[#282323]/92 sm:text-[15px] ${
+                                    isFeatured
+                                      ? 'border-b border-[#F4C542]/28 last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0'
+                                      : ''
+                                  }`}
                                 >
-                                  <Check className="mt-1 h-4 w-4 shrink-0 stroke-[2.5] text-[#B5123A]" />
-                                  <span className="font-medium">{item[language]}</span>
+                                  {isFeatured ? (
+                                    <span className="font-ui mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF6DC] text-[11px] font-bold text-[#790D26] ring-1 ring-[#F4C542]/70">
+                                      {itemIdx + 1}
+                                    </span>
+                                  ) : (
+                                    <Check className="mt-1 h-4 w-4 shrink-0 stroke-[2.5] text-[#B5123A]" />
+                                  )}
+                                  <span className={isFeatured ? 'font-semibold text-[#282323]' : 'font-medium'}>
+                                    {item[language]}
+                                  </span>
                                 </li>
                               ))}
                             </ul>
@@ -354,6 +402,48 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
                   );
                 })}
               </div>
+
+              {/* Additional Services — exact Tamil terms preserved separately (சீர் சேவைகள் & ஈம சடங்கு) */}
+              <motion.div
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: 0.08 }}
+                className="mt-5 rounded-2xl border border-[#F4C542]/65 bg-[#FFF9ED]/85 p-5 sm:p-6"
+              >
+                <p className="font-ui text-[11px] font-bold uppercase tracking-[0.16em] text-[#790D26]">
+                  {t.additionalServicesLabel}
+                </p>
+                <div className="mt-3.5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {ADDITIONAL_TAMIL_SERVICES.map((service, idx) => {
+                    const ServiceIcon = idx === 0 ? Sparkles : HeartHandshake;
+                    return (
+                      <a
+                        key={service.id}
+                        href={buildWhatsappUrl(service.whatsappPrompt[language])}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => onPlaySound?.('whatsapp')}
+                        onMouseEnter={() => onPlaySound?.('hover')}
+                        className="group flex items-center justify-between gap-3 rounded-xl border border-[#F4C542]/70 bg-[#FFFFFF] px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B5123A]/55 hover:shadow-[0_8px_20px_rgba(121,13,38,0.08)]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF9ED] text-[#B5123A] ring-1 ring-[#F4C542]/70 transition-transform duration-200 group-hover:scale-105">
+                            <ServiceIcon className="h-5 w-5 stroke-[1.8]" />
+                          </span>
+                          <span
+                            lang="ta"
+                            className="font-ta text-[17px] font-bold leading-snug text-[#790D26] transition-colors group-hover:text-[#B5123A]"
+                          >
+                            {service.label[language]}
+                          </span>
+                        </div>
+                        <MessageCircle className="h-4 w-4 shrink-0 text-[#B5123A]/75 transition-transform duration-200 group-hover:scale-110 group-hover:text-[#B5123A]" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </motion.div>
 
               {/* Prominent Visiting-Card Bank Loan Facilities Banner */}
               <motion.div

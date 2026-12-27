@@ -72,24 +72,25 @@ export interface Translations {
     designationsLabel: string;
     designations: string[];
   };
-  services: {
-    eyebrow: string;
-    heading: string;
-    subtitle: string;
-    primaryFocusBadge: string;
-    highlightedBadge: string;
-    countLabel: string;
-    enquireBtn: string;
-    enquireDocumentationBtn: string;
-    enquireRealEstateBtn: string;
-    enquireDivisionBtn: string;
-    enquireLoanBtn: string;
-    bankLoanLabel: string;
-    expandAll: string;
-    collapseAll: string;
-    servicesCountSuffix: string;
-    divisionPrefix: string;
-  };
+    services: {
+      eyebrow: string;
+      heading: string;
+      subtitle: string;
+      primaryFocusBadge: string;
+      highlightedBadge: string;
+      countLabel: string;
+      enquireBtn: string;
+      enquireDocumentationBtn: string;
+      enquireRealEstateBtn: string;
+      enquireDivisionBtn: string;
+      enquireLoanBtn: string;
+      bankLoanLabel: string;
+      additionalServicesLabel: string;
+      expandAll: string;
+      collapseAll: string;
+      servicesCountSuffix: string;
+      divisionPrefix: string;
+    };
   whyUs: {
     eyebrow: string;
     heading: string;
@@ -210,8 +211,8 @@ export const translations: Record<Language, Translations> = {
       contactBtn: 'Contact Us',
       servingBadge: 'Serving Since 2010',
       roleBadge: 'Founder & Lead Consultant',
-      founderName: 'Prof. Kalpana C',
-      portraitAlt: 'Prof. Kalpana C — Founder, Kalpana Documentation',
+      founderName: 'Professor Kalpana C',
+      portraitAlt: 'Professor Kalpana C — Founder, Kalpana Documentation',
       achievements: [
         {
           id: 'completed',
@@ -235,11 +236,12 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'Our Story',
       heading: 'Guided by Experience & Integrity',
       paragraphs: [
-        'Founded in 2010 by Prof. Kalpana C, our practice brings together academic rigour, legal understanding, and hands-on familiarity with regional revenue and registration offices.',
+        'Founded in 2010 by Professor Kalpana C',
+        'Our practice brings together academic rigor, legal understanding, and practical experience to provide dependable documentation, registration and legal support. With familiarity in government procedures and government-related works, we help clients navigate documentation requirements with clarity and confidence.',
         'Every file is prepared carefully so clients understand required records, regulatory steps, and realistic timelines without unnecessary confusion or repeat visits.',
       ],
       founderLabel: 'Founder & Lead Consultant',
-      founderName: 'Prof. Kalpana C',
+      founderName: 'Professor Kalpana C',
       establishedLabel: 'Practice Established',
       establishedValue: '2010',
       designationsLabel: 'Official Designations',
@@ -264,6 +266,7 @@ export const translations: Record<Language, Translations> = {
       enquireDivisionBtn: 'Enquire This Division',
       enquireLoanBtn: 'Enquire Loan Facilities',
       bankLoanLabel: 'Loan Assistance',
+      additionalServicesLabel: 'Additional Services',
       expandAll: 'Expand All',
       collapseAll: 'Collapse All',
       servicesCountSuffix: 'Services',
@@ -487,7 +490,8 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'நமது வரலாறு',
       heading: 'அனுபவம் மற்றும் நேர்மையின் வழிகாட்டுதல்',
       paragraphs: [
-        '2010 ஆம் ஆண்டு பேராசிரியர் கல்பனா C அவர்களால் தொடங்கப்பட்ட எங்கள் மையம், உயர்தரக் கல்விப் பின்னணி, சட்ட அறிவு மற்றும் வருவாய்த்துறை, பதிவு அலுவலக நடைமுறை அனுபவங்களை ஒருங்கிணைக்கிறது.',
+        '2010 ஆம் ஆண்டு பேராசிரியர் கல்பனா C அவர்களால் தொடங்கப்பட்டது',
+        'நமது மையம் கல்வி சார்ந்த ஆழமான அறிவு, சட்டப் புரிதல் மற்றும் நடைமுறை அனுபவங்களை ஒருங்கிணைத்து நம்பகமான ஆவணப் பணிகள், பதிவு மற்றும் சட்ட உதவிகளை வழங்குகிறது. அரசு நடைமுறைகள் மற்றும் அரசு சார்ந்த பணிகளில் உள்ள பரிச்சயத்துடன், வாடிக்கையாளர்கள் ஆவணத் தேவைகளைத் தெளிவுடனும் நம்பிக்கையுடனும் அணுக உதவுகிறோம்.',
         'தேவையற்ற குழப்பமோ மீண்டும் மீண்டும் அலையும் நிலையோ இன்றி, தேவையான ஆவணங்கள் மற்றும் பதிவுப் படிகளைத் தெளிவாகப் புரிந்துகொள்ளும் வகையில் ஒவ்வொரு கோப்பும் கவனமாகத் தயாரிக்கப்படுகிறது.',
       ],
       founderLabel: 'நிறுவனர் & தலைமை ஆலோசகர்',
@@ -516,6 +520,7 @@ export const translations: Record<Language, Translations> = {
       enquireDivisionBtn: 'இப்பிரிவு குறித்து கேட்க',
       enquireLoanBtn: 'வங்கிக் கடன் குறித்து கேட்க',
       bankLoanLabel: 'வங்கிக் கடன் உதவி',
+      additionalServicesLabel: 'கூடுதல் சேவைகள்',
       expandAll: 'அனைத்தையும் விரிவாக்கு',
       collapseAll: 'அனைத்தையும் சுருக்கு',
       servicesCountSuffix: 'சேவைகள்',
