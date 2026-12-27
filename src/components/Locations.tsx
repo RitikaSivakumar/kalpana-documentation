@@ -20,7 +20,7 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
       id="locations"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="section-cream relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
+      className="section-cream relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
     >
       <AmbientGlow position="bottom-left" slow />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -76,7 +76,7 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
                 </h3>
                 <div className="mt-3 h-[2px] w-10 rounded-full bg-[#C99214] transition-all duration-300 group-hover:w-16" />
 
-                <address className="mt-4 space-y-1 text-[14.5px] not-italic leading-relaxed text-[#282323]/88">
+                <address className="mt-4 space-y-1 text-[14.5px] not-italic leading-relaxed text-[#282323]/90">
                   {office.addressLines.map((line) => (
                     <p key={line}>{line}</p>
                   ))}

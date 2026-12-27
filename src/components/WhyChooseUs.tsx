@@ -41,11 +41,11 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
       ref={sectionRef}
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="section-cream relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
+      className="section-cream relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
     >
       <motion.div
         style={prefersReducedMotion ? undefined : { y: ringY }}
-        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-[#F4C542]/22"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-[#F4C542]/20"
         aria-hidden="true"
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -102,7 +102,7 @@ export default function WhyChooseUs({ t, onPlaySound }: WhyChooseUsProps) {
                     {feature.title}
                   </h3>
                 </div>
-                <p className="mt-3.5 text-sm leading-[1.75] text-[#282323]/82">
+                <p className="mt-3.5 text-sm leading-[1.75] text-[#282323]/80">
                   {feature.desc}
                 </p>
               </motion.div>

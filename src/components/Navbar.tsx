@@ -124,7 +124,7 @@ export default function Navbar({
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? 'border-b border-[#F4C542]/75 bg-[#FFFFFF]/95 shadow-[0_6px_24px_rgba(121,13,38,0.08)] backdrop-blur-md'
-          : 'border-b border-[#F4C542]/40 bg-[#FFFFFF]/98'
+          : 'border-b border-[#F4C542]/40 bg-[#FFFFFF]'
       }`}
     >
       {/* Slim Animated Golden-Burgundy Top Strip */}

@@ -28,6 +28,8 @@ export default function Logo({
         <img
           src={BUSINESS_CONTACT.images.logo}
           alt="Kalpana Documentation Logo"
+          width={400}
+          height={247}
           className={imgClassName}
           draggable={false}
           onError={() => setHasError(true)}

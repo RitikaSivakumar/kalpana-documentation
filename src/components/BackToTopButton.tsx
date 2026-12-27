@@ -34,7 +34,7 @@ export default function BackToTopButton({ label, onPlaySound }: BackToTopButtonP
           }}
           aria-label={label}
           title={label}
-          className="group fixed bottom-[4.75rem] right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#F4C542] bg-[#FFFFFF] text-[#790D26] shadow-soft transition-all duration-300 hover:bg-[#F4C542] hover:text-[#282323] hover:shadow-[0_10px_24px_rgba(244,197,66,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2 sm:bottom-5 sm:right-48"
+          className="group fixed bottom-[4.75rem] right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#F4C542] bg-[#FFFFFF] text-[#790D26] shadow-soft transition-all duration-300 hover:bg-[#F4C542] hover:text-[#282323] hover:shadow-[0_10px_24px_rgba(244,197,66,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2"
         >
           <ArrowUp className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
         </motion.button>

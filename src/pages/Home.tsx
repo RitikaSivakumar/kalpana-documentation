@@ -35,7 +35,7 @@ export default function Home({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#282323]">
+    <div className="min-h-screen overflow-x-clip bg-[#FFFFFF] text-[#282323]">
       <ScrollProgress />
 
       <Navbar
@@ -55,7 +55,7 @@ export default function Home({
         <About t={t.about} onPlaySound={onPlaySound} />
         <Services language={language} t={t.services} onPlaySound={onPlaySound} />
         <WhyChooseUs t={t.whyUs} onPlaySound={onPlaySound} />
-        <HelpingBellTrust t={t.trust} onPlaySound={onPlaySound} />
+        <HelpingBellTrust language={language} t={t.trust} onPlaySound={onPlaySound} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
         <Contact t={t.contact} onPlaySound={onPlaySound} />
       </motion.main>

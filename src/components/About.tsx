@@ -23,7 +23,7 @@ export default function About({ t, onPlaySound }: AboutProps) {
       id="about"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.25 }}
-      className="section-cream relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
+      className="section-cream relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
     >
       <AmbientGlow position="top-right" slow />
 
@@ -88,7 +88,7 @@ export default function About({ t, onPlaySound }: AboutProps) {
             </p>
             <div className="mt-2.5 h-[2px] w-12 rounded-full bg-[#C99214]" />
 
-            <div className="mt-5 divide-y divide-[#F4C542]/38 border-y border-[#F4C542]/38">
+            <div className="mt-5 divide-y divide-[#F4C542]/40 border-y border-[#F4C542]/40">
               {t.designations.map((role, idx) => (
                 <motion.div
                   key={role}

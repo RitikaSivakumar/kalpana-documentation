@@ -19,6 +19,7 @@ import GoldenDivider from './GoldenDivider';
 import AnimatedHeading from './AnimatedHeading';
 import AmbientGlow from './AmbientGlow';
 import type { Translations } from '../data/translations';
+import type { Language } from '../hooks/useLanguage';
 import type { SoundEffect } from '../hooks/useSound';
 
 export interface TrustGalleryPhoto {
@@ -108,15 +109,23 @@ const INITIATIVE_ICON_CLASS = {
 };
 
 interface HelpingBellTrustProps {
+  language: Language;
   t: Translations['trust'];
   onPlaySound?: (effect: SoundEffect) => void;
 }
 
-export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustProps) {
+export default function HelpingBellTrust({
+  language,
+  t,
+  onPlaySound,
+}: HelpingBellTrustProps) {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const isTa = language === 'ta';
 
   // Gentle background-only parallax depth
   const { scrollYProgress } = useScroll({
@@ -128,7 +137,8 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
   const total = TRUST_GALLERY_PHOTOS.length;
 
   const openPhoto = useCallback(
-    (idx: number) => {
+    (idx: number, trigger?: HTMLButtonElement | null) => {
+      if (trigger) triggerBtnRef.current = trigger;
       onPlaySound?.('gallery');
       setActiveIndex(idx);
     },
@@ -138,6 +148,9 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
   const closePhoto = useCallback(() => {
     onPlaySound?.('click');
     setActiveIndex(null);
+    window.requestAnimationFrame(() => {
+      triggerBtnRef.current?.focus();
+    });
   }, [onPlaySound]);
 
   const showPrev = useCallback(() => {
@@ -154,6 +167,9 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
     if (activeIndex === null) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 30);
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closePhoto();
       else if (e.key === 'ArrowLeft') showPrev();
@@ -161,6 +177,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
     };
     window.addEventListener('keydown', handleKey);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKey);
     };
@@ -177,7 +194,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
       id="helping-bell-trust"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.15 }}
-      className="section-white relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
+      className="section-white relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
       style={{
         background: 'linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 50%, #FFFFFF 100%)',
       }}
@@ -253,7 +270,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 </div>
 
                 <div className="md:col-span-7 md:pt-1">
-                  <p className="text-[15px] leading-[1.85] text-[#282323]/88 sm:text-base">
+                  <p className="text-[15px] leading-[1.85] text-[#282323]/90 sm:text-base">
                     {initiative.desc}
                   </p>
                 </div>
@@ -302,7 +319,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             {/* Large Primary Feature Photograph (exact 3:4 upright, zero crop) */}
             <motion.button
               type="button"
-              onClick={() => openPhoto(0)}
+              onClick={(e) => openPhoto(0, e.currentTarget)}
               onMouseEnter={() => onPlaySound?.('hover')}
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -334,7 +351,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                   <motion.button
                     key={photo.src}
                     type="button"
-                    onClick={() => openPhoto(realIdx)}
+                    onClick={(e) => openPhoto(realIdx, e.currentTarget)}
                     onMouseEnter={() => onPlaySound?.('hover')}
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -375,7 +392,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 <motion.button
                   key={photo.src}
                   type="button"
-                  onClick={() => openPhoto(realIdx)}
+                  onClick={(e) => openPhoto(realIdx, e.currentTarget)}
                   onMouseEnter={() => onPlaySound?.('hover')}
                   initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -442,18 +459,23 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               if (delta <= -45) showNext();
               else if (delta >= 45) showPrev();
             }}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1E1718]/92 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1E1718]/90 p-4 backdrop-blur-sm sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-label="Helping Bell Trust photograph"
+            aria-label={
+              isTa
+                ? 'ஹெல்பிங் பெல் அறக்கட்டளை புகைப்படம்'
+                : 'Helping Bell Trust photograph'
+            }
           >
             <motion.button
+              ref={closeBtnRef}
               type="button"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={closePhoto}
-              aria-label="Close photograph"
-              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
+              aria-label={isTa ? 'புகைப்படத்தை மூட' : 'Close photograph'}
+              className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
             >
               <X className="h-5 w-5" />
             </motion.button>
@@ -466,8 +488,8 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 e.stopPropagation();
                 showPrev();
               }}
-              aria-label="Previous photograph"
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:left-6 sm:h-11 sm:w-11"
+              aria-label={isTa ? 'முந்தைய புகைப்படம்' : 'Previous photograph'}
+              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:left-6 sm:h-11 sm:w-11"
             >
               <ChevronLeft className="h-5 w-5" />
             </motion.button>
@@ -495,8 +517,8 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
                 e.stopPropagation();
                 showNext();
               }}
-              aria-label="Next photograph"
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/12 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:right-6 sm:h-11 sm:w-11"
+              aria-label={isTa ? 'அடுத்த புகைப்படம்' : 'Next photograph'}
+              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:right-6 sm:h-11 sm:w-11"
             >
               <ChevronRight className="h-5 w-5" />
             </motion.button>

@@ -169,7 +169,7 @@ export default function ServiceCard({
         />
 
         {category.items && category.items.length > 0 && (
-          <ul className="mt-6 divide-y divide-[#F4C542]/28">
+          <ul className="mt-6 divide-y divide-[#F4C542]/30">
             {category.items.map((item, i) => (
               <motion.li
                 key={item.en}

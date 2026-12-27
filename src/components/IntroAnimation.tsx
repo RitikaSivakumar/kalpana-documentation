@@ -76,9 +76,15 @@ export default function IntroAnimation({
 
   useEffect(() => {
     if (!visible) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     if (prefersReducedMotion) {
       const quickTimer = window.setTimeout(dismiss, 900);
-      return () => window.clearTimeout(quickTimer);
+      return () => {
+        document.body.style.overflow = prevOverflow;
+        window.clearTimeout(quickTimer);
+      };
     }
 
     onPlaySound?.('intro');
@@ -88,6 +94,7 @@ export default function IntroAnimation({
 
     const endTimer = window.setTimeout(dismiss, 3900);
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.clearTimeout(sparkleTimer);
       window.clearTimeout(endTimer);
     };

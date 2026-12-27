@@ -37,7 +37,7 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
       id="services"
       onViewportEnter={() => onPlaySound?.('reveal')}
       viewport={{ once: true, amount: 0.2 }}
-      className="section-white relative overflow-hidden border-b border-[#F4C542]/28 py-14 sm:py-16 lg:py-20"
+      className="section-white relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
     >
       {/* Subtle decorative cream radial backdrop & gentle atmospheric depth */}
       <AmbientGlow position="top-right" slow />
@@ -52,7 +52,7 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
       />
       <motion.div
         style={prefersReducedMotion ? undefined : { y: orbBottomY }}
-        className="pointer-events-none absolute -right-24 bottom-16 h-60 w-60 rounded-full border border-[#B5123A]/8"
+        className="pointer-events-none absolute -right-24 bottom-16 h-60 w-60 rounded-full border border-[#B5123A]/10"
         aria-hidden="true"
       />
 

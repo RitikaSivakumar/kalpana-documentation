@@ -170,28 +170,6 @@ body.lang-ta .section-heading {
   }
 }
 
-@keyframes portraitShadow {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.24;
-  }
-  50% {
-    transform: scale(0.84);
-    opacity: 0.12;
-  }
-}
-
-@keyframes goldenGlowPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 3px rgba(244, 197, 66, 0.55), 0 0 26px rgba(244, 197, 66, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 0 5px rgba(244, 197, 66, 0.75), 0 0 42px rgba(244, 197, 66, 0.42);
-  }
-}
-
 @keyframes orbitSlow {
   0% {
     transform: rotate(0deg);
@@ -225,16 +203,6 @@ body.lang-ta .section-heading {
   }
 }
 
-@keyframes subtleWarmShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 @keyframes whatsappPulse {
   0% {
     transform: scale(1);
@@ -250,27 +218,9 @@ body.lang-ta .section-heading {
   }
 }
 
-@keyframes goldenTextShimmer {
-  0% {
-    transform: translateX(-125%);
-  }
-  100% {
-    transform: translateX(125%);
-  }
-}
-
 .portrait-float {
   animation: portraitFloat 6.5s ease-in-out infinite;
   will-change: transform;
-}
-
-.portrait-shadow {
-  animation: portraitShadow 6.5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.golden-glow-ring {
-  animation: goldenGlowPulse 4s ease-in-out infinite;
 }
 
 .orbit-slow {
@@ -288,12 +238,6 @@ body.lang-ta .section-heading {
   will-change: transform, opacity;
 }
 
-.warm-ambient-bg {
-  background: linear-gradient(125deg, #fff9ed 0%, #ffffff 48%, #fff6e0 100%);
-  background-size: 200% 200%;
-  animation: subtleWarmShift 18s ease-in-out infinite;
-}
-
 .wa-pulse-ring::before {
   content: '';
   position: absolute;
@@ -302,95 +246,6 @@ body.lang-ta .section-heading {
   border: 2px solid rgba(244, 197, 66, 0.85);
   animation: whatsappPulse 3.2s ease-out infinite;
   pointer-events: none;
-}
-
-.intro-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.intro-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(244, 197, 66, 0.45) 50%,
-    transparent 80%
-  );
-  animation: goldenTextShimmer 1.6s ease-in-out 0.85s both;
-  pointer-events: none;
-}
-
-/* 3D card perspective helper */
-.service-card-3d {
-  transform-style: preserve-3d;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.28s ease, border-color 0.28s ease;
-}
-
-.service-card-3d:hover {
-  transform: perspective(900px) translateY(-5px) rotateX(1.6deg) rotateY(-1deg);
-  box-shadow: 0 0 0 1px rgba(244, 197, 66, 0.55), 0 14px 30px rgba(181, 18, 58, 0.09);
-}
-
-/* Calm staggered floating motion for the three Services category cards */
-@keyframes serviceCardFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-.service-float-1 {
-  animation: serviceCardFloat 6.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.service-float-2 {
-  animation: serviceCardFloat 7.6s ease-in-out 0.9s infinite;
-  will-change: transform;
-}
-
-.service-float-3 {
-  animation: serviceCardFloat 6.4s ease-in-out 1.6s infinite;
-  will-change: transform;
-}
-
-.service-float-1:hover,
-.service-float-2:hover,
-.service-float-3:hover {
-  animation-play-state: paused;
-}
-
-/* Moving golden light beam across sections (GPU transform only) */
-@keyframes goldenBeamSweep {
-  0% {
-    transform: translate3d(-120%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.4;
-  }
-  82% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translate3d(240%, 0, 0) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.golden-beam-sweep {
-  animation: goldenBeamSweep 11s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 /* Gentle continuous icon animations */
@@ -486,16 +341,6 @@ body.lang-ta .section-heading {
   }
 }
 
-@keyframes softGradientDrift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 .icon-heartbeat {
   animation: iconHeartbeat 3.4s ease-in-out infinite;
   will-change: transform;
@@ -511,76 +356,9 @@ body.lang-ta .section-heading {
   will-change: transform;
 }
 
-.soft-cream-drift {
-  background: linear-gradient(120deg, #fff9ed 0%, #ffffff 42%, #fff6e2 78%, #fff9ed 100%);
-  background-size: 220% 220%;
-  animation: softGradientDrift 16s ease-in-out infinite;
-}
-
-/* Header & Footer golden bar subtle shimmer */
-@keyframes barShimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
+/* Header & Footer refined metallic burgundy-gold hairline */
 .golden-bar-shimmer {
   background: linear-gradient(90deg, #790d26 0%, #b5123a 22%, #c99214 50%, #f4c542 78%, #790d26 100%);
-}
-
-/* Glass sheen sweep on cards & portraits */
-.glass-sheen {
-  position: relative;
-  overflow: hidden;
-}
-
-.glass-sheen::before {
-  content: '';
-  position: absolute;
-  inset: -40% auto -40% -80%;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.34) 48%,
-    rgba(244, 197, 66, 0.2) 55%,
-    transparent 100%
-  );
-  transform: skewX(-20deg) translate3d(0, 0, 0);
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.glass-sheen:hover::before {
-  transform: skewX(-20deg) translate3d(520%, 0, 0);
-}
-
-/* Animated golden light travelling around selected flagship cards */
-@property --gold-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes goldBorderTravel {
-  from {
-    --gold-angle: 0deg;
-  }
-  to {
-    --gold-angle: 360deg;
-  }
-}
-
-.border-travel-gold {
-  position: relative;
-}
-
-.border-travel-gold::after {
-  content: none;
 }
 
 /* Tactile golden ripple ring on button clicks */
@@ -625,29 +403,6 @@ body.lang-ta .section-heading {
 .section-white {
   background: #ffffff;
 }
-@keyframes portraitSweep {
-  0%,
-  60% {
-    transform: translate3d(-150%, 0, 0) skewX(-20deg);
-    opacity: 0;
-  }
-  72% {
-    opacity: 0.45;
-  }
-  92% {
-    transform: translate3d(260%, 0, 0) skewX(-20deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(260%, 0, 0) skewX(-20deg);
-    opacity: 0;
-  }
-}
-
-.portrait-light-sweep {
-  animation: portraitSweep 8.5s ease-in-out infinite;
-  will-change: transform, opacity;
-}
 
 /* Slow-moving ambient golden glow orb for layered section depth */
 @keyframes ambientOrbDrift {
@@ -689,63 +444,30 @@ body.lang-ta .section-heading {
   filter: drop-shadow(0 2px 8px rgba(154, 100, 0, 0.18));
 }
 
-/* Hide scrollbars cleanly on horizontal mobile filter strips */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .portrait-float,
-  .portrait-shadow,
-  .golden-glow-ring,
   .orbit-slow,
   .orbit-reverse,
   .particle-drift,
-  .warm-ambient-bg,
   .wa-pulse-ring::before,
-  .intro-shimmer::after,
-  .service-float-1,
-  .service-float-2,
-  .service-float-3,
-  .golden-beam-sweep,
   .icon-float,
   .icon-sway,
   .icon-pin-pulse,
   .icon-heartbeat,
   .icon-lifeline,
   .icon-uplift,
-  .soft-cream-drift,
-  .golden-bar-shimmer,
-  .text-gold-shimmer,
-  .portrait-light-sweep,
   .ambient-orb,
-  .ambient-orb-slow,
-  .border-travel-gold::after {
+  .ambient-orb-slow {
     animation: none !important;
   }
   .text-gold-shimmer {
     color: #8f0e2e;
     background: none;
-    filter: none;
   }
-  .portrait-light-sweep,
-  .border-travel-gold::after,
-  .btn-ripple-circle {
-    display: none;
-  }
-  .glass-sheen::before {
-    display: none;
-  }
-  .service-card-3d:hover {
-    transform: none !important;
-  }
+  .btn-ripple-circle,
   .btn-shimmer::after {
     display: none;
   }
