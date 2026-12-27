@@ -88,7 +88,7 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
     tiltY.set(0);
   };
 
-  const headingWords = t.heading.split(' ');
+  const headingContainerRef = useRef<HTMLDivElement | null>(null);
 
   return (
     <section
@@ -113,38 +113,64 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
               <span>{t.eyebrow}</span>
             </motion.div>
 
-            {/* Word-by-word animated main heading with golden shimmer on key word */}
-            <h1 key={t.heading} className="font-heading hero-heading mt-6 text-[#B5123A]">
-              {headingWords.map((word, index) => {
-                const isEmphasis =
-                  index === 0 ||
-                  /^legal/i.test(word) ||
-                  word.includes('சட்டப்');
-                return (
+            {/* Prominent metallic maroon-and-gold glittering Hero tagline */}
+            <div ref={headingContainerRef} className="relative mt-6">
+              {/* Delicate occasional golden light-catch sparkles at outer edges */}
+              {!prefersReducedMotion && (
+                <>
                   <span
-                    key={`${word}-${index}`}
-                    className="mr-[0.26em] inline-block py-[0.04em] align-baseline last:mr-0"
+                    className="glitter-twinkle pointer-events-none absolute -left-2 -top-2 z-10 sm:-left-3 sm:-top-2.5"
+                    style={{ ['--twinkle-dur' as string]: '5.8s', ['--twinkle-delay' as string]: '0.6s' }}
+                    aria-hidden="true"
                   >
-                    <motion.span
-                      className={`inline-block ${isEmphasis ? 'text-gold-shimmer' : ''}`}
-                      initial={
-                        prefersReducedMotion
-                          ? { opacity: 1, y: 0 }
-                          : { opacity: 0, y: 22, filter: 'blur(4px)' }
-                      }
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      transition={{
-                        duration: 0.48,
-                        delay: 0.08 + index * 0.085,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {word}
-                    </motion.span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
+                        fill="#F4C542"
+                      />
+                    </svg>
                   </span>
-                );
-              })}
-            </h1>
+                  <span
+                    className="glitter-twinkle pointer-events-none absolute right-2 top-[34%] z-10"
+                    style={{ ['--twinkle-dur' as string]: '6.6s', ['--twinkle-delay' as string]: '2.6s' }}
+                    aria-hidden="true"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
+                        fill="#FFE694"
+                      />
+                    </svg>
+                  </span>
+                  <span
+                    className="glitter-twinkle pointer-events-none absolute -bottom-1 left-[58%] z-10 hidden sm:block"
+                    style={{ ['--twinkle-dur' as string]: '7.2s', ['--twinkle-delay' as string]: '4.1s' }}
+                    aria-hidden="true"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 0L14.4 9.6L24 12L14.4 14.4L12 24L9.6 14.4L0 12L9.6 9.6L12 0Z"
+                        fill="#F4C542"
+                      />
+                    </svg>
+                  </span>
+                </>
+              )}
+
+              <motion.h1
+                key={t.heading}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 24, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.78, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="font-heading hero-heading hero-metallic-glitter py-[0.06em]"
+              >
+                {t.heading}
+              </motion.h1>
+            </div>
 
             <GoldenDivider align="left" immediate delay={0.38} className="mt-6" />
 

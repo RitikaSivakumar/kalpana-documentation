@@ -194,7 +194,7 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       eyebrow: 'SERVICES ALL OVER TAMIL NADU • EST. 2010',
-      heading: 'Trusted Real Estate, Documentation & Legal Works.',
+      heading: 'Trusted Real Estate, Documentation & Legal Works',
       description:
         'Orderly property documentation, stamp paper preparation, registrations, and dependable legal assistance tailored for individuals, families, and landowners.',
       exploreBtn: 'Explore Services',
