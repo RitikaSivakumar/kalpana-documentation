@@ -84,6 +84,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                   <a
                     href={`tel:${BUSINESS_CONTACT.primaryMobileE164}`}
                     onClick={() => onPlaySound?.('click')}
+                    onMouseEnter={() => onPlaySound?.('hover')}
                     className="font-ui mt-0.5 inline-block text-lg font-bold text-[#B5123A] transition-all duration-200 hover:translate-x-0.5 hover:text-[#790D26] hover:underline"
                   >
                     +91 {BUSINESS_CONTACT.primaryMobileDisplay}
@@ -111,6 +112,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                         key={m.tel}
                         href={`tel:${m.tel}`}
                         onClick={() => onPlaySound?.('click')}
+                        onMouseEnter={() => onPlaySound?.('hover')}
                         className="font-ui inline-block w-fit font-semibold text-[#282323] transition-all duration-200 hover:translate-x-0.5 hover:text-[#B5123A]"
                       >
                         +91 {m.display}
@@ -137,6 +139,7 @@ export default function Contact({ t, onPlaySound }: ContactProps) {
                   <a
                     href={`mailto:${BUSINESS_CONTACT.email}`}
                     onClick={() => onPlaySound?.('click')}
+                    onMouseEnter={() => onPlaySound?.('hover')}
                     className="font-ui mt-1 inline-block break-all font-semibold text-[#282323] transition-all duration-200 hover:translate-x-0.5 hover:text-[#B5123A]"
                   >
                     {BUSINESS_CONTACT.email}

@@ -254,7 +254,9 @@ export default function ServiceCard({
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.36, delay: 0.14 + i * 0.055 }}
-                  className="flex items-start gap-3 text-[15px] leading-relaxed"
+                  onClick={() => onPlaySound?.('card')}
+                  onMouseEnter={() => onPlaySound?.('hover')}
+                  className="flex cursor-pointer items-start gap-3 rounded-lg px-1.5 py-0.5 -mx-1.5 text-[15px] leading-relaxed transition-colors hover:bg-[#F4C542]/15"
                 >
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#F4C542] bg-[#B5123A] text-[#F4C542]">
                     <Check className="h-3 w-3 stroke-[3]" />

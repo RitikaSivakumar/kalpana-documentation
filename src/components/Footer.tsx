@@ -13,6 +13,8 @@ interface FooterProps {
   nav: Translations['nav'];
   t: Translations['footer'];
   whatsappGreeting: string;
+  muted: boolean;
+  onToggleMuted: () => void;
   onPlaySound?: (effect: SoundEffect) => void;
 }
 
@@ -22,6 +24,8 @@ export default function Footer({
   nav,
   t,
   whatsappGreeting,
+  muted,
+  onToggleMuted,
   onPlaySound,
 }: FooterProps) {
   const whatsappUrl = `https://wa.me/${BUSINESS_CONTACT.primaryWhatsapp}?text=${encodeURIComponent(
@@ -195,7 +199,7 @@ export default function Footer({
           </motion.div>
         </div>
 
-        {/* Bottom Copyright Row */}
+        {/* Bottom Copyright Row with discreet text-only Mute/Unmute setting (no sound/music icon) */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -204,16 +208,34 @@ export default function Footer({
           className="font-ui mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#F4C542]/30 pt-5 text-xs text-[#FFF9ED]/80 sm:flex-row"
         >
           <p className="text-center sm:text-left">{t.copyright}</p>
-          <motion.button
-            type="button"
-            onClick={scrollToTop}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/60 px-3.5 py-1.5 font-semibold text-[#F4C542] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
-          >
-            <ArrowUp className="icon-float h-3.5 w-3.5" />
-            <span>{t.backToTop}</span>
-          </motion.button>
+
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={onToggleMuted}
+              aria-pressed={muted}
+              className="text-[11px] font-medium tracking-wide text-[#FFF9ED]/70 underline-offset-4 transition-colors hover:text-[#F4C542] hover:underline"
+            >
+              {language === 'ta'
+                ? muted
+                  ? 'ஒலி: நிறுத்தம்'
+                  : 'ஒலி: இயக்கம்'
+                : muted
+                  ? 'UI Audio: Off'
+                  : 'UI Audio: On'}
+            </button>
+
+            <motion.button
+              type="button"
+              onClick={scrollToTop}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/60 px-3.5 py-1.5 font-semibold text-[#F4C542] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
+            >
+              <ArrowUp className="icon-float h-3.5 w-3.5" />
+              <span>{t.backToTop}</span>
+            </motion.button>
+          </div>
         </motion.div>
       </div>
     </motion.footer>

@@ -18,6 +18,8 @@ import type { Translations } from '../data/translations';
 interface HomeProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
+  muted: boolean;
+  onToggleMuted: () => void;
   onPlaySound: (effect: SoundEffect) => void;
   t: Translations;
 }
@@ -25,6 +27,8 @@ interface HomeProps {
 export default function Home({
   language,
   onLanguageChange,
+  muted,
+  onToggleMuted,
   onPlaySound,
   t,
 }: HomeProps) {
@@ -62,6 +66,8 @@ export default function Home({
         nav={t.nav}
         t={t.footer}
         whatsappGreeting={t.contact.whatsappGreeting}
+        muted={muted}
+        onToggleMuted={onToggleMuted}
         onPlaySound={onPlaySound}
       />
 

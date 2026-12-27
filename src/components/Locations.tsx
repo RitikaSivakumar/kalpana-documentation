@@ -79,6 +79,7 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
                   <a
                     href={`tel:${office.phoneTel}`}
                     onClick={() => onPlaySound?.('click')}
+                    onMouseEnter={() => onPlaySound?.('hover')}
                     className="font-ui mt-1 inline-flex items-center gap-2 text-base font-bold text-[#B5123A] hover:underline"
                   >
                     <Phone className="h-4 w-4" />

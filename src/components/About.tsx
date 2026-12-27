@@ -91,7 +91,9 @@ export default function About({ t, onPlaySound }: AboutProps) {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: 0.14 + idx * 0.06 }}
-                    className="flex items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-2.5 text-sm font-semibold text-[#282323]"
+                    onMouseEnter={() => onPlaySound?.('hover')}
+                    onClick={() => onPlaySound?.('click')}
+                    className="flex cursor-default items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-2.5 text-sm font-semibold text-[#282323] transition-colors hover:border-[#F4C542] hover:bg-[#FFF9ED]"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5123A]" />
                     <span>{role}</span>

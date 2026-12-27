@@ -32,6 +32,8 @@ export default function App() {
       <Home
         language={language}
         onLanguageChange={setLanguage}
+        muted={muted}
+        onToggleMuted={toggleMuted}
         onPlaySound={playSound}
         t={t}
       />
