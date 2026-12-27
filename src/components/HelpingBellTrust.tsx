@@ -1,11 +1,20 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  type PanInfo,
+} from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
   HandHeart,
   HeartHandshake,
+  Maximize2,
+  Pause,
+  Play,
   Stethoscope,
   X,
 } from 'lucide-react';
@@ -80,11 +89,6 @@ const TRUST_GALLERY_PHOTOS: TrustGalleryPhoto[] = [
   },
 ];
 
-interface HelpingBellTrustProps {
-  t: Translations['trust'];
-  onPlaySound?: (effect: SoundEffect) => void;
-}
-
 const INITIATIVE_ICONS = {
   elderly: HeartHandshake,
   medical: Stethoscope,
@@ -99,52 +103,113 @@ const INITIATIVE_ICON_CLASS = {
   community: 'icon-sway',
 };
 
-/**
- * Full-width editorial section for Helping Bell Trust — Social Welfare & Community Development.
- * Features open typography (no boxed initiative cards) and the responsive gallery displaying
- * all 8 original Helping Bell Trust photographs with full-ratio lightbox viewing.
- */
+// Subtle 3D page-turn + horizontal slide variants for the digital booklet window
+const pageVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? '42%' : '-42%',
+    opacity: 0,
+    scale: 0.96,
+    rotateY: direction > 0 ? -16 : 16,
+  }),
+  center: {
+    x: '0%',
+    opacity: 1,
+    scale: 1,
+    rotateY: 0,
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? '-42%' : '42%',
+    opacity: 0,
+    scale: 0.96,
+    rotateY: direction > 0 ? 16 : -16,
+  }),
+};
+
+interface HelpingBellTrustProps {
+  t: Translations['trust'];
+  onPlaySound?: (effect: SoundEffect) => void;
+}
+
 export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const galleryRef = useRef<HTMLDivElement | null>(null);
+  const isGalleryInView = useInView(galleryRef, { amount: 0.25 });
 
-  const openPhoto = (idx: number) => {
-    onPlaySound?.('gallery');
-    setActiveIndex(idx);
-  };
+  const [current, setCurrent] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const closePhoto = () => {
-    onPlaySound?.('click');
-    setActiveIndex(null);
-  };
+  const total = TRUST_GALLERY_PHOTOS.length;
+  const prevIndex = (current - 1 + total) % total;
+  const nextIndex = (current + 1) % total;
 
-  const showPrev = () => {
-    onPlaySound?.('gallery');
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + TRUST_GALLERY_PHOTOS.length) % TRUST_GALLERY_PHOTOS.length
-    );
-  };
+  const goTo = useCallback(
+    (index: number, dir?: number, userTriggered = true) => {
+      const normalized = (index + total) % total;
+      const resolvedDir =
+        dir !== undefined ? dir : normalized > current || (current === total - 1 && normalized === 0) ? 1 : -1;
+      setDirection(resolvedDir);
+      setCurrent(normalized);
+      if (userTriggered) {
+        setIsPaused(true);
+        onPlaySound?.('gallery');
+      }
+    },
+    [current, total, onPlaySound]
+  );
 
-  const showNext = () => {
-    onPlaySound?.('gallery');
-    setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % TRUST_GALLERY_PHOTOS.length
-    );
-  };
+  const goPrev = useCallback(
+    (userTriggered = true) => goTo(current - 1, -1, userTriggered),
+    [current, goTo]
+  );
 
+  const goNext = useCallback(
+    (userTriggered = true) => goTo(current + 1, 1, userTriggered),
+    [current, goTo]
+  );
+
+  // Gentle automatic slideshow — pauses on hover, user interaction, lightbox, or reduced motion
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (prefersReducedMotion || isPaused || isHovered || lightboxOpen || !isGalleryInView) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setDirection(1);
+      setCurrent((prev) => (prev + 1) % total);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion, isPaused, isHovered, lightboxOpen, isGalleryInView, total]);
+
+  // Keyboard navigation when lightbox is open
+  useEffect(() => {
+    if (!lightboxOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closePhoto();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'Escape') {
+        onPlaySound?.('click');
+        setLightboxOpen(false);
+      } else if (e.key === 'ArrowLeft') {
+        goPrev(true);
+      } else if (e.key === 'ArrowRight') {
+        goNext(true);
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex]);
+  }, [lightboxOpen, goPrev, goNext, onPlaySound]);
 
-  const activePhoto = activeIndex === null ? null : TRUST_GALLERY_PHOTOS[activeIndex];
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.x <= -48 || info.velocity.x < -380) {
+      goNext(true);
+    } else if (info.offset.x >= 48 || info.velocity.x > 380) {
+      goPrev(true);
+    }
+  };
+
+  const activePhoto = TRUST_GALLERY_PHOTOS[current];
+  const prevPhoto = TRUST_GALLERY_PHOTOS[prevIndex];
+  const nextPhoto = TRUST_GALLERY_PHOTOS[nextIndex];
 
   return (
     <motion.section
@@ -183,12 +248,12 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             className="font-heading section-heading mt-3 text-[#790D26]"
           />
           <GoldenDivider align="center" className="mt-5" />
-          <p className="mt-6 text-base leading-[1.85] text-[#282323]/85 sm:text-[17px]">
+          <p className="mt-5 text-base leading-[1.8] text-[#282323]/85 sm:text-[17px]">
             {t.intro}
           </p>
         </motion.div>
 
-        {/* Full-Width Open Editorial Initiatives List — NO cards, NO boxes, NO bordered containers */}
+        {/* Full-Width Open Editorial Initiatives List */}
         <div className="mt-9 border-t border-[#F4C542]/55">
           {t.initiatives.map((initiative, idx) => {
             const Icon = INITIATIVE_ICONS[initiative.id];
@@ -239,13 +304,16 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
           })}
         </div>
 
-        {/* Dedicated Helping Bell Trust Photo Gallery — ALL 8 Original Photographs */}
+        {/* Interactive Digital Photo Booklet Gallery — Directly Below Helping Bell Trust */}
         <motion.div
+          ref={galleryRef}
           id="helping-bell-gallery"
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
           className="mt-10"
         >
           <div className="flex flex-col items-center text-center">
@@ -255,46 +323,229 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             <div className="mt-2.5 h-[2px] w-16 rounded-full bg-[#F4C542]" aria-hidden="true" />
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-            {TRUST_GALLERY_PHOTOS.map((photo, idx) => (
+          {/* Booklet Stage: Side Peek Pages (Desktop) + Center Animated Sliding Photo Window */}
+          <div className="relative mt-7 flex items-center justify-center gap-4 lg:gap-6">
+            {/* Subtle Left Peek Page (Desktop only) */}
+            <motion.button
+              type="button"
+              onClick={() => goPrev(true)}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
+              aria-label="Previous booklet page"
+              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-[#FFF9ED] opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
+            >
+              <img
+                src={prevPhoto.src}
+                alt={prevPhoto.alt}
+                width={prevPhoto.width}
+                height={prevPhoto.height}
+                draggable={false}
+                style={{ imageOrientation: 'from-image' }}
+                className="h-full w-full object-cover object-top"
+              />
+            </motion.button>
+
+            {/* Main Horizontal Digital Booklet Window */}
+            <div
+              className="relative w-full max-w-[660px] flex-1"
+              style={{ perspective: '1400px' }}
+            >
+              {/* Soft Left/Right Navigation Arrows */}
               <motion.button
-                key={photo.src}
                 type="button"
-                onClick={() => openPhoto(idx)}
-                onMouseEnter={() => onPlaySound?.('hover')}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1, y: 0, scale: 1 }
-                    : { opacity: 0, y: 22, scale: 0.96 }
-                }
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{
-                  duration: 0.5,
-                  delay: Math.min(idx * 0.055, 0.4),
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                aria-label={photo.alt}
-                className="group relative block aspect-[2/3] w-full overflow-hidden rounded-xl border border-[#F4C542]/55 bg-[#FFF9ED] shadow-soft transition-all duration-300 hover:border-[#F4C542] hover:shadow-goldGlow focus:outline-none"
+                onClick={() => goPrev(true)}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                aria-label="Previous photograph"
+                className="absolute left-2.5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/90 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:left-3.5 sm:h-11 sm:w-11"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ imageOrientation: 'from-image' }}
-                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                />
+                <ChevronLeft className="h-5 w-5" />
+              </motion.button>
+
+              <motion.button
+                type="button"
+                onClick={() => goNext(true)}
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                aria-label="Next photograph"
+                className="absolute right-2.5 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#790D26]/90 text-[#F4C542] shadow-elevated backdrop-blur-sm transition-colors hover:bg-[#B5123A] sm:right-3.5 sm:h-11 sm:w-11"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </motion.button>
+
+              {/* Main Rounded Booklet Photo Window — Swipeable + Subtle 3D Page-Turn */}
+              <div className="relative h-[390px] w-full overflow-hidden rounded-2xl bg-[#FFF9ED] shadow-[0_22px_52px_rgba(121,13,38,0.16)] sm:h-[440px] md:h-[480px]">
+                {/* Ambient warm blurred backdrop so upright portrait sits uncropped inside a wide horizontal booklet */}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.img
+                    key={`bg-${activePhoto.src}`}
+                    src={activePhoto.src}
+                    alt=""
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 0.24 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
+                    className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-2xl"
+                  />
+                </AnimatePresence>
+
+                {/* Subtle central booklet spine shadow */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#4F0618]/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#790D26]/10 to-transparent"
                   aria-hidden="true"
                 />
-              </motion.button>
-            ))}
+                <div
+                  className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#790D26]/10 to-transparent"
+                  aria-hidden="true"
+                />
+
+                {/* Golden light reflection gliding subtly across the album */}
+                {!prefersReducedMotion && (
+                  <div
+                    className="portrait-light-sweep pointer-events-none absolute -inset-y-10 left-0 z-20 w-[30%]"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, transparent 0%, rgba(255,248,214,0.34) 48%, rgba(244,197,66,0.14) 56%, transparent 100%)',
+                    }}
+                    aria-hidden="true"
+                  />
+                )}
+
+                {/* Animated Sliding + 3D Page-Turn Main Photograph (100% Uncropped Original Ratio) */}
+                <AnimatePresence mode="wait" custom={direction} initial={false}>
+                  <motion.div
+                    key={activePhoto.src}
+                    custom={direction}
+                    variants={prefersReducedMotion ? undefined : pageVariants}
+                    initial={prefersReducedMotion ? { opacity: 0 } : 'enter'}
+                    animate={prefersReducedMotion ? { opacity: 1 } : 'center'}
+                    exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
+                    transition={{
+                      duration: 0.56,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    drag={prefersReducedMotion ? false : 'x'}
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.18}
+                    onDragEnd={handleDragEnd}
+                    onClick={() => {
+                      setIsPaused(true);
+                      onPlaySound?.('gallery');
+                      setLightboxOpen(true);
+                    }}
+                    style={{ transformStyle: 'preserve-3d' }}
+                    className="relative z-10 flex h-full w-full cursor-pointer items-center justify-center p-2.5 sm:p-4"
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setIsPaused(true);
+                        onPlaySound?.('gallery');
+                        setLightboxOpen(true);
+                      }
+                    }}
+                    aria-label={`View larger: ${activePhoto.alt}`}
+                  >
+                    <motion.img
+                      src={activePhoto.src}
+                      alt={activePhoto.alt}
+                      width={activePhoto.width}
+                      height={activePhoto.height}
+                      draggable={false}
+                      initial={prefersReducedMotion ? undefined : { scale: 1.03 }}
+                      animate={prefersReducedMotion ? undefined : { scale: 1 }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ imageOrientation: 'from-image' }}
+                      className="h-full max-h-full w-auto max-w-full select-none rounded-xl object-contain shadow-[0_10px_28px_rgba(40,35,35,0.18)]"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Subtle Expand-to-Fullscreen button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsPaused(true);
+                    onPlaySound?.('gallery');
+                    setLightboxOpen(true);
+                  }}
+                  aria-label="Open photograph in larger view"
+                  className="absolute bottom-3 right-3 z-30 flex h-9 w-9 items-center justify-center rounded-full bg-[#790D26]/85 text-[#F4C542] shadow-md backdrop-blur-sm transition-transform hover:scale-105 hover:bg-[#B5123A]"
+                >
+                  <Maximize2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Subtle Right Peek Page (Desktop only) */}
+            <motion.button
+              type="button"
+              onClick={() => goNext(true)}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.03, opacity: 0.78 }}
+              aria-label="Next booklet page"
+              className="hidden h-[290px] w-[180px] shrink-0 overflow-hidden rounded-xl bg-[#FFF9ED] opacity-45 shadow-soft transition-all duration-300 lg:block xl:h-[320px] xl:w-[205px]"
+            >
+              <img
+                src={nextPhoto.src}
+                alt={nextPhoto.alt}
+                width={nextPhoto.width}
+                height={nextPhoto.height}
+                draggable={false}
+                style={{ imageOrientation: 'from-image' }}
+                className="h-full w-full object-cover object-top"
+              />
+            </motion.button>
+          </div>
+
+          {/* Animated Page Indicators, Counter & Subtle Pause/Play Slideshow Control */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Booklet pages">
+              {TRUST_GALLERY_PHOTOS.map((photo, idx) => {
+                const active = idx === current;
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Go to photograph ${idx + 1} of ${total}`}
+                    onClick={() => goTo(idx)}
+                    className="relative flex h-5 items-center justify-center px-0.5 focus:outline-none"
+                  >
+                    <motion.span
+                      animate={{
+                        width: active ? 26 : 8,
+                        backgroundColor: active ? '#B5123A' : '#E7C86B',
+                      }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 28 }}
+                      className="block h-2 rounded-full"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <span className="font-ui text-xs font-semibold tabular-nums text-[#790D26]">
+                {current + 1} / {total}
+              </span>
+
+              {!prefersReducedMotion && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPlaySound?.('click');
+                    setIsPaused((prev) => !prev);
+                  }}
+                  aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  title={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF9ED] text-[#790D26] shadow-sm transition-colors hover:bg-[#F4C542]/45 hover:text-[#B5123A]"
+                >
+                  {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                </button>
+              )}
+            </div>
           </div>
         </motion.div>
 
@@ -310,16 +561,19 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
         </motion.p>
       </div>
 
-      {/* Full-Resolution Uncropped Lightbox Preview */}
+      {/* Full-Resolution Uncropped Lightbox */}
       <AnimatePresence>
-        {activePhoto && activeIndex !== null && (
+        {lightboxOpen && (
           <motion.div
             key="trust-lightbox"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            onClick={closePhoto}
+            onClick={() => {
+              onPlaySound?.('click');
+              setLightboxOpen(false);
+            }}
             className="fixed inset-0 z-[110] flex items-center justify-center bg-[#282323]/88 p-4 backdrop-blur-sm sm:p-6"
             role="dialog"
             aria-modal="true"
@@ -327,7 +581,10 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
           >
             <button
               type="button"
-              onClick={closePhoto}
+              onClick={() => {
+                onPlaySound?.('click');
+                setLightboxOpen(false);
+              }}
               aria-label="Close photograph"
               className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#F4C542] bg-[#790D26] text-[#F4C542] shadow-elevated transition-transform hover:scale-105 hover:bg-[#B5123A]"
             >
@@ -338,7 +595,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                showPrev();
+                goPrev(true);
               }}
               aria-label="Previous photograph"
               className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#790D26]/90 text-[#F4C542] shadow-elevated transition-transform hover:scale-105 hover:bg-[#B5123A] sm:left-5"
@@ -363,7 +620,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                showNext();
+                goNext(true);
               }}
               aria-label="Next photograph"
               className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#790D26]/90 text-[#F4C542] shadow-elevated transition-transform hover:scale-105 hover:bg-[#B5123A] sm:right-5"
@@ -372,7 +629,7 @@ export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustPro
             </button>
 
             <div className="font-ui pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-[#F4C542]/60 bg-[#790D26]/85 px-3.5 py-1 text-xs font-semibold text-[#FFF9ED]">
-              {activeIndex + 1} / {TRUST_GALLERY_PHOTOS.length}
+              {current + 1} / {total}
             </div>
           </motion.div>
         )}
