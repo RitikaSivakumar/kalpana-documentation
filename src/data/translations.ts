@@ -19,7 +19,7 @@ export const BUSINESS_CONTACT = {
   websiteDisplay: 'www.documentwriterpollachi.com',
   websiteUrl: 'http://www.documentwriterpollachi.com',
   images: {
-    logo: '/images/kalpana-logo.png',
+    logo: '/images/kalpana-logo.png?v=2',
     bniLogo: '/images/bni-logo.png',
     profile: '/images/kalpana-profile.jpg',
   },

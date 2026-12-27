@@ -123,12 +123,12 @@ export default function IntroAnimation({
           aria-modal="true"
           aria-label={t.ariaLabel}
         >
-          {/* Soft cream-to-pure-white center stage so the unmodified logo blends seamlessly */}
+          {/* Warm cream & subtle golden radial stage visible directly through the transparent logo */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 68% 58% at 50% 50%, #FFFFFF 46%, #FFF9ED 82%, #F6E9CE 100%)',
+                'radial-gradient(ellipse 66% 58% at 50% 48%, #FFFDF5 0%, #FFF9ED 54%, #F6E6C2 100%)',
             }}
             aria-hidden="true"
           />
@@ -293,7 +293,7 @@ export default function IntroAnimation({
                 </motion.span>
               ))}
 
-            {/* 3D swirling entrance of unmodified Kalpana Documentation logo */}
+            {/* 3D swirling entrance of transparent Kalpana Documentation logo (zero white background/box) */}
             <motion.div
               initial={
                 prefersReducedMotion
@@ -306,8 +306,12 @@ export default function IntroAnimation({
                 delay: prefersReducedMotion ? 0 : 0.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              style={{ transformStyle: 'preserve-3d', transformOrigin: 'center center' }}
-              className="relative z-10 flex items-center justify-center rounded-2xl bg-[#FFFFFF] px-2 py-2 sm:px-3"
+              style={{
+                transformStyle: 'preserve-3d',
+                transformOrigin: 'center center',
+                filter: 'drop-shadow(0 8px 24px rgba(121, 13, 38, 0.10))',
+              }}
+              className="relative z-10 flex items-center justify-center bg-transparent"
             >
               <img
                 src={BUSINESS_CONTACT.images.logo}
@@ -315,7 +319,7 @@ export default function IntroAnimation({
                 width={400}
                 height={247}
                 draggable={false}
-                className="h-auto w-[250px] select-none object-contain sm:w-[340px] md:w-[400px] lg:w-[440px]"
+                className="h-auto w-[250px] select-none bg-transparent object-contain sm:w-[340px] md:w-[400px] lg:w-[440px]"
               />
             </motion.div>
           </div>
