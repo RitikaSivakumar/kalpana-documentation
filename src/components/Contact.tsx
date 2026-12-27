@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, Globe, MessageCircle, Info, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MessageCircle, Info, CheckCircle2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import MagneticButton from './MagneticButton';
 import SectionBeam from './SectionBeam';
@@ -213,26 +213,6 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
                       className="font-ui mt-1 block break-all font-semibold text-[#282323] hover:text-[#B5123A]"
                     >
                       {BUSINESS_CONTACT.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#F4C542]/60 bg-[#FFF9ED] text-[#790D26]">
-                    <Globe className="h-4 w-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-ui text-xs font-semibold uppercase tracking-wider text-[#790D26]">
-                      {t.websiteLabel}
-                    </p>
-                    <a
-                      href={BUSINESS_CONTACT.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => onPlaySound?.('click')}
-                      className="font-ui mt-1 block break-all font-semibold text-[#B5123A] hover:underline"
-                    >
-                      {BUSINESS_CONTACT.websiteDisplay}
                     </a>
                   </div>
                 </div>
