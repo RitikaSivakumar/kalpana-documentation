@@ -13,9 +13,11 @@ interface LocationsProps {
 
 export default function Locations({ t, onPlaySound }: LocationsProps) {
   return (
-    <section
+    <motion.section
       id="locations"
-      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF] py-24 lg:py-28"
+      onViewportEnter={() => onPlaySound?.('reveal')}
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF] py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="1.5s" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -38,7 +40,7 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
           </p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2" style={{ perspective: '1000px' }}>
+        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2" style={{ perspective: '1000px' }}>
           {t.offices.map((office, idx) => (
             <motion.div
               key={office.id}
@@ -46,7 +48,8 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
               whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.62, delay: idx * 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="glass-sheen flex flex-col justify-between rounded-2xl border border-[#F4C542] bg-[#FFF9ED] p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-goldGlow"
+              onMouseEnter={() => onPlaySound?.('hover')}
+              className="glass-sheen flex flex-col justify-between rounded-2xl border border-[#F4C542] bg-[#FFF9ED] p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-goldGlow sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -106,6 +109,6 @@ export default function Locations({ t, onPlaySound }: LocationsProps) {
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

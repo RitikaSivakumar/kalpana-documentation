@@ -3,25 +3,29 @@ import { Calendar, CheckCircle2 } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import type { Translations } from '../data/translations';
+import type { SoundEffect } from '../hooks/useSound';
 
 interface AboutProps {
   t: Translations['about'];
+  onPlaySound?: (effect: SoundEffect) => void;
 }
 
 /**
  * About Us section — focused on practice story and official designations.
  * Does NOT duplicate Prof. C. Kalpana's portrait, qualifications, or logo.
  */
-export default function About({ t }: AboutProps) {
+export default function About({ t, onPlaySound }: AboutProps) {
   return (
-    <section
+    <motion.section
       id="about"
-      className="relative overflow-hidden border-y border-[#F4C542]/40 bg-[#FFF9ED] py-20 lg:py-24"
+      onViewportEnter={() => onPlaySound?.('reveal')}
+      viewport={{ once: true, amount: 0.25 }}
+      className="relative overflow-hidden border-y border-[#F4C542]/40 bg-[#FFF9ED] py-12 sm:py-14 lg:py-16"
     >
       <SectionBeam subtle delay="1s" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Practice Story */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -71,13 +75,13 @@ export default function About({ t }: AboutProps) {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <div className="glass-sheen rounded-2xl border-2 border-[#F4C542] bg-[#FFFFFF] p-7 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-8">
+            <div className="glass-sheen rounded-2xl border-2 border-[#F4C542] bg-[#FFFFFF] p-6 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-7">
               <p className="font-ui text-[11px] font-bold uppercase tracking-[0.16em] text-[#790D26]">
                 {t.designationsLabel}
               </p>
-              <div className="mt-3 h-0.5 w-14 rounded-full bg-[#F4C542]" />
+              <div className="mt-2.5 h-0.5 w-14 rounded-full bg-[#F4C542]" />
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-4 space-y-3">
                 {t.designations.map((role, idx) => (
                   <motion.div
                     key={role}
@@ -85,7 +89,7 @@ export default function About({ t }: AboutProps) {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.35, delay: 0.14 + idx * 0.06 }}
-                    className="flex items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-3 text-sm font-semibold text-[#282323]"
+                    className="flex items-center gap-3 rounded-xl border border-[#F4C542]/50 bg-[#FFF9ED]/70 px-4 py-2.5 text-sm font-semibold text-[#282323]"
                   >
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B5123A]" />
                     <span>{role}</span>
@@ -96,6 +100,6 @@ export default function About({ t }: AboutProps) {
           </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

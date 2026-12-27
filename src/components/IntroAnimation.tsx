@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Music, Volume2, VolumeX } from 'lucide-react';
 import FloatingParticles from './FloatingParticles';
 import { BUSINESS_CONTACT, type Translations } from '../data/translations';
 import type { Language } from '../hooks/useLanguage';
@@ -9,11 +8,7 @@ import type { SoundEffect } from '../hooks/useSound';
 interface IntroAnimationProps {
   t: Translations['intro'];
   language: Language;
-  soundEnabled: boolean;
-  ambientEnabled: boolean;
-  onToggleSound: () => void;
-  onToggleAmbient: () => void;
-  onPlaySound?: (effect: SoundEffect, force?: boolean) => void;
+  onPlaySound?: (effect: SoundEffect) => void;
 }
 
 const SESSION_KEY = 'kalpana_doc_intro_shown';
@@ -54,10 +49,6 @@ function FourPointSparkle({ size }: { size: number }) {
 export default function IntroAnimation({
   t,
   language,
-  soundEnabled,
-  ambientEnabled,
-  onToggleSound,
-  onToggleAmbient,
   onPlaySound,
 }: IntroAnimationProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -71,6 +62,7 @@ export default function IntroAnimation({
   });
 
   const dismiss = () => {
+    onPlaySound?.('click');
     setVisible(false);
     try {
       window.sessionStorage.setItem(SESSION_KEY, 'true');
@@ -98,14 +90,6 @@ export default function IntroAnimation({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, prefersReducedMotion]);
-
-  const handleSoundToggle = () => {
-    const turningOn = !soundEnabled;
-    onToggleSound();
-    if (turningOn) {
-      window.setTimeout(() => onPlaySound?.('intro', true), 80);
-    }
-  };
 
   // Safe reveal units: letter-by-letter for English, word-by-word for Tamil conjunct safety
   const brandTokens = language === 'ta' ? t.brandName.split(' ') : Array.from(t.brandName);
@@ -140,55 +124,7 @@ export default function IntroAnimation({
           <div className="golden-bar-shimmer pointer-events-none absolute inset-x-0 top-0 h-1" aria-hidden="true" />
           <div className="golden-bar-shimmer pointer-events-none absolute inset-x-0 bottom-0 h-1" aria-hidden="true" />
 
-          {/* Top-Left Sound ON/OFF + Optional Ambient Music Controls */}
-          <div className="absolute left-4 top-5 z-20 flex flex-wrap items-center gap-2 sm:left-6 sm:top-6">
-            <motion.button
-              type="button"
-              onClick={handleSoundToggle}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'}
-              className={`font-ui inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors sm:px-3.5 sm:text-xs ${
-                soundEnabled
-                  ? 'border-[#B5123A] bg-[#B5123A] text-[#F4C542]'
-                  : 'border-[#F4C542] bg-[#FFF9ED]/90 text-[#790D26] hover:bg-[#F4C542]/35'
-              }`}
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-              <span className="hidden sm:inline">
-                {language === 'ta'
-                  ? soundEnabled
-                    ? 'ஒலி: இயக்கம்'
-                    : 'ஒலி: நிறுத்தம்'
-                  : soundEnabled
-                    ? 'Sound On'
-                    : 'Sound Off'}
-              </span>
-            </motion.button>
-
-            <motion.button
-              type="button"
-              onClick={onToggleAmbient}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              aria-pressed={ambientEnabled}
-              aria-label={ambientEnabled ? 'Pause ambient music' : 'Play ambient music'}
-              title={language === 'ta' ? 'மென்மையான பின்னணி இசை' : 'Optional ambient music'}
-              className={`font-ui inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-colors sm:px-3.5 sm:text-xs ${
-                ambientEnabled
-                  ? 'border-[#790D26] bg-[#790D26] text-[#F4C542]'
-                  : 'border-[#F4C542]/80 bg-[#FFF9ED]/90 text-[#790D26] hover:bg-[#F4C542]/35'
-              }`}
-            >
-              <Music className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">
-                {language === 'ta' ? 'இசை' : 'Ambient'}
-              </span>
-            </motion.button>
-          </div>
-
-          {/* Top-Right Skip Intro Control */}
+          {/* Top-Right Skip Intro Control (all visible sound/music icons removed) */}
           <motion.button
             type="button"
             onClick={dismiss}

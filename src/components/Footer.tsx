@@ -43,8 +43,8 @@ export default function Footer({
     >
       <div className="golden-bar-shimmer h-1.5 w-full" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -64,7 +64,7 @@ export default function Footer({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => onPlaySound?.('click')}
+              onClick={() => onPlaySound?.('whatsapp')}
               className="font-ui mt-5 inline-flex items-center gap-2 rounded-full border border-[#F4C542] bg-[#B5123A] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#F4C542] hover:text-[#282323]"
             >
               <MessageCircle className="icon-float h-4 w-4" />
@@ -201,7 +201,7 @@ export default function Footer({
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="font-ui mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#F4C542]/30 pt-6 text-xs text-[#FFF9ED]/80 sm:flex-row"
+          className="font-ui mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#F4C542]/30 pt-5 text-xs text-[#FFF9ED]/80 sm:flex-row"
         >
           <p className="text-center sm:text-left">{t.copyright}</p>
           <motion.button

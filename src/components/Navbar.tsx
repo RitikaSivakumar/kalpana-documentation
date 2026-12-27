@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Volume2, VolumeX, Music } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -10,10 +10,6 @@ import type { SoundEffect } from '../hooks/useSound';
 interface NavbarProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
-  soundEnabled: boolean;
-  ambientEnabled: boolean;
-  onToggleSound: () => void;
-  onToggleAmbient: () => void;
   onPlaySound: (effect: SoundEffect) => void;
   t: Translations['nav'];
   brandName: string;
@@ -40,10 +36,6 @@ const SECTION_IDS = [
 export default function Navbar({
   language,
   onLanguageChange,
-  soundEnabled,
-  ambientEnabled,
-  onToggleSound,
-  onToggleAmbient,
   onPlaySound,
   t,
   brandName,
@@ -181,57 +173,8 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* RIGHT SIDE: Controls + Primary Transparent Kalpana Documentation Logo */}
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <motion.button
-            type="button"
-            onClick={onToggleAmbient}
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.94 }}
-            aria-pressed={ambientEnabled}
-            aria-label={ambientEnabled ? 'Pause ambient music' : 'Play ambient music'}
-            title={
-              ambientEnabled
-                ? language === 'ta'
-                  ? 'பின்னணி இசையை நிறுத்த'
-                  : 'Ambient music ON (click to pause)'
-                : language === 'ta'
-                  ? 'மென்மையான பின்னணி இசையை இயக்க'
-                  : 'Ambient music OFF (optional)'
-            }
-            className={`hidden h-8 w-8 items-center justify-center rounded-full border transition-colors sm:inline-flex ${
-              ambientEnabled
-                ? 'border-[#790D26] bg-[#790D26] text-[#F4C542]'
-                : 'border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] hover:bg-[#F4C542]/30'
-            }`}
-          >
-            <Music className="h-3.5 w-3.5" />
-          </motion.button>
-
-          <motion.button
-            type="button"
-            onClick={onToggleSound}
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.94 }}
-            aria-label={soundEnabled ? 'Mute UI sounds' : 'Enable UI sounds'}
-            title={
-              soundEnabled
-                ? language === 'ta'
-                  ? 'ஒலியை நிறுத்த'
-                  : 'Sound ON (click to mute)'
-                : language === 'ta'
-                  ? 'மென்மையான ஒலியை இயக்க'
-                  : 'Sound OFF (click to enable)'
-            }
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
-              soundEnabled
-                ? 'border-[#B5123A] bg-[#B5123A] text-[#F4C542]'
-                : 'border-[#F4C542] bg-[#FFF9ED] text-[#790D26] hover:bg-[#F4C542]/30'
-            }`}
-          >
-            {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-          </motion.button>
-
+        {/* RIGHT SIDE: Language Switcher + Primary Transparent Kalpana Documentation Logo */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <div className="hidden md:block">
             <LanguageSwitcher language={language} onChange={handleLangChange} />
           </div>

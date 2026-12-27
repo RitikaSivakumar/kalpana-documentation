@@ -25,7 +25,7 @@ export default function WhatsAppButton({
       rel="noopener noreferrer"
       aria-label={tooltip}
       title={tooltip}
-      onClick={() => onPlaySound?.('click')}
+      onClick={() => onPlaySound?.('whatsapp')}
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.94 }}
       className="wa-pulse-ring fixed bottom-5 right-5 z-40 group flex items-center gap-2 rounded-full border-2 border-[#F4C542] bg-[#B5123A] px-4 py-3 text-[#FFFFFF] shadow-elevated transition-colors hover:bg-[#790D26]"

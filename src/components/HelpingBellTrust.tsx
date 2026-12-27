@@ -9,6 +9,7 @@ import {
 import GoldenDivider from './GoldenDivider';
 import SectionBeam from './SectionBeam';
 import type { Translations } from '../data/translations';
+import type { SoundEffect } from '../hooks/useSound';
 
 export interface TrustGalleryPhoto {
   src: string;
@@ -25,6 +26,7 @@ const TRUST_GALLERY_PHOTOS: TrustGalleryPhoto[] = [];
 
 interface HelpingBellTrustProps {
   t: Translations['trust'];
+  onPlaySound?: (effect: SoundEffect) => void;
 }
 
 const INITIATIVE_ICONS = {
@@ -39,13 +41,15 @@ const INITIATIVE_ICONS = {
  * Intentionally uses open typography and delicate golden hairlines (no cards or boxed containers)
  * to remain visually distinct from Kalpana Documentation's commercial services.
  */
-export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
+export default function HelpingBellTrust({ t, onPlaySound }: HelpingBellTrustProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section
+    <motion.section
       id="helping-bell-trust"
-      className="relative overflow-hidden border-y border-[#F4C542]/55 bg-[#FFFFFF] py-24 lg:py-28"
+      onViewportEnter={() => onPlaySound?.('reveal')}
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative overflow-hidden border-y border-[#F4C542]/55 bg-[#FFFFFF] py-12 sm:py-14 lg:py-16"
       style={{
         background:
           'linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 48%, #FFFFFF 100%)',
@@ -82,7 +86,7 @@ export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
         </motion.div>
 
         {/* Full-Width Open Editorial Initiatives List — NO cards, NO boxes, NO bordered containers */}
-        <div className="mt-16 border-t border-[#F4C542]/55">
+        <div className="mt-9 border-t border-[#F4C542]/55">
           {t.initiatives.map((initiative, idx) => {
             const Icon = INITIATIVE_ICONS[initiative.id];
             return (
@@ -98,7 +102,8 @@ export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
                   delay: idx * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group grid grid-cols-1 items-start gap-4 border-b border-[#F4C542]/45 py-8 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-10"
+                onMouseEnter={() => onPlaySound?.('hover')}
+                className="group grid grid-cols-1 items-start gap-3 border-b border-[#F4C542]/45 py-5 transition-colors duration-300 md:grid-cols-12 md:gap-8 md:py-6"
               >
                 {/* Minimal Icon + Initiative Heading (No card/box) */}
                 <div className="flex items-start gap-4 md:col-span-5">
@@ -128,7 +133,7 @@ export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-16"
+          className="mt-10"
         >
           <div className="flex flex-col items-center text-center">
             <h3 className="font-heading text-2xl font-bold text-[#790D26] sm:text-[1.65rem]">
@@ -152,6 +157,7 @@ export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
                     delay: idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
+                  onMouseEnter={() => onPlaySound?.('gallery')}
                   className="group overflow-hidden"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#FFF9ED]">
@@ -192,11 +198,11 @@ export default function HelpingBellTrust({ t }: HelpingBellTrustProps) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="font-ui mx-auto mt-12 max-w-2xl border-t border-[#F4C542]/40 pt-6 text-center text-xs leading-relaxed text-[#790D26]/85 sm:text-[13px]"
+          className="font-ui mx-auto mt-8 max-w-2xl border-t border-[#F4C542]/40 pt-4 text-center text-xs leading-relaxed text-[#790D26]/85 sm:text-[13px]"
         >
           {t.separationNote}
         </motion.p>
       </div>
-    </section>
+    </motion.section>
   );
 }

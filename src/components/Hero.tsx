@@ -75,8 +75,8 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
           'radial-gradient(ellipse 62% 85% at 78% 42%, #FFF9ED 0%, #FFFBF4 48%, #FFFFFF 100%)',
       }}
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pb-20 lg:pt-16">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8 lg:pb-14 lg:pt-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column — Service Coverage Badge, Letter-by-letter Heading & CTAs */}
           <div className="lg:col-span-6">
             <motion.div
@@ -241,8 +241,8 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
           </motion.div>
         </div>
 
-        {/* Achievement Highlights — Positioned Directly Below Profile Content */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-3 lg:gap-6">
+        {/* Achievement Highlights — Compact strip directly below profile content */}
+        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-3 lg:gap-5">
           {t.achievements.map((item, idx) => {
             const isCenter = item.id === 'rank';
             const Icon =
@@ -264,7 +264,8 @@ export default function Hero({ language, t, onPlaySound }: HeroProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-                className={`group flex items-center gap-4 rounded-2xl border-2 px-5 py-5 transition-shadow duration-300 sm:px-6 ${
+                onMouseEnter={() => onPlaySound?.('hover')}
+                className={`group flex items-center gap-3.5 rounded-2xl border-2 px-4 py-4 transition-shadow duration-300 sm:px-5 ${
                   isCenter
                     ? 'border-[#F4C542] bg-gradient-to-br from-[#790D26] to-[#B5123A] text-[#FFFFFF] shadow-elevated hover:shadow-[0_18px_40px_rgba(121,13,38,0.28)]'
                     : 'border-[#F4C542]/85 bg-[#FFF9ED] text-[#282323] shadow-soft hover:shadow-goldGlow'

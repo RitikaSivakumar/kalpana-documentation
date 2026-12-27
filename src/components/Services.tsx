@@ -21,9 +21,11 @@ interface ServicesProps {
  */
 export default function Services({ language, t, onPlaySound }: ServicesProps) {
   return (
-    <section
+    <motion.section
       id="services"
-      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF] py-24 lg:py-28"
+      onViewportEnter={() => onPlaySound?.('reveal')}
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative overflow-hidden border-b border-[#F4C542]/40 bg-[#FFFFFF] py-12 sm:py-14 lg:py-16"
     >
       {/* Subtle decorative cream radial backdrop & moving golden light beam */}
       <SectionBeam delay="2s" />
@@ -62,7 +64,7 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
         </motion.div>
 
         {/* Exactly Three Premium Animated Service Category Cards */}
-        <div className="mt-16 grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-9">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {SERVICE_CATEGORIES.map((category, index) => (
             <div
               key={category.id}
@@ -85,6 +87,6 @@ export default function Services({ language, t, onPlaySound }: ServicesProps) {
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

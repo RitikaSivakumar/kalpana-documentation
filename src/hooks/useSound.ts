@@ -1,133 +1,100 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-
-const SOUND_STORAGE_KEY = 'kalpana_doc_sound_enabled';
-const AMBIENT_STORAGE_KEY = 'kalpana_doc_ambient_enabled';
+import { useCallback, useEffect, useRef } from 'react';
 
 export type SoundEffect =
   | 'intro'
   | 'sparkle'
   | 'nav'
   | 'click'
+  | 'hover'
   | 'card'
+  | 'whatsapp'
   | 'lang'
+  | 'reveal'
+  | 'gallery'
   | 'success';
 
-function getStoredBool(key: string): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(key) === 'true';
-  } catch {
-    return false;
-  }
-}
+// Per-effect minimum cooldown (ms) to prevent overlapping or excessive sound spam
+const COOLDOWN_MS: Record<SoundEffect, number> = {
+  intro: 2500,
+  sparkle: 2000,
+  nav: 120,
+  click: 90,
+  hover: 380,
+  card: 260,
+  whatsapp: 260,
+  lang: 220,
+  reveal: 950,
+  gallery: 360,
+  success: 400,
+};
 
 /**
- * Synthesizes ultra-soft, original UI sounds and optional ambient pad music
- * via the Web Audio API. Strictly respects browser autoplay policies:
- * never initializes or plays audio without explicit user interaction / opt-in.
+ * Silent-by-default Web Audio API micro-sound engine (no background music, no visible toggles).
+ * Strictly respects browser autoplay policies: only unlocks AudioContext after the visitor's
+ * first real interaction (pointerdown / keydown), throttles every effect to prevent overlap,
+ * and gracefully no-ops if Web Audio is unavailable or restricted.
  */
 export function useSound() {
-  const [soundEnabled, setSoundEnabledState] = useState<boolean>(() =>
-    getStoredBool(SOUND_STORAGE_KEY)
-  );
-  const [ambientEnabled, setAmbientEnabledState] = useState<boolean>(() =>
-    getStoredBool(AMBIENT_STORAGE_KEY)
-  );
-
   const ctxRef = useRef<AudioContext | null>(null);
-  const ambientNodesRef = useRef<{
-    gain: GainNode;
-    oscs: OscillatorNode[];
-    lfo: OscillatorNode;
-  } | null>(null);
+  const unlockedRef = useRef(false);
+  const lastPlayedRef = useRef<Partial<Record<SoundEffect, number>>>({});
+  const lastGlobalRef = useRef(0);
 
-  const ensureContext = useCallback((): AudioContext | null => {
+  const ensureUnlockedContext = useCallback((): AudioContext | null => {
     if (typeof window === 'undefined') return null;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!ctxRef.current) {
-      ctxRef.current = new AudioCtx();
-    }
-    if (ctxRef.current.state === 'suspended') {
-      ctxRef.current.resume().catch(() => {
-        // Browser blocked resume until direct gesture
-      });
-    }
-    return ctxRef.current;
-  }, []);
-
-  const stopAmbientPad = useCallback(() => {
-    const nodes = ambientNodesRef.current;
-    const ctx = ctxRef.current;
-    if (!nodes || !ctx) return;
+    if (!unlockedRef.current) return null;
 
     try {
-      const now = ctx.currentTime;
-      nodes.gain.gain.cancelScheduledValues(now);
-      nodes.gain.gain.setValueAtTime(nodes.gain.gain.value, now);
-      nodes.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-      window.setTimeout(() => {
-        try {
-          nodes.oscs.forEach((o) => o.stop());
-          nodes.lfo.stop();
-          nodes.gain.disconnect();
-        } catch {
-          // Already stopped
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return null;
+
+      if (!ctxRef.current) {
+        ctxRef.current = new AudioCtx();
+      }
+      if (ctxRef.current.state === 'suspended') {
+        ctxRef.current.resume().catch(() => {
+          // Silently ignore browser audio restrictions
+        });
+      }
+      return ctxRef.current.state === 'running' ? ctxRef.current : null;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  // Unlock audio cleanly on the very first real user interaction
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const unlock = () => {
+      if (unlockedRef.current) return;
+      unlockedRef.current = true;
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!ctxRef.current) {
+          ctxRef.current = new AudioCtx();
         }
-      }, 650);
-    } catch {
-      // Ignore teardown errors
-    }
-    ambientNodesRef.current = null;
+        if (ctxRef.current.state === 'suspended') {
+          ctxRef.current.resume().catch(() => {});
+        }
+      } catch {
+        // Gracefully ignore restricted environments
+      }
+    };
+
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    window.addEventListener('keydown', unlock, { once: true, passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
   }, []);
-
-  const startAmbientPad = useCallback(() => {
-    const ctx = ensureContext();
-    if (!ctx || ambientNodesRef.current) return;
-
-    try {
-      const masterGain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(480, ctx.currentTime);
-
-      // Gentle breathing filter LFO
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      lfo.type = 'sine';
-      lfo.frequency.setValueAtTime(0.11, ctx.currentTime);
-      lfoGain.gain.setValueAtTime(140, ctx.currentTime);
-      lfo.connect(lfoGain);
-      lfoGain.connect(filter.frequency);
-
-      // Warm sustained C major add9 ambient drone (extremely quiet & refined)
-      const freqs = [130.81, 196.0, 261.63, 293.66];
-      const oscs = freqs.map((f, i) => {
-        const osc = ctx.createOscillator();
-        const voiceGain = ctx.createGain();
-        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(f, ctx.currentTime);
-        voiceGain.gain.setValueAtTime(i === 0 ? 0.28 : 0.14, ctx.currentTime);
-        osc.connect(voiceGain);
-        voiceGain.connect(filter);
-        osc.start();
-        return osc;
-      });
-
-      masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      masterGain.gain.linearRampToValueAtTime(0.022, ctx.currentTime + 1.8);
-
-      filter.connect(masterGain);
-      masterGain.connect(ctx.destination);
-      lfo.start();
-
-      ambientNodesRef.current = { gain: masterGain, oscs, lfo };
-    } catch {
-      // Ignore Web Audio errors on restricted devices
-    }
-  }, [ensureContext]);
 
   const playTone = useCallback(
     (
@@ -138,139 +105,109 @@ export function useSound() {
       delay = 0,
       endFrequency?: number
     ) => {
-      const ctx = ensureContext();
-      if (!ctx || ctx.state !== 'running') return;
+      const ctx = ensureUnlockedContext();
+      if (!ctx) return;
 
-      const now = ctx.currentTime + delay;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
 
-      osc.type = type;
-      osc.frequency.setValueAtTime(frequency, now);
-      if (endFrequency) {
-        osc.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+        osc.type = type;
+        osc.frequency.setValueAtTime(frequency, now);
+        if (endFrequency) {
+          osc.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+        }
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch {
+        // Never break UI if audio scheduling fails
       }
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.linearRampToValueAtTime(volume, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + duration + 0.03);
     },
-    [ensureContext]
+    [ensureUnlockedContext]
   );
 
   const playSound = useCallback(
-    (effect: SoundEffect, force = false) => {
-      if (!soundEnabled && !force) return;
+    (effect: SoundEffect) => {
+      if (!unlockedRef.current) return;
+
+      const nowMs = Date.now();
+      // Global tiny guard against overlapping simultaneous sounds
+      if (effect !== 'intro' && nowMs - lastGlobalRef.current < 75) return;
+
+      const lastEffect = lastPlayedRef.current[effect] ?? 0;
+      if (nowMs - lastEffect < COOLDOWN_MS[effect]) return;
+
+      lastPlayedRef.current[effect] = nowMs;
+      lastGlobalRef.current = nowMs;
 
       switch (effect) {
         case 'intro':
-          // Soft warm cinematic opening swell & harmonic chord
-          playTone(261.63, 1.1, 0.018, 'sine', 0, 293.66);
-          playTone(392.0, 0.95, 0.02, 'sine', 0.12);
-          playTone(523.25, 1.0, 0.024, 'sine', 0.26);
-          playTone(659.25, 1.1, 0.02, 'triangle', 0.42);
-          playTone(783.99, 1.2, 0.016, 'sine', 0.58);
+          playTone(261.63, 0.9, 0.014, 'sine', 0, 293.66);
+          playTone(392.0, 0.85, 0.016, 'sine', 0.12);
+          playTone(523.25, 0.95, 0.018, 'sine', 0.25);
           break;
         case 'sparkle':
-          // Airy golden crystalline sparkle burst as logo lands
-          playTone(1046.5, 0.42, 0.016, 'sine', 0);
-          playTone(1318.5, 0.48, 0.014, 'sine', 0.06);
-          playTone(1567.98, 0.55, 0.012, 'triangle', 0.12);
-          playTone(2093.0, 0.65, 0.008, 'sine', 0.19);
+          playTone(1046.5, 0.36, 0.012, 'sine', 0);
+          playTone(1318.5, 0.42, 0.01, 'sine', 0.06);
+          playTone(1567.98, 0.48, 0.009, 'triangle', 0.12);
           break;
         case 'nav':
-          // Delicate soft transition tick
-          playTone(620, 0.075, 0.02, 'sine', 0, 740);
+          playTone(620, 0.06, 0.014, 'sine', 0, 740);
           break;
         case 'click':
-          // Muted crisp tactile tap
-          playTone(460, 0.055, 0.024, 'triangle', 0, 320);
+          playTone(460, 0.05, 0.018, 'triangle', 0, 320);
+          break;
+        case 'hover':
+          // Whisper-soft hover tick
+          playTone(760, 0.04, 0.007, 'sine', 0, 820);
           break;
         case 'card':
-          // Airy subtle bell chime
-          playTone(587.33, 0.18, 0.02, 'sine', 0);
-          playTone(880, 0.26, 0.012, 'sine', 0.045);
+          playTone(587.33, 0.15, 0.014, 'sine', 0);
+          playTone(880, 0.2, 0.009, 'sine', 0.045);
+          break;
+        case 'whatsapp':
+          // Warm, friendly gentle two-tone chime
+          playTone(587.33, 0.12, 0.018, 'sine', 0);
+          playTone(783.99, 0.19, 0.016, 'sine', 0.065);
           break;
         case 'lang':
-          // Smooth two-note switch chime
-          playTone(493.88, 0.11, 0.024, 'sine', 0);
-          playTone(659.25, 0.17, 0.022, 'sine', 0.06);
+          playTone(493.88, 0.095, 0.017, 'sine', 0);
+          playTone(659.25, 0.14, 0.016, 'sine', 0.055);
+          break;
+        case 'reveal':
+          // Ultra-gentle airy shimmer for section reveal
+          playTone(523.25, 0.22, 0.007, 'sine', 0, 587.33);
+          break;
+        case 'gallery':
+          playTone(659.25, 0.14, 0.011, 'sine', 0, 783.99);
           break;
         case 'success':
-          // Gentle ascending confirmation chime
-          playTone(523.25, 0.18, 0.026, 'sine', 0);
-          playTone(659.25, 0.2, 0.024, 'sine', 0.09);
-          playTone(1046.5, 0.34, 0.02, 'triangle', 0.18);
+          playTone(523.25, 0.15, 0.02, 'sine', 0);
+          playTone(659.25, 0.18, 0.018, 'sine', 0.08);
+          playTone(1046.5, 0.28, 0.014, 'triangle', 0.16);
           break;
       }
     },
-    [soundEnabled, playTone]
+    [playTone]
   );
-
-  const toggleSound = useCallback(() => {
-    setSoundEnabledState((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(SOUND_STORAGE_KEY, String(next));
-      } catch {
-        // Ignore storage errors
-      }
-      if (next) {
-        const ctx = ensureContext();
-        if (ctx) {
-          window.setTimeout(() => playSound('lang', true), 45);
-        }
-      } else {
-        stopAmbientPad();
-        setAmbientEnabledState(false);
-        try {
-          window.localStorage.setItem(AMBIENT_STORAGE_KEY, 'false');
-        } catch {
-          // Ignore storage errors
-        }
-      }
-      return next;
-    });
-  }, [ensureContext, playSound, stopAmbientPad]);
-
-  const toggleAmbient = useCallback(() => {
-    setAmbientEnabledState((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(AMBIENT_STORAGE_KEY, String(next));
-      } catch {
-        // Ignore storage errors
-      }
-      if (next) {
-        setSoundEnabledState(true);
-        try {
-          window.localStorage.setItem(SOUND_STORAGE_KEY, 'true');
-        } catch {
-          // Ignore storage errors
-        }
-        startAmbientPad();
-      } else {
-        stopAmbientPad();
-      }
-      return next;
-    });
-  }, [startAmbientPad, stopAmbientPad]);
 
   useEffect(() => {
     return () => {
-      stopAmbientPad();
       if (ctxRef.current) {
         ctxRef.current.close().catch(() => {});
         ctxRef.current = null;
       }
     };
-  }, [stopAmbientPad]);
+  }, []);
 
-  return { soundEnabled, ambientEnabled, toggleSound, toggleAmbient, playSound };
+  return { playSound };
 }

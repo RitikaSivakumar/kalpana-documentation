@@ -151,6 +151,7 @@ export default function ServiceCard({
       <motion.article
         ref={cardRef}
         id={category.id}
+        onMouseEnter={() => onPlaySound?.('hover')}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={
@@ -162,7 +163,7 @@ export default function ServiceCard({
                 transformStyle: 'preserve-3d',
               }
         }
-        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 p-7 transition-shadow duration-300 sm:p-9 ${
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 transition-shadow duration-300 sm:p-7 ${
           isHighlighted
             ? 'border-[#F4C542] bg-gradient-to-br from-[#790D26] via-[#6B0A21] to-[#4F0618] text-[#FFFFFF] shadow-elevated hover:shadow-[0_22px_50px_rgba(121,13,38,0.3),0_0_0_1px_rgba(244,197,66,0.85)]'
             : isCream
@@ -283,12 +284,12 @@ export default function ServiceCard({
         </div>
 
         {/* Magnetic WhatsApp Enquiry CTA */}
-        <div className="relative z-10 mt-9 border-t border-current/10 pt-6">
+        <div className="relative z-10 mt-6 border-t border-current/10 pt-5">
           <MagneticButton
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => onPlaySound?.('click')}
+            onClick={() => onPlaySound?.('whatsapp')}
             strength={0.14}
             className={`font-ui inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold tracking-wide transition-colors ${
               isHighlighted

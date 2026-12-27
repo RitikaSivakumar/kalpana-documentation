@@ -17,10 +17,6 @@ import type { Translations } from '../data/translations';
 interface HomeProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
-  soundEnabled: boolean;
-  ambientEnabled: boolean;
-  onToggleSound: () => void;
-  onToggleAmbient: () => void;
   onPlaySound: (effect: SoundEffect) => void;
   t: Translations;
 }
@@ -28,10 +24,6 @@ interface HomeProps {
 export default function Home({
   language,
   onLanguageChange,
-  soundEnabled,
-  ambientEnabled,
-  onToggleSound,
-  onToggleAmbient,
   onPlaySound,
   t,
 }: HomeProps) {
@@ -42,22 +34,17 @@ export default function Home({
       <Navbar
         language={language}
         onLanguageChange={onLanguageChange}
-        soundEnabled={soundEnabled}
-        ambientEnabled={ambientEnabled}
-        onToggleSound={onToggleSound}
-        onToggleAmbient={onToggleAmbient}
         onPlaySound={onPlaySound}
         t={t.nav}
         brandName={t.intro.brandName}
       />
 
-      {/* Subtle fade transition when switching English <-> Tamil */}
       <main>
         <Hero language={language} t={t.hero} onPlaySound={onPlaySound} />
-        <About t={t.about} />
+        <About t={t.about} onPlaySound={onPlaySound} />
         <Services language={language} t={t.services} onPlaySound={onPlaySound} />
-        <WhyChooseUs t={t.whyUs} />
-        <HelpingBellTrust t={t.trust} />
+        <WhyChooseUs t={t.whyUs} onPlaySound={onPlaySound} />
+        <HelpingBellTrust t={t.trust} onPlaySound={onPlaySound} />
         <Locations t={t.locations} onPlaySound={onPlaySound} />
         <Contact language={language} t={t.contact} onPlaySound={onPlaySound} />
       </main>

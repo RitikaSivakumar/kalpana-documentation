@@ -111,7 +111,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
             .filter(Boolean)
             .join('\n');
 
-    onPlaySound?.('success');
+    onPlaySound?.('whatsapp');
     const url = `https://wa.me/${BUSINESS_CONTACT.primaryWhatsapp}?text=${encodeURIComponent(
       composed
     )}`;
@@ -120,7 +120,12 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#FFF9ED] py-24 lg:py-28">
+    <motion.section
+      id="contact"
+      onViewportEnter={() => onPlaySound?.('reveal')}
+      viewport={{ once: true, amount: 0.2 }}
+      className="relative overflow-hidden bg-[#FFF9ED] py-12 sm:py-14 lg:py-16"
+    >
       <SectionBeam subtle delay="2.5s" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -142,7 +147,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
           </p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Direct Mobile, Email & Website (Branch landlines remain solely in Office Branches) */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -151,7 +156,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <div className="glass-sheen h-full rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-7 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-8">
+            <div className="glass-sheen h-full rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-6 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-7">
               <h3 className="font-heading text-2xl font-bold text-[#B5123A]">
                 {t.directInfoTitle}
               </h3>
@@ -231,7 +236,7 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-sheen rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-7 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-8"
+              className="glass-sheen rounded-2xl border border-[#F4C542] bg-[#FFFFFF] p-6 shadow-soft transition-shadow duration-300 hover:shadow-goldGlow sm:p-7"
             >
               <h3 className="font-heading text-2xl font-bold text-[#B5123A]">{t.formTitle}</h3>
               <p className="mt-2 text-sm text-[#282323]/80">{t.formSubtitle}</p>
@@ -408,6 +413,6 @@ export default function Contact({ language, t, onPlaySound }: ContactProps) {
           </motion.div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
