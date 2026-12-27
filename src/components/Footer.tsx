@@ -185,6 +185,18 @@ export default function Footer({
                   +91 {BUSINESS_CONTACT.primaryMobileDisplay}
                 </a>
               </div>
+              {BUSINESS_CONTACT.additionalMobiles.map((m) => (
+                <div key={m.tel} className="group flex items-center gap-2.5">
+                  <Phone className="h-4 w-4 shrink-0 text-[#F4C542]/85 transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6" />
+                  <a
+                    href={`tel:${m.tel}`}
+                    onClick={() => onPlaySound?.('click')}
+                    className="transition-all duration-200 hover:translate-x-0.5 hover:text-[#F4C542]"
+                  >
+                    +91 {m.display}
+                  </a>
+                </div>
+              ))}
               <div className="group flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#F4C542] transition-transform duration-200 group-hover:scale-110" />
                 <a

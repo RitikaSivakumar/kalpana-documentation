@@ -81,9 +81,11 @@
 
   /* Smooth anchor offset for sticky header */
   section[id],
-  article[id='real-estate'],
   article[id='documentation'],
-  article[id='legal-works'] {
+  article[id='real-estate'],
+  article[id='legal-works'],
+  div[id='domestic-real-estate'],
+  div[id='commercial-real-estate'] {
     scroll-margin-top: 96px;
   }
 

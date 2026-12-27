@@ -37,8 +37,8 @@ export function useLanguage() {
     document.body.classList.add(language === 'ta' ? 'lang-ta' : 'lang-en');
     document.title =
       language === 'ta'
-        ? 'கல்பனா டாக்குமெண்டேஷன் | பொள்ளாச்சி ரியல் எஸ்டேட், ஆவணப் பணிகள் & 100+ சட்டப் பணிகள்'
-        : 'Kalpana Documentation | Real Estate Services, Documentation Works & 100+ Legal Works';
+        ? 'கல்பனா டாக்குமெண்டேஷன் | பொள்ளாச்சி ஆவணப் பணிகள், ரியல் எஸ்டேட் சேவைகள் & 100+ சட்டப் பணிகள்'
+        : 'Kalpana Documentation | Documentation Works, Real Estate Services & 100+ Legal Works';
   }, [language]);
 
   return {

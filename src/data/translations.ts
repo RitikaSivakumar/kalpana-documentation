@@ -9,7 +9,6 @@ export const BUSINESS_CONTACT = {
   primaryWhatsapp: '919344247126',
   additionalMobiles: [
     { display: '96552 91143', tel: '+919655291143' },
-    { display: '95972 47126', tel: '+919597247126' },
   ],
   officePhones: [
     { label: 'Pollachi', display: '04259 – 296326', tel: '04259296326' },
@@ -77,9 +76,19 @@ export interface Translations {
     eyebrow: string;
     heading: string;
     subtitle: string;
+    primaryFocusBadge: string;
     highlightedBadge: string;
     countLabel: string;
     enquireBtn: string;
+    enquireDocumentationBtn: string;
+    enquireRealEstateBtn: string;
+    enquireDivisionBtn: string;
+    enquireLoanBtn: string;
+    bankLoanLabel: string;
+    expandAll: string;
+    collapseAll: string;
+    servicesCountSuffix: string;
+    divisionPrefix: string;
   };
   whyUs: {
     eyebrow: string;
@@ -194,15 +203,15 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       eyebrow: 'SERVICES ALL OVER TAMIL NADU • EST. 2010',
-      heading: 'Trusted Real Estate, Documentation & Legal Works',
+      heading: 'Trusted Documentation, Real Estate & Legal Works',
       description:
-        'Orderly property documentation, stamp paper preparation, registrations, and dependable legal assistance tailored for individuals, families, and landowners.',
+        'Orderly documentation works, stamp paper preparation, registrations, real estate services, and dependable legal assistance tailored for individuals, families, and landowners.',
       exploreBtn: 'Explore Services',
       contactBtn: 'Contact Us',
       servingBadge: 'Serving Since 2010',
       roleBadge: 'Founder & Lead Consultant',
-      founderName: 'Prof. C. Kalpana',
-      portraitAlt: 'Prof. C. Kalpana — Founder, Kalpana Documentation',
+      founderName: 'Prof. Kalpana C',
+      portraitAlt: 'Prof. Kalpana C — Founder, Kalpana Documentation',
       achievements: [
         {
           id: 'completed',
@@ -226,11 +235,11 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'Our Story',
       heading: 'Guided by Experience & Integrity',
       paragraphs: [
-        'Founded in 2010 by Prof. C. Kalpana, our practice brings together academic rigour, legal understanding, and hands-on familiarity with regional revenue and registration offices.',
+        'Founded in 2010 by Prof. Kalpana C, our practice brings together academic rigour, legal understanding, and hands-on familiarity with regional revenue and registration offices.',
         'Every file is prepared carefully so clients understand required records, regulatory steps, and realistic timelines without unnecessary confusion or repeat visits.',
       ],
       founderLabel: 'Founder & Lead Consultant',
-      founderName: 'Prof. C. Kalpana',
+      founderName: 'Prof. Kalpana C',
       establishedLabel: 'Practice Established',
       establishedValue: '2010',
       designationsLabel: 'Official Designations',
@@ -245,10 +254,20 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'What We Offer',
       heading: 'Our Services',
       subtitle:
-        'Focused exclusively on Real Estate Services, Documentation Works, and 100+ Legal Works under one roof.',
+        'Documentation Works, Domestic & Commercial Real Estate Services, and 100+ Legal Works under one roof.',
+      primaryFocusBadge: 'Primary Focus',
       highlightedBadge: 'All-in-One Highlight',
       countLabel: 'Legal Works',
       enquireBtn: 'Enquire on WhatsApp',
+      enquireDocumentationBtn: 'Enquire Documentation Works',
+      enquireRealEstateBtn: 'Enquire Real Estate Services',
+      enquireDivisionBtn: 'Enquire This Division',
+      enquireLoanBtn: 'Enquire Loan Facilities',
+      bankLoanLabel: 'Loan Assistance',
+      expandAll: 'Expand All',
+      collapseAll: 'Collapse All',
+      servicesCountSuffix: 'Services',
+      divisionPrefix: 'Division',
     },
     whyUs: {
       eyebrow: 'Service Standards',
@@ -286,7 +305,7 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'Social Welfare & Community Development',
       heading: 'Helping Bell Trust',
       intro:
-        'A dedicated charitable initiative committed to dignity, compassionate care, and lasting community upliftment—operated separately from our commercial real estate and documentation services.',
+        'A dedicated charitable initiative committed to dignity, compassionate care, and lasting community upliftment—operated separately from our commercial documentation and real estate services.',
       initiatives: [
         {
           id: 'elderly',
@@ -362,7 +381,7 @@ export const translations: Record<Language, Translations> = {
         'Reach our mobile desk directly by phone or email for any documentation or legal assistance.',
       directInfoTitle: 'Direct Contact',
       primaryPhoneLabel: 'Primary Mobile & WhatsApp',
-      additionalPhonesLabel: 'Alternate Mobile Numbers',
+      additionalPhonesLabel: 'Alternate Mobile Number',
       emailLabel: 'Email Address',
       websiteLabel: 'Website',
       formTitle: 'Send an Enquiry',
@@ -403,7 +422,7 @@ export const translations: Record<Language, Translations> = {
     footer: {
       tagline: 'Est. 2010 • Pollachi & Anamalai',
       description:
-        'Reliable real estate documentation, stamp paper preparation, and 100+ legal works—offering services all over Tamil Nadu since 2010.',
+        'Reliable documentation works, stamp paper preparation, real estate services, and 100+ legal works—offering services all over Tamil Nadu since 2010.',
       quickLinksTitle: 'Quick Links',
       servicesTitle: 'Service Sections',
       contactTitle: 'Quick Contact',
@@ -436,15 +455,15 @@ export const translations: Record<Language, Translations> = {
     },
     hero: {
       eyebrow: 'தமிழ்நாடு முழுவதும் சேவைகள் • 2010 முதல்',
-      heading: 'நம்பகமான ரியல் எஸ்டேட், ஆவணப் பணிகள் & சட்டப் பணிகள்.',
+      heading: 'நம்பகமான ஆவணப் பணிகள், ரியல் எஸ்டேட் & சட்டப் பணிகள்.',
       description:
-        'தனிநபர்கள், குடும்பங்கள் மற்றும் நில உரிமையாளர்களுக்கான ஒழுங்கமைக்கப்பட்ட சொத்து ஆவணங்கள், முத்திரைத்தாள் தயாரிப்பு, பதிவு மற்றும் சட்ட உதவி.',
+        'தனிநபர்கள், குடும்பங்கள் மற்றும் நில உரிமையாளர்களுக்கான ஒழுங்கமைக்கப்பட்ட ஆவணப் பணிகள், முத்திரைத்தாள் தயாரிப்பு, பதிவு, ரியல் எஸ்டேட் சேவைகள் மற்றும் சட்ட உதவி.',
       exploreBtn: 'சேவைகளைக் காண்க',
       contactBtn: 'தொடர்புக்கு',
       servingBadge: '2010 முதல் சேவையில்',
       roleBadge: 'நிறுவனர் & தலைமை ஆலோசகர்',
-      founderName: 'பேராசிரியர் C. கல்பனா',
-      portraitAlt: 'பேராசிரியர் C. கல்பனா — நிறுவனர், கல்பனா டாக்குமெண்டேஷன்',
+      founderName: 'பேராசிரியர் கல்பனா C',
+      portraitAlt: 'பேராசிரியர் கல்பனா C — நிறுவனர், கல்பனா டாக்குமெண்டேஷன்',
       achievements: [
         {
           id: 'completed',
@@ -468,11 +487,11 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'நமது வரலாறு',
       heading: 'அனுபவம் மற்றும் நேர்மையின் வழிகாட்டுதல்',
       paragraphs: [
-        '2010 ஆம் ஆண்டு பேராசிரியர் C. கல்பனா அவர்களால் தொடங்கப்பட்ட எங்கள் மையம், உயர்தரக் கல்விப் பின்னணி, சட்ட அறிவு மற்றும் வருவாய்த்துறை, பதிவு அலுவலக நடைமுறை அனுபவங்களை ஒருங்கிணைக்கிறது.',
+        '2010 ஆம் ஆண்டு பேராசிரியர் கல்பனா C அவர்களால் தொடங்கப்பட்ட எங்கள் மையம், உயர்தரக் கல்விப் பின்னணி, சட்ட அறிவு மற்றும் வருவாய்த்துறை, பதிவு அலுவலக நடைமுறை அனுபவங்களை ஒருங்கிணைக்கிறது.',
         'தேவையற்ற குழப்பமோ மீண்டும் மீண்டும் அலையும் நிலையோ இன்றி, தேவையான ஆவணங்கள் மற்றும் பதிவுப் படிகளைத் தெளிவாகப் புரிந்துகொள்ளும் வகையில் ஒவ்வொரு கோப்பும் கவனமாகத் தயாரிக்கப்படுகிறது.',
       ],
       founderLabel: 'நிறுவனர் & தலைமை ஆலோசகர்',
-      founderName: 'பேராசிரியர் C. கல்பனா',
+      founderName: 'பேராசிரியர் கல்பனா C',
       establishedLabel: 'தொடங்கப்பட்ட ஆண்டு',
       establishedValue: '2010',
       designationsLabel: 'தொழில்முறைப் பொறுப்புகள்',
@@ -487,10 +506,20 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'எங்கள் பிரிவுகள்',
       heading: 'எங்கள் சேவைகள்',
       subtitle:
-        'ரியல் எஸ்டேட் சேவைகள், ஆவணப் பணிகள் மற்றும் 100+ சட்டப் பணிகள் ஆகிய மூன்று பிரிவுகளில் மட்டுமே கவனம் செலுத்துகிறோம்.',
+        'ஆவணப் பணிகள், குடியிருப்பு மற்றும் வணிக ரியல் எஸ்டேட் சேவைகள் மற்றும் 100+ சட்டப் பணிகள் ஒரே இடத்தில்.',
+      primaryFocusBadge: 'முதன்மைப் பிரிவு',
       highlightedBadge: 'சிறப்புப் பிரிவு',
       countLabel: 'சட்டப் பணிகள்',
       enquireBtn: 'வாட்ஸ்அப்பில் கேட்க',
+      enquireDocumentationBtn: 'ஆவணப் பணிகள் குறித்து கேட்க',
+      enquireRealEstateBtn: 'ரியல் எஸ்டேட் குறித்து கேட்க',
+      enquireDivisionBtn: 'இப்பிரிவு குறித்து கேட்க',
+      enquireLoanBtn: 'வங்கிக் கடன் குறித்து கேட்க',
+      bankLoanLabel: 'வங்கிக் கடன் உதவி',
+      expandAll: 'அனைத்தையும் விரிவாக்கு',
+      collapseAll: 'அனைத்தையும் சுருக்கு',
+      servicesCountSuffix: 'சேவைகள்',
+      divisionPrefix: 'பிரிவு',
     },
     whyUs: {
       eyebrow: 'சேவைத் தரநிலைகள்',
@@ -528,7 +557,7 @@ export const translations: Record<Language, Translations> = {
       eyebrow: 'சமூக நலம் & சமுதாய மேம்பாடு',
       heading: 'ஹெல்பிங் பெல் அறக்கட்டளை',
       intro:
-        'கௌரவம், கருணை மற்றும் நிலைத்த சமுதாய முன்னேற்றத்திற்காக அர்ப்பணிக்கப்பட்ட தனித்த அறக்கட்டளை முயற்சி—எமது வணிக ரியல் எஸ்டேட் மற்றும் ஆவணச் சேவைகளிலிருந்து முற்றிலும் வேறுபட்டது.',
+        'கௌரவம், கருணை மற்றும் நிலைத்த சமுதாய முன்னேற்றத்திற்காக அர்ப்பணிக்கப்பட்ட தனித்த அறக்கட்டளை முயற்சி—எமது வணிக ஆவணப் பணிகள் மற்றும் ரியல் எஸ்டேட் சேவைகளிலிருந்து முற்றிலும் வேறுபட்டது.',
       initiatives: [
         {
           id: 'elderly',
@@ -604,7 +633,7 @@ export const translations: Record<Language, Translations> = {
         'ஆவணங்கள் அல்லது சட்ட உதவிகளுக்கு எங்கள் மொபைல் எண் அல்லது மின்னஞ்சல் மூலம் நேரடியாகத் தொடர்பு கொள்ளவும்.',
       directInfoTitle: 'நேரடித் தொடர்பு',
       primaryPhoneLabel: 'முதன்மை மொபைல் & வாட்ஸ்அப்',
-      additionalPhonesLabel: 'மாற்று மொபைல் எண்கள்',
+      additionalPhonesLabel: 'மாற்று மொபைல் எண்',
       emailLabel: 'மின்னஞ்சல் முகவரி',
       websiteLabel: 'இணையதளம்',
       formTitle: 'விசாரணை அனுப்பவும்',
@@ -645,7 +674,7 @@ export const translations: Record<Language, Translations> = {
     footer: {
       tagline: '2010 முதல் • பொள்ளாச்சி & ஆனைமலை',
       description:
-        'தமிழ்நாடு முழுவதும் நம்பகமான ரியல் எஸ்டேட் ஆவணங்கள், முத்திரைத்தாள் தயாரிப்பு மற்றும் 100+ சட்டப் பணிகள் மையம்.',
+        'தமிழ்நாடு முழுவதும் நம்பகமான ஆவணப் பணிகள், முத்திரைத்தாள் தயாரிப்பு, ரியல் எஸ்டேட் சேவைகள் மற்றும் 100+ சட்டப் பணிகள் மையம்.',
       quickLinksTitle: 'விரைவு இணைப்புகள்',
       servicesTitle: 'சேவைப் பிரிவுகள்',
       contactTitle: 'சுருக்கத் தொடர்பு',

@@ -1,56 +1,48 @@
-export type ServiceCategoryId = 'real-estate' | 'documentation' | 'legal-works';
+export type ServiceCategoryId = 'documentation' | 'real-estate' | 'legal-works';
 
 export interface BilingualText {
   en: string;
   ta: string;
 }
 
+export interface DocumentationSubcategory {
+  id: string;
+  icon: 'ScrollText' | 'FileCheck2' | 'Briefcase' | 'Stamp';
+  title: BilingualText;
+  items: BilingualText[];
+}
+
+export interface RealEstateDivision {
+  id: 'domestic' | 'commercial';
+  code: 'A' | 'B';
+  icon: 'Home' | 'Factory';
+  title: BilingualText;
+  subtitle: BilingualText;
+  items: BilingualText[];
+  whatsappPrompt: BilingualText;
+}
+
 export interface ServiceCategory {
   id: ServiceCategoryId;
   orderLabel: string;
-  icon: 'Building2' | 'FileSignature' | 'Scale';
+  icon: 'FileSignature' | 'Building2' | 'Scale';
   title: BilingualText;
   shortTitle: BilingualText;
   highlighted?: boolean;
   description?: BilingualText;
-  items?: BilingualText[];
   whatsappPrompt: BilingualText;
 }
 
 /**
- * Strictly the three service categories offered by Kalpana Documentation:
- * 1. Real Estate Services
- * 2. Documentation Works
- * 3. 100+ Legal Works (single highlighted category — no individual listings)
+ * Approved service order across the entire Kalpana Documentation website:
+ * 01. Documentation Works (First & most prominent — all 16 visiting-card services + bank loan statement + existing valid items)
+ * 02. Real Estate Services (Second — divided into A. Domestic Real Estate & B. Commercial Real Estate)
+ * 03. 100+ Legal Works (Preserved existing highlighted category)
  */
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
-    id: 'real-estate',
-    orderLabel: '01',
-    icon: 'Building2',
-    title: {
-      en: 'Real Estate Services',
-      ta: 'ரியல் எஸ்டேட் சேவைகள்',
-    },
-    shortTitle: {
-      en: 'Real Estate',
-      ta: 'ரியல் எஸ்டேட்',
-    },
-    items: [
-      { en: 'Property documentation', ta: 'சொத்து ஆவணப் பணிகள்' },
-      { en: 'Land and property registration', ta: 'நிலம் மற்றும் சொத்துப் பதிவு' },
-      { en: 'Sale deeds and agreements', ta: 'விற்பனைப் பத்திரங்கள் மற்றும் ஒப்பந்தங்கள்' },
-      { en: 'Patta and land-related services', ta: 'பட்டா மற்றும் நிலம் சார்ந்த சேவைகள்' },
-      { en: 'Property legal assistance', ta: 'சொத்து சார்ந்த சட்ட உதவி' },
-    ],
-    whatsappPrompt: {
-      en: 'Hello Kalpana Documentation, I would like to enquire about Real Estate Services.',
-      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ரியல் எஸ்டேட் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
-    },
-  },
-  {
     id: 'documentation',
-    orderLabel: '02',
+    orderLabel: '01',
     icon: 'FileSignature',
     title: {
       en: 'Documentation Works',
@@ -60,16 +52,34 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       en: 'Documentation',
       ta: 'ஆவணப் பணிகள்',
     },
-    items: [
-      { en: 'Document preparation', ta: 'ஆவணத் தயாரிப்பு' },
-      { en: 'Stamp paper services', ta: 'முத்திரைத்தாள் சேவைகள்' },
-      { en: 'Affidavits and agreements', ta: 'உறுதிமொழிப் பத்திரங்கள் மற்றும் ஒப்பந்தங்கள்' },
-      { en: 'Registration documentation', ta: 'பத்திரப்பதிவு ஆவணங்கள்' },
-      { en: 'Other documentation assistance', ta: 'பிற ஆவண உதவிகள்' },
-    ],
+    description: {
+      en: 'Comprehensive documentation, stamp paper, registration, land record, certificate, and statutory filing services handled with accuracy.',
+      ta: 'முத்திரைத்தாள், பத்திரப்பதிவு, நில ஆவணங்கள், சான்றிதழ்கள் மற்றும் நிறுவனப் பதிவு உள்ளிட்ட அனைத்து ஆவணப் பணிகளும் துல்லியமாக மேற்கொள்ளப்படுகின்றன.',
+    },
     whatsappPrompt: {
       en: 'Hello Kalpana Documentation, I would like to enquire about Documentation Works.',
       ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ஆவணப் பணிகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+    },
+  },
+  {
+    id: 'real-estate',
+    orderLabel: '02',
+    icon: 'Building2',
+    title: {
+      en: 'Real Estate Services',
+      ta: 'ரியல் எஸ்டேட் சேவைகள்',
+    },
+    shortTitle: {
+      en: 'Real Estate',
+      ta: 'ரியல் எஸ்டேட்',
+    },
+    description: {
+      en: 'Dedicated support for Domestic and Commercial properties — including property documentation, land and property registration, sale deeds and agreements, patta services, and property legal assistance.',
+      ta: 'குடியிருப்பு மற்றும் வணிகச் சொத்துக்களுக்கான முழுமையான சேவைகள் — சொத்து ஆவணப் பணிகள், நிலம் மற்றும் சொத்துப் பதிவு, விற்பனைப் பத்திரங்கள் மற்றும் ஒப்பந்தங்கள், பட்டா சேவைகள் மற்றும் சொத்து சார்ந்த சட்ட உதவி.',
+    },
+    whatsappPrompt: {
+      en: 'Hello Kalpana Documentation, I would like to enquire about Real Estate Services.',
+      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், ரியல் எஸ்டேட் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
     },
   },
   {
@@ -92,6 +102,250 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     whatsappPrompt: {
       en: 'Hello Kalpana Documentation, I would like to enquire about your 100+ Legal Works.',
       ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், தங்களது 100+ சட்டப் பணிகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+    },
+  },
+];
+
+/**
+ * All 16 Documentation Works services from the visiting card organized into
+ * 4 meaningful expandable subcategories, preserving existing valid items as well.
+ */
+export const DOCUMENTATION_SUBCATEGORIES: DocumentationSubcategory[] = [
+  {
+    id: 'deeds-registration',
+    icon: 'ScrollText',
+    title: {
+      en: 'Stamp Paper & Registration Services',
+      ta: 'முத்திரைத்தாள் மற்றும் பதிவுச் சேவைகள்',
+    },
+    items: [
+      {
+        en: 'Stamp Paper',
+        ta: 'முத்திரைத்தாள்',
+      },
+      {
+        en: 'Document Registration',
+        ta: 'பத்திரப்பதிவு',
+      },
+      {
+        en: 'MOD Registration',
+        ta: 'MOD பதிவு (அடமான ஒப்பந்தப் பதிவு)',
+      },
+      {
+        en: 'Marriage Registration',
+        ta: 'திருமணப் பதிவு',
+      },
+      {
+        en: 'DTCP and TNRERA',
+        ta: 'DTCP மற்றும் TNRERA',
+      },
+    ],
+  },
+  {
+    id: 'records-certificates',
+    icon: 'FileCheck2',
+    title: {
+      en: 'Land Records & Official Certificates',
+      ta: 'நில ஆவணங்கள் மற்றும் சான்றிதழ்கள்',
+    },
+    items: [
+      {
+        en: 'Certified Copies and Encumbrance Certificates',
+        ta: 'சான்றளிக்கப்பட்ட நகல்கள் மற்றும் வில்லங்கச் சான்றிதழ்கள்',
+      },
+      {
+        en: 'Immediate Patta / Chitta Copies',
+        ta: 'உடனடி பட்டா / சிட்டா நகல்கள்',
+      },
+      {
+        en: 'Document Mortgage and Patta Transfer',
+        ta: 'பத்திர அடமானம் மற்றும் பட்டா மாற்றம்',
+      },
+      {
+        en: 'Birth / Death Certificates',
+        ta: 'பிறப்பு / இறப்புச் சான்றிதழ்கள்',
+      },
+      {
+        en: 'Legal Heir Certificates',
+        ta: 'வாரிசு சான்றிதழ்கள்',
+      },
+    ],
+  },
+  {
+    id: 'business-registrations',
+    icon: 'Briefcase',
+    title: {
+      en: 'Business, Company & Trust Registrations',
+      ta: 'வணிகம், நிறுவனம் மற்றும் அறக்கட்டளைப் பதிவுகள்',
+    },
+    items: [
+      {
+        en: 'GST / IT / MSME / UDYAM Registration',
+        ta: 'GST / IT / MSME / UDYAM பதிவு',
+      },
+      {
+        en: 'New Company Registration',
+        ta: 'புதிய நிறுவனப் பதிவு',
+      },
+      {
+        en: 'Partnership Registration',
+        ta: 'கூட்டாண்மை நிறுவனப் பதிவு',
+      },
+      {
+        en: 'Trademark Registration',
+        ta: 'வணிகக் குறியீடு (Trademark) பதிவு',
+      },
+      {
+        en: 'Trust Registration',
+        ta: 'அறக்கட்டளை (Trust) பதிவு',
+      },
+    ],
+  },
+  {
+    id: 'notary-drafting',
+    icon: 'Stamp',
+    title: {
+      en: 'Notary & Drafting Support',
+      ta: 'நோட்டரி மற்றும் ஆவணத் தயாரிப்பு உதவிகள்',
+    },
+    items: [
+      {
+        en: 'Notary Services',
+        ta: 'நோட்டரி சேவைகள்',
+      },
+      {
+        en: 'Document preparation',
+        ta: 'ஆவணத் தயாரிப்பு',
+      },
+      {
+        en: 'Affidavits and agreements',
+        ta: 'உறுதிமொழிப் பத்திரங்கள் மற்றும் ஒப்பந்தங்கள்',
+      },
+      {
+        en: 'Registration documentation',
+        ta: 'பத்திரப்பதிவு ஆவணங்கள்',
+      },
+      {
+        en: 'Other documentation assistance',
+        ta: 'பிற ஆவண உதவிகள்',
+      },
+    ],
+  },
+];
+
+export const BANK_LOAN_STATEMENT = {
+  title: {
+    en: 'All Types of Bank Loan Facilities Arranged',
+    ta: 'அனைத்து விதமான வங்கிக் கடன் வசதிகளும் ஏற்பாடு செய்து தரப்படும்',
+  },
+  whatsappPrompt: {
+    en: 'Hello Kalpana Documentation, I would like to enquire about Bank Loan Facilities.',
+    ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், வங்கிக் கடன் வசதிகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+  },
+};
+
+/**
+ * Real Estate Services divided into two distinct divisions:
+ * A. Domestic Real Estate (8 subdivisions)
+ * B. Commercial Real Estate (7 subdivisions)
+ */
+export const REAL_ESTATE_DIVISIONS: RealEstateDivision[] = [
+  {
+    id: 'domestic',
+    code: 'A',
+    icon: 'Home',
+    title: {
+      en: 'Domestic Real Estate',
+      ta: 'குடியிருப்பு ரியல் எஸ்டேட்',
+    },
+    subtitle: {
+      en: 'Residential land, homes, transactions, leasing, and legal documentation.',
+      ta: 'குடியிருப்பு நிலம், வீடுகள், விற்பனை, வாடகை மற்றும் சட்ட ஆவண உதவிகள்.',
+    },
+    items: [
+      {
+        en: 'Residential Plots and Land',
+        ta: 'குடியிருப்பு மனைகள் மற்றும் நிலங்கள்',
+      },
+      {
+        en: 'Independent Houses and Villas',
+        ta: 'தனி வீடுகள் மற்றும் வில்லாக்கள்',
+      },
+      {
+        en: 'Apartments and Flats',
+        ta: 'அடுக்குமாடி குடியிருப்புகள் மற்றும் பிளாட்கள்',
+      },
+      {
+        en: 'Residential Property Purchase and Sale',
+        ta: 'குடியிருப்புச் சொத்து வாங்குதல் மற்றும் விற்பனை',
+      },
+      {
+        en: 'Rental and Lease Services',
+        ta: 'வாடகை மற்றும் குத்தகை சேவைகள்',
+      },
+      {
+        en: 'Residential Property Documentation',
+        ta: 'குடியிருப்புச் சொத்து ஆவணப் பணிகள்',
+      },
+      {
+        en: 'Patta / Chitta and Encumbrance Verification',
+        ta: 'பட்டா / சிட்டா மற்றும் வில்லங்கச் சான்றிதழ் சரிபார்ப்பு',
+      },
+      {
+        en: 'Property Legal Verification and Guidance',
+        ta: 'சொத்துச் சட்டச் சரிபார்ப்பு மற்றும் வழிகாட்டுதல்',
+      },
+    ],
+    whatsappPrompt: {
+      en: 'Hello Kalpana Documentation, I would like to enquire about Domestic Real Estate Services.',
+      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், குடியிருப்பு ரியல் எஸ்டேட் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
+    },
+  },
+  {
+    id: 'commercial',
+    code: 'B',
+    icon: 'Factory',
+    title: {
+      en: 'Commercial Real Estate',
+      ta: 'வணிக ரியல் எஸ்டேட்',
+    },
+    subtitle: {
+      en: 'Commercial buildings, factory sites, industrial lands, solar properties, and leasing.',
+      ta: 'வணிகச் சொத்துக்கள், தொழிற்சாலைகள், தொழில்துறை நிலங்கள், சோலார் நிலம் மற்றும் குத்தகை.',
+    },
+    items: [
+      {
+        en: 'Commercial Properties',
+        ta: 'வணிகச் சொத்துக்கள்',
+      },
+      {
+        en: 'Factory Properties',
+        ta: 'தொழிற்சாலைச் சொத்துக்கள்',
+      },
+      {
+        en: 'Industrial Lands and Buildings',
+        ta: 'தொழில்துறை நிலங்கள் மற்றும் கட்டிடங்கள்',
+      },
+      {
+        en: 'Industrial Property Purchase and Sale',
+        ta: 'தொழில்துறை சொத்து வாங்குதல் மற்றும் விற்பனை',
+      },
+      {
+        en: 'Industrial Property Documentation',
+        ta: 'தொழில்துறை சொத்து ஆவணப் பணிகள்',
+      },
+      {
+        en: 'Solar Panel Land and Property',
+        ta: 'சோலார் பேனல் நிலம் மற்றும் சொத்துக்கள்',
+      },
+      {
+        en: 'Commercial and Industrial Property Leasing',
+        ta: 'வணிக மற்றும் தொழில்துறை சொத்து குத்தகை',
+      },
+    ],
+    whatsappPrompt: {
+      en: 'Hello Kalpana Documentation, I would like to enquire about Commercial Real Estate Services.',
+      ta: 'வணக்கம் கல்பனா டாக்குமெண்டேஷன், வணிக ரியல் எஸ்டேட் சேவைகள் குறித்து தெரிந்துகொள்ள விரும்புகிறேன்.',
     },
   },
 ];

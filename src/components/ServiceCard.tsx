@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   Building2,
-  Check,
   FileSignature,
   MessageCircle,
   Scale,
@@ -72,7 +71,7 @@ function AnimatedLegalCounter({ target }: { target: number }) {
 /**
  * Refined minimal architectural service presentation:
  * clean hairline dividers, open surfaces, subtle gold highlight & gentle lift on hover.
- * Strictly limited to the 3 approved categories (Real Estate, Documentation, 100+ Legal Works).
+ * Strictly limited to the 3 approved categories (Documentation, Real Estate, 100+ Legal Works).
  */
 export default function ServiceCard({
   category,
@@ -167,25 +166,6 @@ export default function ServiceCard({
             isHighlighted ? 'bg-[#F4C542]' : 'bg-[#C99214]'
           }`}
         />
-
-        {category.items && category.items.length > 0 && (
-          <ul className="mt-6 divide-y divide-[#F4C542]/30">
-            {category.items.map((item, i) => (
-              <motion.li
-                key={item.en}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -8 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.34, delay: 0.1 + i * 0.05 }}
-                onClick={() => onPlaySound?.('card')}
-                className="flex cursor-pointer items-center gap-3 py-2.5 text-[15px] leading-relaxed transition-colors hover:text-[#B5123A]"
-              >
-                <Check className="h-4 w-4 shrink-0 stroke-[2.6] text-[#B5123A]" />
-                <span className="font-medium text-[#282323]/90">{item[language]}</span>
-              </motion.li>
-            ))}
-          </ul>
-        )}
 
         {isHighlighted && category.description && (
           <div className="mt-7">

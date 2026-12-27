@@ -124,7 +124,7 @@ export default function Hero({ t, onPlaySound }: HeroProps) {
                   const isTamil = /[\u0B80-\u0BFF]/.test(t.heading);
                   const isGold = isTamil
                     ? idx === 1 || idx === 2 || idx >= arr.length - 2
-                    : /^(Real|Estate,?|Legal|Works)$/i.test(word);
+                    : /^(Documentation,?|Legal|Works)$/i.test(word);
                   return (
                     <motion.span
                       key={`${word}-${idx}`}
