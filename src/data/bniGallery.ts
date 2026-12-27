@@ -1,15 +1,18 @@
 export interface BniGalleryPhoto {
   src: string;
-  width: number;
-  height: number;
   alt: string;
+  width?: number;
+  height?: number;
 }
 
 /**
  * Unique BNI photographs stored in /public/images/bni/.
- * To add or replace a photograph later, place the file in /public/images/bni/
- * and add/update its entry here. If this array is empty, BniGallery renders a
- * clean, compact placeholder with no broken images or blank space.
+ * To add more photographs later:
+ *   1. Drop the image file into /public/images/bni/
+ *   2. Add a single entry `{ src: '/images/bni/your-file.jpg', alt: '...' }` below.
+ *
+ * The gallery, thumbnail strip, and image counter update automatically for any
+ * number of portrait, landscape, or square photographs.
  */
 export const BNI_GALLERY_PHOTOS: BniGalleryPhoto[] = [
   {
@@ -71,5 +74,41 @@ export const BNI_GALLERY_PHOTOS: BniGalleryPhoto[] = [
     width: 1600,
     height: 747,
     alt: 'Prof. Kalpana C holding a BNI One to One Planner during a member meeting',
+  },
+  {
+    src: '/images/bni/bni-11.jpg',
+    width: 715,
+    height: 1600,
+    alt: 'Prof. Kalpana C sharing BNI She Leads outreach material with local business staff',
+  },
+  {
+    src: '/images/bni/bni-12.jpg',
+    width: 728,
+    height: 1600,
+    alt: 'Prof. Kalpana C presenting a BNI She Leads flyer to women entrepreneurs',
+  },
+  {
+    src: '/images/bni/bni-13.jpg',
+    width: 1600,
+    height: 715,
+    alt: 'Prof. Kalpana C presenting a BNI She Leads flyer at a boutique visit',
+  },
+  {
+    src: '/images/bni/bni-14.jpg',
+    width: 1280,
+    height: 960,
+    alt: 'Prof. Kalpana C with women business owners during BNI She Leads outreach',
+  },
+  {
+    src: '/images/bni/bni-15.jpg',
+    width: 1280,
+    height: 960,
+    alt: 'BNI Capital recognition moment with chapter president and leadership team',
+  },
+  {
+    src: '/images/bni/bni-16.jpg',
+    width: 1280,
+    height: 960,
+    alt: 'Prof. Kalpana C with entrepreneurs holding a BNI She Leads invitation flyer',
   },
 ];

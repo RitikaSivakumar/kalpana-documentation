@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Images, Maximize2, X } from 'lucide-react';
 import GoldenDivider from './GoldenDivider';
 import AnimatedHeading from './AnimatedHeading';
 import AmbientGlow from './AmbientGlow';
@@ -17,7 +17,7 @@ interface BniGalleryProps {
 
 const SLIDE_VARIANTS = {
   enter: (direction: number) => ({
-    x: direction >= 0 ? 56 : -56,
+    x: direction >= 0 ? 40 : -40,
     opacity: 0,
     scale: 0.985,
   }),
@@ -27,15 +27,18 @@ const SLIDE_VARIANTS = {
     scale: 1,
   },
   exit: (direction: number) => ({
-    x: direction >= 0 ? -56 : 56,
+    x: direction >= 0 ? -40 : 40,
     opacity: 0,
     scale: 0.985,
   }),
 };
 
 /**
- * Dedicated BNI Gallery section positioned immediately below Helping Bell Trust's
- * Initiative Photographs and kept strictly separate from charitable trust photos.
+ * Adaptive BNI Gallery:
+ * - Clean soft ivory/white background (no solid maroon panel behind photos).
+ * - Automatically sizes tightly around each photograph's natural portrait,
+ *   landscape, or square aspect ratio using object-fit: contain.
+ * - Dynamically supports any number of photographs added to src/data/bniGallery.ts.
  */
 export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -51,6 +54,8 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const hasMountedRef = useRef(false);
 
+  const safeIndex = total > 0 ? Math.min(activeIndex, total - 1) : 0;
+
   const goTo = useCallback(
     (nextIndex: number, dir?: number) => {
       if (total === 0) return;
@@ -65,28 +70,28 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
   );
 
   const showPrev = useCallback(() => {
-    goTo(activeIndex - 1, -1);
-  }, [activeIndex, goTo]);
+    goTo(safeIndex - 1, -1);
+  }, [safeIndex, goTo]);
 
   const showNext = useCallback(() => {
-    goTo(activeIndex + 1, 1);
-  }, [activeIndex, goTo]);
+    goTo(safeIndex + 1, 1);
+  }, [safeIndex, goTo]);
 
-  // Keep the active thumbnail centered ONLY inside the horizontal strip (never scrolls the page)
+  // Scroll only inside the horizontal thumbnail strip (never moves the main page)
   useEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
       return;
     }
     const strip = thumbStripRef.current;
-    const thumb = thumbRefs.current[activeIndex];
+    const thumb = thumbRefs.current[safeIndex];
     if (!strip || !thumb) return;
     const targetLeft = thumb.offsetLeft - strip.clientWidth / 2 + thumb.offsetWidth / 2;
     strip.scrollTo({
       left: Math.max(0, targetLeft),
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
-  }, [activeIndex, prefersReducedMotion]);
+  }, [safeIndex, prefersReducedMotion]);
 
   // Lightbox keyboard handling
   useEffect(() => {
@@ -114,13 +119,13 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
     };
   }, [lightboxOpen, showPrev, showNext, onPlaySound]);
 
-  const activePhoto = total > 0 ? BNI_GALLERY_PHOTOS[activeIndex] : null;
+  const activePhoto = total > 0 ? BNI_GALLERY_PHOTOS[safeIndex] : null;
 
   return (
     <motion.section
       id="bni-gallery"
       onViewportEnter={() => onPlaySound?.('reveal')}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       className="section-white relative overflow-hidden border-b border-[#F4C542]/30 py-14 sm:py-16 lg:py-20"
     >
       <AmbientGlow position="top-left" slow />
@@ -153,7 +158,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
           </motion.p>
         </motion.div>
 
-        {/* Empty-State Fallback (no broken images, no stock photos, no wasted blank space) */}
+        {/* Empty-State Fallback */}
         {total === 0 || !activePhoto ? (
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
@@ -174,15 +179,15 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
           </motion.div>
         ) : (
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10"
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9"
           >
-            {/* Main Sliding Showcase Frame */}
+            {/* Clean Aspect-Adaptive Stage — NO solid maroon background panel */}
             <div
-              className="group relative overflow-hidden rounded-3xl border border-[#F4C542]/75 bg-gradient-to-b from-[#3A0613] via-[#2B040E] to-[#3A0613] shadow-[0_18px_46px_rgba(121,13,38,0.16)]"
+              className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-6"
               onTouchStart={(e) => {
                 touchStartXRef.current = e.touches[0]?.clientX ?? null;
               }}
@@ -195,13 +200,22 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                 else if (delta >= 45) showPrev();
               }}
             >
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-[#790D26] via-[#F4C542] to-[#790D26]"
-                aria-hidden="true"
-              />
+              {/* Desktop/Tablet Left Arrow (sits neatly outside the photograph) */}
+              {total > 1 && (
+                <motion.button
+                  type="button"
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                  onClick={showPrev}
+                  aria-label={t.prevLabel}
+                  className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] shadow-sm transition-colors hover:border-[#B5123A] hover:bg-[#790D26] hover:text-[#FFFFFF] sm:flex lg:h-12 lg:w-12"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </motion.button>
+              )}
 
-              {/* Aspect-preserving stage — works gracefully for both landscape & portrait photos */}
-              <div className="relative flex h-[300px] items-center justify-center overflow-hidden px-12 py-4 sm:h-[420px] sm:px-16 md:h-[500px] lg:h-[540px]">
+              {/* Natural-Ratio Photograph Frame (shrinks snugly to portrait, expands for landscape) */}
+              <div className="flex min-w-0 flex-1 items-center justify-center">
                 <AnimatePresence mode="wait" custom={direction} initial={false}>
                   <motion.button
                     key={activePhoto.src}
@@ -211,13 +225,13 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                     initial={prefersReducedMotion ? { opacity: 1 } : 'enter'}
                     animate="center"
                     exit={prefersReducedMotion ? { opacity: 0 } : 'exit'}
-                    transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() => {
                       onPlaySound?.('gallery');
                       setLightboxOpen(true);
                     }}
                     aria-label={`${t.zoomHint}: ${activePhoto.alt}`}
-                    className="flex h-full w-full cursor-zoom-in items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542]"
+                    className="group relative inline-flex max-w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-[#F4C542]/80 bg-[#FFFDF8] shadow-[0_14px_38px_rgba(40,35,35,0.1)] transition-shadow duration-300 hover:shadow-[0_18px_46px_rgba(121,13,38,0.14)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] focus-visible:ring-offset-2"
                   >
                     <img
                       src={activePhoto.src}
@@ -226,80 +240,109 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
                       height={activePhoto.height}
                       decoding="async"
                       style={{ imageOrientation: 'from-image' }}
-                      className="max-h-full max-w-full rounded-xl object-contain shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-[1.012]"
+                      className="block h-auto max-h-[64vh] w-auto max-w-full object-contain sm:max-h-[70vh]"
                     />
                   </motion.button>
                 </AnimatePresence>
+              </div>
 
-                {/* Prev Arrow */}
-                <motion.button
-                  type="button"
-                  whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                  onClick={showPrev}
-                  aria-label={t.prevLabel}
-                  className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#790D26]/85 text-[#FFF9ED] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F4C542] hover:text-[#4B0516] sm:left-4 sm:h-11 sm:w-11"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </motion.button>
-
-                {/* Next Arrow */}
+              {/* Desktop/Tablet Right Arrow (sits neatly outside the photograph) */}
+              {total > 1 && (
                 <motion.button
                   type="button"
                   whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
                   onClick={showNext}
                   aria-label={t.nextLabel}
-                  className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#790D26]/85 text-[#FFF9ED] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F4C542] hover:text-[#4B0516] sm:right-4 sm:h-11 sm:w-11"
+                  className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] shadow-sm transition-colors hover:border-[#B5123A] hover:bg-[#790D26] hover:text-[#FFFFFF] sm:flex lg:h-12 lg:w-12"
                 >
                   <ChevronRight className="h-5 w-5" />
                 </motion.button>
+              )}
+            </div>
 
-                {/* Slide Counter Pill */}
-                <span className="font-ui pointer-events-none absolute bottom-3 right-3 z-20 rounded-full border border-[#F4C542]/70 bg-[#2B040E]/85 px-3 py-1 text-[11px] font-bold tabular-nums tracking-wider text-[#F4C542] backdrop-blur-sm sm:bottom-4 sm:right-4">
-                  {activeIndex + 1} / {total}
-                </span>
+            {/* Clean Controls & Image Counter Row (below photo — never obscures faces or edges) */}
+            <div className="mt-4 flex items-center justify-center gap-3">
+              {total > 1 && (
+                <button
+                  type="button"
+                  onClick={showPrev}
+                  aria-label={t.prevLabel}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] transition-colors hover:bg-[#790D26] hover:text-[#FFFFFF] sm:hidden"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+              )}
+
+              <span className="font-ui inline-flex items-center gap-1.5 rounded-full border border-[#F4C542]/70 bg-[#FFF9ED] px-3.5 py-1 text-xs font-bold tabular-nums tracking-wider text-[#790D26]">
+                {safeIndex + 1} / {total}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onPlaySound?.('gallery');
+                  setLightboxOpen(true);
+                }}
+                aria-label={t.zoomHint}
+                title={t.zoomHint}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F4C542]/65 bg-[#FFFFFF] text-[#790D26] transition-colors hover:border-[#B5123A] hover:bg-[#FFF9ED] hover:text-[#B5123A]"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+              </button>
+
+              {total > 1 && (
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label={t.nextLabel}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F4C542]/80 bg-[#FFF9ED] text-[#790D26] transition-colors hover:bg-[#790D26] hover:text-[#FFFFFF] sm:hidden"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Horizontal Thumbnail Preview Strip (auto-adapts to any number of photos) */}
+            {total > 1 && (
+              <div
+                ref={thumbStripRef}
+                className="mt-4 flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 sm:gap-3"
+                aria-label={t.thumbnailsLabel}
+              >
+                {BNI_GALLERY_PHOTOS.map((photo, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <button
+                      key={photo.src}
+                      ref={(el) => {
+                        thumbRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      onClick={() => goTo(idx)}
+                      aria-label={`${isTa ? 'புகைப்படம்' : 'Photo'} ${idx + 1}: ${photo.alt}`}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`group/thumb relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FFF9ED] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:h-[72px] sm:w-24 ${
+                        isActive
+                          ? 'scale-[1.03] border-[#B5123A] shadow-[0_6px_16px_rgba(121,13,38,0.18)] ring-2 ring-[#F4C542]'
+                          : 'border-[#F4C542]/45 opacity-75 hover:border-[#F4C542] hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt=""
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ imageOrientation: 'from-image' }}
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
+                      />
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-
-            {/* Horizontal Thumbnail Preview Strip */}
-            <div
-              ref={thumbStripRef}
-              className="mt-4 flex items-center gap-2.5 overflow-x-auto pb-2 pt-1 sm:gap-3"
-              aria-label={t.thumbnailsLabel}
-            >
-              {BNI_GALLERY_PHOTOS.map((photo, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={photo.src}
-                    ref={(el) => {
-                      thumbRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    onClick={() => goTo(idx)}
-                    aria-label={`${isTa ? 'புகைப்படம்' : 'Photo'} ${idx + 1}: ${photo.alt}`}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`group/thumb relative h-16 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FFF9ED] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C542] sm:h-20 sm:w-24 ${
-                      isActive
-                        ? 'scale-[1.03] border-[#B5123A] shadow-[0_6px_18px_rgba(121,13,38,0.22)] ring-2 ring-[#F4C542]'
-                        : 'border-[#F4C542]/45 opacity-75 hover:border-[#F4C542] hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={photo.src}
-                      alt=""
-                      width={photo.width}
-                      height={photo.height}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ imageOrientation: 'from-image' }}
-                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover/thumb:scale-105"
-                    />
-                  </button>
-                );
-              })}
-            </div>
+            )}
           </motion.div>
         )}
       </div>
@@ -328,7 +371,7 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               if (delta <= -45) showNext();
               else if (delta >= 45) showPrev();
             }}
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1E1718]/92 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-[#1E1718]/90 p-4 backdrop-blur-sm sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={t.heading}
@@ -348,19 +391,21 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               <X className="h-5 w-5" />
             </motion.button>
 
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.08, x: -2 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={(e) => {
-                e.stopPropagation();
-                showPrev();
-              }}
-              aria-label={t.prevLabel}
-              className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:left-6 sm:h-11 sm:w-11"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </motion.button>
+            {total > 1 && (
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.08, x: -2 }}
+                whileTap={{ scale: 0.92 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showPrev();
+                }}
+                aria-label={t.prevLabel}
+                className="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:left-6 sm:h-11 sm:w-11"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </motion.button>
+            )}
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.img
@@ -377,19 +422,21 @@ export default function BniGallery({ language, t, onPlaySound }: BniGalleryProps
               />
             </AnimatePresence>
 
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.08, x: 2 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={(e) => {
-                e.stopPropagation();
-                showNext();
-              }}
-              aria-label={t.nextLabel}
-              className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:right-6 sm:h-11 sm:w-11"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </motion.button>
+            {total > 1 && (
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.08, x: 2 }}
+                whileTap={{ scale: 0.92 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showNext();
+                }}
+                aria-label={t.nextLabel}
+                className="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFFFFF]/15 text-[#FFF9ED] transition-colors hover:bg-[#F4C542] hover:text-[#282323] sm:right-6 sm:h-11 sm:w-11"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </motion.button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
